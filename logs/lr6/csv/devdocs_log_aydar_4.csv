@@ -1,0 +1,12 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T15:35:52.636Z,u_2002,senior,login,account,u_2002,success,"{""role"": ""senior""}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:00.000Z,u_2002,senior,open_question,question,q_001,success,,"{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:08.378Z,u_2002,senior,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:16.693Z,u_2002,senior,answer_rejected,question,q_001,failure,"{""reason"": ""question_not_opened""}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:16.756Z,u_2002,senior,ui_click,ui,analytics,success,,"{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""analytics"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:25.135Z,u_2002,senior,answer_question,question,q_001,success,"{""article_id"": ""art_003""}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:33.513Z,u_2002,senior,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:39.967Z,u_2002,senior,ui_miss,ui,freshness-toggle,failure,"{""reason"": ""toggle_not_found""}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:41.891Z,u_2002,senior,ui_click,ui,editor,success,,"{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""editor"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:50.270Z,u_2002,senior,update_article,article,art_003,success,"{""freshness"": ""green""}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:36:52.575Z,u_2002,senior,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 11}","{""correlation_id"": ""sess_k3w7r1"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

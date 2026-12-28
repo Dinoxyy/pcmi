@@ -1,0 +1,7 @@
+2026-11-24T19:35:52.636Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=sess_y6t2r8 change={"role": "senior"}
+2026-11-24T19:36:00.000Z actor=u_2002 role=senior action=open_question object=question:q_001 outcome=success corr=sess_y6t2r8
+2026-11-24T19:36:08.177Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=sess_y6t2r8
+2026-11-24T19:36:16.355Z actor=u_2002 role=senior action=answer_question object=question:q_001 outcome=success corr=sess_y6t2r8 change={"article_id": "art_003"}
+2026-11-24T19:36:24.532Z actor=u_2002 role=senior action=ui_click object=ui:onboarding outcome=success corr=sess_y6t2r8
+2026-11-24T19:36:32.710Z actor=u_2002 role=senior action=update_article object=article:art_003 outcome=success corr=sess_y6t2r8 change={"freshness": "green"}
+2026-11-24T19:36:35.015Z actor=u_2002 role=senior action=export_log object=log:csv outcome=success corr=sess_y6t2r8 change={"format": "csv", "records": 7}

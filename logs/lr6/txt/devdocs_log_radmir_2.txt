@@ -1,0 +1,10 @@
+2026-11-24T11:11:52.636Z actor=u_2001 role=junior action=login object=account:u_2001 outcome=success corr=sess_t7n3s0 change={"role": "junior"}
+2026-11-24T11:12:00.000Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=failure corr=sess_t7n3s0 change={"command": "docker ps"}
+2026-11-24T11:12:06.033Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=sess_t7n3s0
+2026-11-24T11:12:12.066Z actor=u_2001 role=junior action=ui_click object=ui:onboarding outcome=success corr=sess_t7n3s0
+2026-11-24T11:12:18.100Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=success corr=sess_t7n3s0 change={"command": "docker --version"}
+2026-11-24T11:12:19.555Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=failure corr=sess_t7n3s0 change={"command": "docker --ver"}
+2026-11-24T11:12:24.133Z actor=u_2001 role=junior action=ui_click object=ui:editor outcome=success corr=sess_t7n3s0
+2026-11-24T11:12:30.166Z actor=u_2001 role=junior action=ui_click object=ui:onboarding outcome=success corr=sess_t7n3s0
+2026-11-24T11:12:36.200Z actor=u_2001 role=junior action=complete_step object=step:step_5 outcome=success corr=sess_t7n3s0 change={"progress": 50}
+2026-11-24T11:12:38.505Z actor=u_2001 role=junior action=export_log object=log:csv outcome=success corr=sess_t7n3s0 change={"format": "csv", "records": 10}

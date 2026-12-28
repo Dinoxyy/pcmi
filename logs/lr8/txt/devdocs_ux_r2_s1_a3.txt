@@ -1,0 +1,30 @@
+2026-12-01T10:02:54.900Z actor=u_2001 role=junior action=login object=account:u_2001 outcome=success corr=ux________s1_a3 change={"role": "junior"}
+2026-12-01T10:02:57.000Z actor=u_2001 role=junior action=test_start object=test:S1 outcome=success corr=ux________s1_a3 change={"attempt": 3, "respondent": "Радмир"}
+2026-12-01T10:03:00.000Z actor=u_2001 role=junior action=open_onboarding object=screen:onboarding outcome=success corr=ux________s1_a3
+2026-12-01T10:03:00.878Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a3
+2026-12-01T10:03:01.405Z actor=u_2001 role=junior action=screen_open object=screen:questions outcome=success corr=ux________s1_a3 change={"back": true}
+2026-12-01T10:03:02.634Z actor=u_2001 role=junior action=ui_click object=ui:moderation outcome=success corr=ux________s1_a3
+2026-12-01T10:03:04.390Z actor=u_2001 role=junior action=ui_click object=ui:analytics outcome=success corr=ux________s1_a3
+2026-12-01T10:03:06.088Z actor=u_2001 role=junior action=screen_open object=screen:overview outcome=success corr=ux________s1_a3 change={"back": false}
+2026-12-01T10:03:06.146Z actor=u_2001 role=junior action=ui_click object=ui:moderation outcome=success corr=ux________s1_a3
+2026-12-01T10:03:07.903Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a3
+2026-12-01T10:03:09.366Z actor=u_2001 role=junior action=open_article object=article:art_001 outcome=success corr=ux________s1_a3
+2026-12-01T10:03:09.659Z actor=u_2001 role=junior action=ui_click object=ui:journal outcome=success corr=ux________s1_a3
+2026-12-01T10:03:10.771Z actor=u_2001 role=junior action=screen_open object=screen:profile outcome=success corr=ux________s1_a3 change={"back": false}
+2026-12-01T10:03:11.415Z actor=u_2001 role=junior action=ui_click object=ui:myarticles outcome=success corr=ux________s1_a3
+2026-12-01T10:03:13.171Z actor=u_2001 role=junior action=ui_click object=ui:article outcome=success corr=ux________s1_a3
+2026-12-01T10:03:14.928Z actor=u_2001 role=junior action=ui_click object=ui:kb outcome=success corr=ux________s1_a3
+2026-12-01T10:03:15.455Z actor=u_2001 role=junior action=screen_open object=screen:kb outcome=success corr=ux________s1_a3 change={"back": false}
+2026-12-01T10:03:16.684Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a3
+2026-12-01T10:03:18.440Z actor=u_2001 role=junior action=ui_click object=ui:questions outcome=success corr=ux________s1_a3
+2026-12-01T10:03:18.733Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=success corr=ux________s1_a3 change={"command": "docker --version"}
+2026-12-01T10:03:20.138Z actor=u_2001 role=junior action=screen_open object=screen:onboarding outcome=success corr=ux________s1_a3 change={"back": false}
+2026-12-01T10:03:20.196Z actor=u_2001 role=junior action=ui_click object=ui:kb outcome=success corr=ux________s1_a3
+2026-12-01T10:03:21.953Z actor=u_2001 role=junior action=ui_click object=ui:moderation outcome=success corr=ux________s1_a3
+2026-12-01T10:03:23.709Z actor=u_2001 role=junior action=ui_click object=ui:overview outcome=success corr=ux________s1_a3
+2026-12-01T10:03:24.821Z actor=u_2001 role=junior action=screen_open object=screen:myarticles outcome=success corr=ux________s1_a3 change={"back": false}
+2026-12-01T10:03:25.465Z actor=u_2001 role=junior action=ui_click object=ui:editor outcome=success corr=ux________s1_a3
+2026-12-01T10:03:27.221Z actor=u_2001 role=junior action=ui_click object=ui:analytics outcome=success corr=ux________s1_a3
+2026-12-01T10:03:28.100Z actor=u_2001 role=junior action=complete_step object=step:step_5 outcome=success corr=ux________s1_a3 change={"progress": 50}
+2026-12-01T10:03:28.100Z actor=u_2001 role=junior action=test_end object=test:S1 outcome=success corr=ux________s1_a3 change={"result": "success", "ms": 28100}
+2026-12-01T10:03:32.100Z actor=u_2001 role=junior action=seq_answer object=survey:S1 outcome=success corr=ux________s1_a3 change={"seq": 6}

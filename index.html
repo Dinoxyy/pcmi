@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevDocs — база знаний и онбординг разработчиков · итоговый прототип</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --ink:#05080f;--ink2:#080d17;--ink3:#0c1422;--ink4:#111c2e;
+  --surf:rgba(13,21,35,.88);--surf2:rgba(19,30,48,.64);--scrim:rgba(3,6,12,.84);
+  --line:rgba(86,150,200,.18);--line2:rgba(96,172,222,.36);
+  --tx:#e7f1f8;--mut:#8ba6bc;--warm:#f4e9d6;
+  --cy:#22d3ee;--bl:#4f7cff;--vi:#a78bfa;--mg:#f472b6;
+  --gr:#4ade80;--am:#fbbf24;--rd:#ff5470;--sl:#8b93a8;
+  --mono:'Cascadia Code','JetBrains Mono','SF Mono',Consolas,'Courier New',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  --d1:150ms;--d2:250ms;--d3:400ms;
+  --hh:62px;--dw:342px;--u:24px;
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--cy) var(--ink3)}
+html.scr{scrollbar-color:var(--mg) var(--ink3)}
+body{font-family:var(--sans);background:var(--ink);color:var(--tx);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(34,211,238,.32);color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ink3);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cy),var(--bl));border:2px solid var(--ink3);border-radius:7px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--mg),var(--vi))}
+::-webkit-scrollbar-corner{background:var(--ink3)}
+
+.bg{position:fixed;inset:0;z-index:-4;pointer-events:none;background:
+  radial-gradient(1150px 720px at 4% -12%,rgba(34,211,238,.19),transparent 62%),
+  radial-gradient(950px 640px at 100% 2%,rgba(167,139,250,.19),transparent 60%),
+  radial-gradient(1050px 800px at 46% 122%,rgba(244,114,182,.12),transparent 62%),
+  linear-gradient(180deg,var(--ink),var(--ink2) 52%,var(--ink3))}
+.bgd{position:fixed;inset:-26%;z-index:-3;pointer-events:none;opacity:.5;will-change:transform;
+  background:radial-gradient(440px 400px at 22% 30%,rgba(79,124,255,.18),transparent 66%),
+             radial-gradient(540px 380px at 76% 66%,rgba(34,211,238,.14),transparent 66%);
+  animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.08)}}
+.bgg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.3;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='.55'/></svg>")}
+.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(120,190,230,.07) 3px 4px)}
+
+.top{position:sticky;top:0;z-index:220;height:var(--hh);display:flex;align-items:center;gap:13px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(5,8,15,.96),rgba(5,8,15,.82));border-bottom:1px solid var(--line2);backdrop-filter:blur(18px) saturate(1.3)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer}
+.mark{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;font:800 14px var(--mono);
+  background:linear-gradient(135deg,var(--cy),var(--bl) 55%,var(--vi));color:#04121b;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 22px rgba(34,211,238,.32)}
+.bt{display:flex;flex-direction:column;line-height:1.15}
+.bt b{font:800 15px var(--sans);letter-spacing:-.2px}
+.bt b i{font-style:normal;color:var(--cy)}
+.bt span{font:600 9px var(--mono);letter-spacing:1.1px;color:var(--mut);text-transform:uppercase}
+.nav{display:flex;gap:3px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav::-webkit-scrollbar{height:0}
+.nav button{background:transparent;border:1px solid transparent;color:var(--mut);font:650 12.5px var(--sans);padding:7px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:color var(--d1),background var(--d1)}
+.nav button:hover{color:var(--tx);background:rgba(96,172,222,.1)}
+.nav button.on{color:#04121b;background:linear-gradient(92deg,var(--cy),var(--bl))}
+.who{text-align:right;font-size:11px;line-height:1.3;white-space:nowrap}
+.who b{display:block;font-size:12.5px}
+.who span{color:var(--mut)}
+.hact{display:flex;gap:6px;align-items:center}
+
+.btn{font:650 12.5px var(--sans);color:var(--tx);cursor:pointer;background:rgba(96,172,222,.09);border:1px solid var(--line2);border-radius:9px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;transition:transform var(--d1),border-color var(--d1),color var(--d1),box-shadow var(--d1);touch-action:manipulation}
+.btn:hover{color:var(--cy);border-color:var(--cy);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.p{background:linear-gradient(92deg,var(--cy),var(--bl));border-color:transparent;color:#04121b;font-weight:750}
+.btn.p:hover{color:#04121b;box-shadow:0 8px 24px rgba(34,211,238,.34)}
+.btn.g{background:linear-gradient(92deg,#16a34a,var(--gr));border-color:transparent;color:#04240f;font-weight:750}
+.btn.g:hover{color:#04240f;box-shadow:0 8px 24px rgba(74,222,128,.3)}
+.btn.a{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.46);color:var(--am)}
+.btn.a:hover{color:var(--am);border-color:var(--am)}
+.btn.r{background:rgba(255,84,112,.13);border-color:rgba(255,84,112,.46);color:var(--rd)}
+.btn.r:hover{color:var(--rd);border-color:var(--rd)}
+.btn.m{background:rgba(244,114,182,.13);border-color:rgba(244,114,182,.46);color:var(--mg)}
+.btn.m:hover{color:var(--mg);border-color:var(--mg)}
+.btn.v{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.46);color:var(--vi)}
+.btn.v:hover{color:var(--vi);border-color:var(--vi)}
+.btn.s{padding:6px 10px;font-size:11.5px;border-radius:7px}
+.btn.xs{padding:4px 8px;font-size:10.5px;border-radius:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mono{font-family:var(--mono)}
+.muted{color:var(--mut)}
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) var(--dw);gap:20px;max-width:1740px;margin:0 auto;padding:20px 16px 60px}
+.main{min-width:0}
+.screen{animation:fade var(--d3) cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font-size:22px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.sh .num{font:800 10.5px var(--mono);color:#04121b;background:linear-gradient(92deg,var(--cy),var(--vi));padding:4px 8px;border-radius:6px;letter-spacing:1.1px}
+.sh p{color:var(--mut);font-size:12.5px;max-width:76ch}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:17px;backdrop-filter:blur(11px);transition:border-color var(--d2),box-shadow var(--d2)}
+.card:hover{border-color:var(--line2)}
+.card h3{font-size:14.5px;font-weight:750;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.hint{color:var(--mut);font-size:11.5px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.m3{grid-column:span 3}.m4{grid-column:span 4}.m6{grid-column:span 6}.m8{grid-column:span 8}.m12{grid-column:1/-1}
+.sep{height:1px;background:var(--line);margin:13px 0}
+
+.feat{grid-column:span 6;background:linear-gradient(135deg,rgba(29,78,216,.5),rgba(124,58,237,.42) 55%,rgba(192,38,211,.36));border:1px solid var(--line2);color:#fff}
+.feat .big{font-size:21px;font-weight:800;margin:9px 0;line-height:1.25}
+.feat .meta{display:flex;gap:12px;flex-wrap:wrap;font:600 11px var(--mono);opacity:.9;margin-top:8px}
+.stat{grid-column:span 3}
+.stat b{font:800 27px var(--mono);color:var(--cy);display:block;letter-spacing:-1px}
+.stat span{font-size:11.5px;color:var(--mut)}
+.bar{height:8px;border-radius:5px;background:rgba(96,172,222,.16);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--bl),var(--gr));transition:width var(--d3)}
+
+.chip{font:800 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;display:inline-block;color:var(--tone,var(--cy));background:color-mix(in srgb,var(--tone,var(--cy)) 15%,transparent);border:1px solid color-mix(in srgb,var(--tone,var(--cy)) 42%,transparent)}
+.tag{font:600 10.5px var(--mono);padding:2px 8px;border-radius:20px;background:rgba(167,139,250,.15);color:#d3c2ff;border:1px solid rgba(167,139,250,.3)}
+.fresh{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--sans);color:var(--tone,var(--gr))}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.dot.pulse{animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.art{cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.art:hover{border-color:var(--cy);box-shadow:0 10px 28px rgba(34,211,238,.16);transform:translateY(-2px)}
+.art .ico{font-size:24px}
+.art h4{font-size:14px;font-weight:750;line-height:1.3}
+.art .desc{color:var(--mut);font-size:11.5px}
+.art .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.rating{font:700 11px var(--mono);color:var(--am)}
+
+.step{display:flex;gap:12px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surf2);transition:border-color var(--d1),box-shadow var(--d1)}
+.step.done{opacity:.62}
+.step.cur{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.step-n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 12px var(--mono);background:rgba(96,172,222,.16);color:var(--cy)}
+.step.done .step-n{background:rgba(74,222,128,.18);color:var(--gr)}
+.step-b{flex:1;min-width:0}
+.step-b b{font-size:13px}
+.step-b p{font-size:11.5px;color:var(--mut)}
+
+input,textarea,select{width:100%;background:rgba(4,8,15,.74);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:9px 11px;font:13.5px var(--sans);transition:border-color var(--d1),box-shadow var(--d1);touch-action:manipulation}
+textarea{font-family:var(--mono);font-size:12.5px;min-height:96px;resize:vertical;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+input.bad,textarea.bad{border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,84,112,.16)}
+.field{margin-bottom:11px}
+.field label{display:block;font:700 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.check{display:flex;align-items:center;gap:7px;font:600 11.5px var(--mono);color:var(--mut);padding:4px 0;cursor:pointer}
+.check input{width:auto;accent-color:var(--cy)}
+
+.sandbox{background:#04070d;border:1px solid var(--line2);border-radius:11px;overflow:hidden;margin-top:10px}
+.sandbox-h{display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(96,172,222,.08);font:600 11px var(--mono);color:var(--mut)}
+.sandbox-h i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.sandbox-b{padding:12px}
+.out{font:12px var(--mono);white-space:pre-wrap;margin-top:10px;padding:10px;border-radius:8px;background:rgba(4,8,15,.8);min-height:46px;color:var(--mut)}
+.out.ok{color:var(--gr);border:1px solid rgba(74,222,128,.35)}
+.out.err{color:var(--rd);border:1px solid rgba(255,84,112,.35)}
+.hintbox{margin-top:9px;padding:9px 11px;border-radius:8px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--am);font-size:11.5px}
+.syntax{font:600 10.5px var(--mono);margin-top:6px}
+.syntax.ok{color:var(--gr)}.syntax.bad{color:var(--am)}
+.sticky-bar{position:sticky;bottom:12px;margin-top:12px;padding:11px;border-radius:11px;background:linear-gradient(92deg,rgba(22,163,74,.22),rgba(74,222,128,.14));border:1px solid rgba(74,222,128,.4);backdrop-filter:blur(10px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.doc h4{font-size:14px;margin:12px 0 5px;color:var(--cy)}
+.doc p{font-size:13px;color:#cfe2f0;margin-bottom:6px}
+.snippet{background:#04070d;border:1px solid var(--line);border-radius:9px;padding:10px;font:12px var(--mono);color:#bfe6f5;margin-top:8px;white-space:pre-wrap}
+.preview{background:rgba(4,8,15,.6);border:1px dashed var(--line2);border-radius:10px;padding:13px;font-size:12.5px;min-height:60px}
+.comment{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.comment b{font-size:12px}
+.comment p{font-size:12.5px;color:#cfe2f0;margin-top:3px}
+.ans{margin-top:7px;padding:8px 10px;border-radius:8px;background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.3);color:var(--gr);font-size:12px}
+
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font:800 9.5px var(--mono);letter-spacing:.9px;text-transform:uppercase;position:sticky;top:0;background:var(--ink4);z-index:2}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:380px;scrollbar-color:var(--cy) var(--ink3)}
+.tw:hover{scrollbar-color:var(--mg) var(--ink3)}
+.mc{font-family:var(--mono);font-size:11.5px}
+.empty{color:var(--mut);text-align:center;padding:22px;font-size:12.5px}
+
+.login{max-width:460px;margin:56px auto}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-bottom:8px;cursor:pointer;transition:border-color var(--d1),transform var(--d1)}
+.acct:hover{border-color:var(--cy);transform:translateY(-1px)}
+.acct b{font-size:12.5px}
+.acct span{font-size:11px;color:var(--mut)}
+
+.modal{position:fixed;inset:0;z-index:990;background:var(--scrim);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--ink2);border:1px solid var(--line2);border-radius:15px;padding:21px;box-shadow:0 26px 84px rgba(0,0,0,.62);animation:pop var(--d2) cubic-bezier(.2,.7,.2,1);scrollbar-color:var(--cy) var(--ink3)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mt{font-size:17px;font-weight:800;margin-bottom:5px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.x{border:1px solid var(--line2);background:transparent;color:var(--mut);width:29px;height:29px;flex:none;border-radius:8px;cursor:pointer;font-size:14px;line-height:1}
+.x:hover{color:var(--rd);border-color:var(--rd)}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(540px,100%);z-index:995;background:linear-gradient(180deg,var(--ink2),var(--ink3));border-left:1px solid var(--line2);box-shadow:-24px 0 80px rgba(0,0,0,.6);overflow-y:auto;padding:21px;animation:slide var(--d3) cubic-bezier(.2,.7,.2,1);scrollbar-color:var(--cy) var(--ink3)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.scrim2{position:fixed;inset:0;z-index:994;background:rgba(3,6,12,.66);backdrop-filter:blur(4px)}
+
+.dock{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(8,13,23,.96),rgba(12,20,34,.93));border:1px solid var(--line2);border-radius:15px;overflow:hidden;box-shadow:0 22px 64px rgba(0,0,0,.55)}
+.dh{padding:11px 13px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(92deg,rgba(34,211,238,.15),rgba(167,139,250,.12))}
+.dh b{font:800 11px var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.dh span{font:700 10px var(--mono);color:var(--mut)}
+.dh span.rec{color:var(--rd);animation:blink 1.1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.35}}
+.db{overflow-y:auto;padding:12px 13px;display:flex;flex-direction:column;gap:11px;scrollbar-color:var(--cy) var(--ink3)}
+.db:hover{scrollbar-color:var(--mg) var(--ink3)}
+.dsep{font:800 8.5px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--warm);padding-top:5px;border-top:1px solid var(--line)}
+.timer{font:800 31px var(--mono);text-align:center;letter-spacing:-1.5px;padding:10px;border-radius:11px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);color:var(--cy)}
+.timer.run{color:var(--rd);background:rgba(255,84,112,.09);border-color:rgba(255,84,112,.34)}
+.timer.done{color:var(--gr);background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.34)}
+.seg{display:flex;gap:3px;background:rgba(4,8,15,.6);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{flex:1;font:700 10.5px var(--mono);padding:6px 3px;border:none;border-radius:6px;background:transparent;color:var(--mut);cursor:pointer;transition:background var(--d1),color var(--d1)}
+.seg button:hover{color:var(--tx)}
+.seg button.on{background:linear-gradient(92deg,var(--cy),var(--bl));color:#04121b}
+.pstep{display:flex;gap:8px;align-items:center;font:600 11px var(--sans);color:var(--mut)}
+.pstep i{width:17px;height:17px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:800 9px var(--mono);font-style:normal}
+.pstep.hit{color:var(--tx)}
+.pstep.hit i{background:var(--gr);border-color:var(--gr);color:#04240f}
+.feed{max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-color:var(--cy) var(--ink3)}
+.feed div{font:600 10.5px var(--mono);padding:4px 7px;border-radius:6px;background:rgba(4,8,15,.5);border-left:2px solid var(--cy);color:#bfe0f2}
+.feed div.err{border-left-color:var(--rd);color:#ffc4cf}
+.df{padding:10px 13px;border-top:1px solid var(--line2);display:flex;gap:6px;flex-wrap:wrap;background:rgba(4,8,15,.5)}
+.dnote{font:500 9.5px var(--sans);color:var(--mut);padding:0 13px 10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:600 11px var(--mono)}
+.kv span{color:var(--mut)}
+.kv b{color:var(--cy)}
+
+.toasts{position:fixed;right:16px;bottom:16px;z-index:980;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.toast{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:12.5px;background:var(--scrim);border:1px solid var(--line2);border-left:3px solid var(--tone,var(--cy));backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:pop var(--d2) cubic-bezier(.2,.7,.2,1)}
+.toast.out{opacity:0;transition:opacity var(--d2)}
+.tact{margin-left:auto;border:1px solid var(--cy);background:transparent;color:var(--cy);border-radius:6px;padding:3px 9px;font:700 11px var(--sans);cursor:pointer;white-space:nowrap}
+
+@media(max-width:1280px){:root{--dw:306px}.m3{grid-column:span 6}.feat{grid-column:span 12}}
+@media(max-width:1020px){
+  .lay{grid-template-columns:minmax(0,1fr);padding-bottom:calc(46vh + 24px)}
+  .dock{position:fixed;left:9px;right:9px;bottom:9px;top:auto;max-height:46vh;z-index:200;border-radius:14px}
+  .m3,.m4,.m6,.m8{grid-column:1/-1}
+  .toasts{bottom:calc(46vh + 16px)}
+}
+@media(max-width:640px){.bt span{display:none}.who{display:none}.lay{padding:14px 11px calc(50vh + 22px)}.dock{max-height:50vh}}
+@media (prefers-reduced-motion:reduce){.bgd{animation:none}.screen{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bgd"></div><div class="bgg"></div><div class="bgs"></div>
+
+<header class="top" id="top" hidden>
+  <div class="brand" data-act="go" data-id="overview"><span class="mark">📘</span>
+    <span class="bt"><b>Dev<i>Docs</i></b><span>база знаний · онбординг · v3</span></span></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="who" id="who"></div>
+  <div class="hact">
+    <button class="btn s" data-act="go" data-id="journal">Журнал</button>
+    <button class="btn s r" data-act="logout">Выйти</button>
+  </div>
+</header>
+
+<div id="login">
+  <div class="login">
+    <div class="card">
+      <div class="row" style="gap:10px;margin-bottom:6px"><span class="mark">📘</span><h2 style="font-size:20px">DevDocs</h2></div>
+      <p class="hint">База знаний команды с индикатором актуальности, интерактивной песочницей и онбордингом. Выберите учётную запись или введите данные вручную.</p>
+      <div class="sep"></div>
+      <form id="f-login">
+        <div class="field"><label>Логин</label><input name="login" autocomplete="username"></div>
+        <div class="field"><label>Пароль</label><input name="password" type="password" autocomplete="current-password"></div>
+        <button class="btn p" style="width:100%">Войти в систему</button>
+        <p id="login-err" class="hint" style="color:var(--rd);margin-top:8px" hidden></p>
+      </form>
+      <div class="sep"></div>
+      <div id="accts"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lay" id="shell" hidden>
+  <main class="main">
+    <section class="screen" id="s-overview" hidden></section>
+    <section class="screen" id="s-onboarding" hidden></section>
+    <section class="screen" id="s-kb" hidden></section>
+    <section class="screen" id="s-article" hidden></section>
+    <section class="screen" id="s-myarticles" hidden></section>
+    <section class="screen" id="s-editor" hidden></section>
+    <section class="screen" id="s-questions" hidden></section>
+    <section class="screen" id="s-moderation" hidden></section>
+    <section class="screen" id="s-analytics" hidden></section>
+    <section class="screen" id="s-scenarios" hidden></section>
+    <section class="screen" id="s-journal" hidden></section>
+    <section class="screen" id="s-profile" hidden></section>
+  </main>
+
+  <aside class="dock" id="dock">
+    <div class="dh"><b>Режим тестирования</b><span id="dstate">ожидание</span></div>
+    <div class="db">
+      <div class="dsep">Испытуемый и сценарий</div>
+      <div class="field" style="margin:0"><label>Испытуемый</label><input id="t-name" placeholder="Например, Даниэль"></div>
+      <div class="field" style="margin:0"><label>Сценарий</label><select id="t-sc"></select></div>
+      <div class="field" style="margin:0"><label>Попытка</label>
+        <div class="seg" id="t-try"><button class="on" data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="timer" id="timer">00:00.0</div>
+      <div class="row"><button class="btn p s" data-act="test-start" style="flex:1">▶ Старт замера</button>
+        <button class="btn s" data-act="test-stop">Стоп</button></div>
+      <div class="dsep">Прогресс сценария</div>
+      <div id="t-progress" style="display:flex;flex-direction:column;gap:5px"></div>
+      <div class="kv" id="t-norm"></div>
+      <div class="dsep">Последние события</div>
+      <div class="feed" id="t-feed"></div>
+      <div class="dsep">Сеанс</div>
+      <div class="kv"><span>correlation_id</span><b id="t-sid">—</b></div>
+      <div class="kv"><span>записей в журнале</span><b id="t-count">0</b></div>
+    </div>
+    <div class="df">
+      <button class="btn s" data-act="reset-demo">Сброс демо</button>
+      <button class="btn s" data-act="export" data-id="csv">CSV</button>
+      <button class="btn s" data-act="export" data-id="jsonl">JSONL</button>
+      <button class="btn s" data-act="export" data-id="txt">TXT</button>
+    </div>
+    <div class="dnote">Достижение эталонной последовательности распознаётся автоматически.</div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden></div>
+<div class="scrim2" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+/* ═══════════════════════════ ДАННЫЕ ═══════════════════════════ */
+const ACCOUNTS=[
+ {id:"u_2001",login:"ivanov",password:"1234",name:"А.И. Иванов",role:"junior"},
+ {id:"u_2002",login:"petrova",password:"1234",name:"М.С. Петрова",role:"senior"},
+ {id:"u_2003",login:"sidorov",password:"admin",name:"Д.В. Сидоров",role:"teamlead"}];
+const ROLES={junior:"Junior Developer",senior:"Senior Developer",teamlead:"Team Lead / Admin"};
+const MENU={
+ junior:[["overview","Обзор"],["onboarding","Онбординг"],["kb","База знаний"],["scenarios","Сценарии"],["journal","Журнал"],["profile","Профиль"]],
+ senior:[["overview","Обзор"],["myarticles","Мои статьи"],["questions","Вопросы"],["kb","База знаний"],["scenarios","Сценарии"],["journal","Журнал"],["profile","Профиль"]],
+ teamlead:[["overview","Обзор"],["moderation","Модерация"],["analytics","Аналитика"],["kb","База знаний"],["scenarios","Сценарии"],["journal","Журнал"],["profile","Профиль"]]};
+const SCREENS={
+ junior:["overview","onboarding","kb","article","scenarios","journal","profile"],
+ senior:["overview","myarticles","editor","questions","kb","article","scenarios","journal","profile"],
+ teamlead:["overview","moderation","analytics","kb","article","scenarios","journal","profile"]};
+const PARENT={article:"kb",editor:"myarticles"};
+const SCREEN_LOG={
+ overview:()=>["open_overview","screen","overview"],
+ onboarding:()=>["open_onboarding","screen","onboarding"],
+ kb:()=>["open_kb","screen","kb"],
+ article:()=>["open_article","article",S.articleId||"unknown"],
+ myarticles:()=>["open_my_articles","screen","myarticles"],
+ editor:()=>S.editorMode==="edit"?["open_editor","article",S.editArticleId]:["create_article","article","new"],
+ questions:()=>["open_questions","screen","questions"],
+ moderation:()=>["open_moderation","screen","moderation"],
+ analytics:()=>["open_analytics","screen","analytics"],
+ scenarios:()=>["open_scenarios","screen","scenarios"],
+ journal:()=>["open_journal","screen","journal"],
+ profile:()=>["open_profile","screen","profile"]};
+const SCENARIOS=[
+ {id:1,name:"Прохождение шага онбординга с песочницей",role:"junior",norm:14.74,
+  steps:["open_onboarding","open_article",{action:"run_sandbox",outcome:"success"},"complete_step"],
+  labels:["Открыть онбординг","Открыть статью шага","Успешно выполнить команду","Отметить шаг"]},
+ {id:2,name:"Обработка ошибки в песочнице",role:"junior",norm:18.02,
+  steps:[{action:"run_sandbox",outcome:"failure"},{action:"run_sandbox",outcome:"success"},"complete_step"],
+  labels:["Ошибочная команда","Успешная команда","Отметить шаг"]},
+ {id:3,name:"Создание статьи с привязкой к репозиторию",role:"senior",norm:33.84,
+  steps:["create_article","link_repo","add_task","save_draft","send_moderation"],
+  labels:["Открыть редактор","Привязать файл","Добавить задание","Сохранить черновик","Отправить на модерацию"]},
+ {id:4,name:"Ответ на вопрос и актуализация статьи",role:"senior",norm:20.70,
+  steps:["open_question","answer_question","update_article"],
+  labels:["Открыть вопрос","Ответить","Актуализировать статью"]},
+ {id:5,name:"Модерация статьи и назначение наставника",role:"teamlead",norm:14.40,
+  steps:["open_moderation","publish_article","open_analytics","assign_mentor"],
+  labels:["Открыть модерацию","Опубликовать","Открыть аналитику","Назначить наставника"]}];
+const REPO_FILES=["docker-compose.yml",".env.example","services.yaml",".gitlab-ci.yml","README.md","Dockerfile"];
+const CMD_DIR=["docker --version","docker-compose up -d","git status","git checkout -b feature/TASK-123","npm install","kubectl get services","cp .env.example .env"];
+const TEMPLATES={
+ "Инструкция по настройке":{title:"Настройка локального окружения",body:"## Установка\nУстановите Docker Desktop и поднимите сервисы командой docker-compose up -d.\n## Проверка\nПроверьте установку командой docker --version.",tags:"docker, setup",repo:["docker-compose.yml",".env.example"],cmd:"docker --version",hint:"Используйте флаг --version для проверки установки Docker"},
+ "Описание архитектуры":{title:"Архитектура модуля",body:"## Обзор\nКомпоненты системы и их взаимодействие через брокер сообщений.\n## Потоки данных\nОписание обмена сообщениями между сервисами.",tags:"architecture, backend",repo:["services.yaml"],cmd:"",hint:""},
+ "Решение типовой ошибки":{title:"Решение типовой ошибки",body:"## Симптом\nОписание ошибки и условия воспроизведения.\n## Решение\nПошаговые действия по устранению.",tags:"troubleshooting",repo:[],cmd:"",hint:""}};
+const ANSWER_TPL=[
+ "Обновите инструмент до последней версии и повторите команду проверки.",
+ "Проверьте конфигурацию в .env и перезапустите сервисы командой docker-compose up -d.",
+ "Используйте шаблон именования feature/TASK-123-описание; для задач без номера укажите slug задачи."];
+const FRESH={green:["var(--gr)","Актуально"],yellow:["var(--am)","Обновляется"],red:["var(--rd)","Устарело"]};
+const KEY="devdocs_final_v3";
+
+function seedData(){return{
+ articles:[
+  {id:"art_001",icon:"🐳",title:"Настройка локального окружения (Docker)",desc:"Пошаговая инструкция с интерактивной песочницей",tags:["docker","setup"],freshness:"green",rating:4.9,author:"М.С. Петрова",status:"published",repo:["docker-compose.yml",".env.example"],content:"## Установка Docker\nУстановите Docker Desktop и убедитесь, что демон запущен. Склонируйте репозиторий и поднимите сервисы командой docker-compose up -d.\n## Проверка\nПроверьте корректность установки командой docker --version.",snippet:"docker-compose up -d",task:{command:"docker --version",hint:"Используйте флаг --version для проверки установки Docker"},updated:"2026-11-01"},
+  {id:"art_002",icon:"🏗️",title:"Архитектура микросервисов",desc:"Обзор взаимодействия сервисов проекта",tags:["architecture","backend"],freshness:"green",rating:4.8,author:"М.С. Петрова",status:"published",repo:["services.yaml"],content:"## Обзор\nСистема состоит из API-шлюза, сервиса аутентификации и сервиса данных. Взаимодействие построено на асинхронных сообщениях через брокер.\n## Схемы БД\nКаждый сервис имеет собственную схему БД.",snippet:"kubectl get services",task:null,updated:"2026-10-20"},
+  {id:"art_003",icon:"🔀",title:"Git-воркфлоу команды",desc:"Ветвление, коммиты и Pull Request",tags:["git","workflow"],freshness:"yellow",rating:4.7,author:"М.С. Петрова",status:"published",repo:[".gitlab-ci.yml"],content:"## Ветвление\nОсновная ветка — main. Feature-ветки именуются по шаблону feature/TASK-123-описание.\n## Слияние\nПеред слиянием обязателен code review и зелёный CI.",snippet:"git checkout -b feature/TASK-123-auth",task:null,updated:"2026-11-08"},
+  {id:"art_004",icon:"🔍",title:"Code Review: стандарты",desc:"Как проходить ревью в нашей команде",tags:["review","standards"],freshness:"red",rating:4.6,author:"Д.В. Сидоров",status:"published",repo:[],content:"## Стандарты ревью\nКаждый PR проверяется минимум одним senior-разработчиком. Обращайте внимание на читаемость, покрытие тестами и отсутствие дублирования.",snippet:"",task:null,updated:"2026-09-15"},
+  {id:"art_005",icon:"🧩",title:"Переменные окружения и секреты",desc:"Черновик статьи для новых сотрудников",tags:["config","secrets"],freshness:"green",rating:0,author:"М.С. Петрова",status:"moderation",repo:[".env.example"],content:"## Быстрый старт\nСекреты не попадают в репозиторий; локально используется .env, в кластере — секрет-хранилище.",snippet:"cp .env.example .env",task:{command:"cp .env.example .env",hint:"Скопируйте пример конфигурации"},updated:"2026-11-10"},
+  {id:"art_006",icon:"🚀",title:"CI/CD: пайплайны проекта",desc:"Стадии сборки и деплоя",tags:["ci","devops"],freshness:"green",rating:0,author:"М.С. Петрова",status:"moderation",repo:[".gitlab-ci.yml"],content:"## Стадии\nbuild → test → deploy. Каждая стадия запускается только при зелёном предыдущем шаге.",snippet:"gitlab-ci lint",task:{command:"git status",hint:"Проверьте состояние рабочего дерева"},updated:"2026-11-12"}],
+ checklist:[
+  {id:"step_1",title:"Знакомство с командой и процессами",done:true},
+  {id:"step_2",title:"Доступы к репозиториям и сервисам",done:true},
+  {id:"step_3",title:"Настройка IDE и линтеров",done:true},
+  {id:"step_4",title:"Первый коммит и Pull Request",done:true},
+  {id:"step_5",title:"Настройка локального окружения (Docker)",done:false,articleId:"art_001",current:true},
+  {id:"step_6",title:"Архитектура микросервисов",done:false,articleId:"art_002"},
+  {id:"step_7",title:"Git-воркфлоу команды",done:false,articleId:"art_003"},
+  {id:"step_8",title:"Code Review: стандарты",done:false,articleId:"art_004"},
+  {id:"step_9",title:"Работа с CI/CD",done:false},
+  {id:"step_10",title:"Первая задача в спринте",done:false}],
+ questions:[
+  {id:"q_001",articleId:"art_003",author:"А.И. Иванов",text:"Как правильно именовать feature-ветки для задач без номера в трекере?",status:"open",answer:null},
+  {id:"q_002",articleId:"art_001",author:"А.И. Иванов",text:"Что делать, если docker-compose падает с ошибкой занятого порта?",status:"open",answer:null}],
+ team:[
+  {id:"u_2001",name:"А.И. Иванов",role:"junior",progress:40,mentor:null},
+  {id:"u_2002",name:"М.С. Петрова",role:"senior",progress:100,mentor:null},
+  {id:"u_2003",name:"Д.В. Сидоров",role:"teamlead",progress:100,mentor:null}]};}
+
+/* ═══════════════════════════ СОСТОЯНИЕ ═══════════════════════════ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=p=>p+"_"+Math.random().toString(36).slice(2,7);
+const stamp=()=>new Date().toISOString();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+let S=load()||{session:null,sid:null,screen:null,articleId:null,editArticleId:null,editorMode:"create",questionId:null,kbFilters:{},data:seedData(),log:[],passed:{},modSel:[],test:{sc:1,try:1,name:"",running:false,t0:0,ms:0,done:false,startIdx:0}};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function me(){return ACCOUNTS.find(a=>a.id===S.session)||null}
+function artById(id){return S.data.articles.find(a=>a.id===id)}
+function progress(){const d=S.data.checklist.filter(s=>s.done).length;return Math.round(d/S.data.checklist.length*100)}
+function actorName(id){const a=ACCOUNTS.find(x=>x.id===id);return a?a.name:id}
+
+/* ═══════════════════════════ ЖУРНАЛ ═══════════════════════════ */
+function logEvent(action,objectType,objectId,outcome,changes){
+ const u=me();
+ S.log.push({timestamp:stamp(),actor_id:u?u.id:"guest",actor_role:u?u.role:"guest",action,object_type:objectType,object_id:objectId,outcome:outcome||"success",changes:changes||{},context:{correlation_id:S.sid||"auth",screen:S.screen||"login",user_agent:navigator.userAgent.slice(0,48)}});
+ save();renderDock();detectTest();
+}
+function csvCell(v){const s=typeof v==="string"?v:JSON.stringify(v??{});return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function toCSV(){return "timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context\n"+S.log.map(e=>[e.timestamp,e.actor_id,e.actor_role,e.action,e.object_type,e.object_id,e.outcome,csvCell(e.changes),csvCell(e.context)].join(",")).join("\n")}
+function toJSONL(){return S.log.map(e=>JSON.stringify({timestamp:e.timestamp,actor:{id:e.actor_id,role:e.actor_role},action:e.action,object:{type:e.object_type,id:e.object_id},outcome:e.outcome,changes:e.changes,context:e.context})).join("\n")}
+function toTXT(){return S.log.map(e=>`${e.timestamp} actor=${e.actor_id} role=${e.actor_role} action=${e.action} object=${e.object_type}:${e.object_id} outcome=${e.outcome} corr=${e.context.correlation_id}`+(Object.keys(e.changes).length?" change="+JSON.stringify(e.changes):"")).join("\n")}
+function download(name,text){const b=new Blob([text],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function matchStep(e,step){return typeof step==="string"?e.action===step:(e.action===step.action&&e.outcome===step.outcome)}
+function analyze(){
+ const sessions={};S.log.forEach(e=>{const sid=e.context.correlation_id;(sessions[sid]=sessions[sid]||[]).push(e)});
+ const rows=[];
+ Object.entries(sessions).forEach(([sid,evs])=>{SCENARIOS.forEach(sc=>{let i=0,first=null,last=null;
+  evs.forEach(e=>{const st=sc.steps[i];if(!st)return;if(matchStep(e,st)){if(i===0)first=e;last=e;i++;if(i===sc.steps.length){rows.push({sc,sid,actor:first.actor_id,ms:new Date(last.timestamp)-new Date(first.timestamp)});i=0;first=null;last=null}}})})});
+ return{sessions,rows};
+}
+
+/* ═══════════════════════════ UI-ХЕЛПЕРЫ ═══════════════════════════ */
+function toast(text,tone,action){
+ const el=document.createElement("div");el.className="toast";
+ el.style.setProperty("--tone",{g:"var(--gr)",r:"var(--rd)",a:"var(--am)",m:"var(--mg)"}[tone]||"var(--cy)");
+ el.innerHTML=`<span>${tone==="g"?"✓":tone==="r"?"✕":tone==="a"?"!":"•"}</span><span>${esc(text)}</span>`;
+ if(action){const b=document.createElement("button");b.className="tact";b.textContent=action.label;b.onclick=()=>{action.fn();el.remove()};el.appendChild(b)}
+ $("#toasts").appendChild(el);setTimeout(()=>{el.classList.add("out");setTimeout(()=>el.remove(),260)},action?7000:3400);
+}
+function openModal(html){$("#modal").innerHTML=`<div class="mbox">${html}</div>`;$("#modal").hidden=false}
+function closeModal(){$("#modal").hidden=true;$("#modal").innerHTML=""}
+function openDrawer(html){$("#drawer").innerHTML=html;$("#drawer").hidden=false;$("#scrim").hidden=false;document.body.style.overflow="hidden"}
+function closeDrawer(){$("#drawer").hidden=true;$("#scrim").hidden=true;$("#drawer").innerHTML="";document.body.style.overflow=""}
+function freshBadge(f){const v=FRESH[f]||FRESH.green;return `<span class="fresh" style="--tone:${v[0]}"><span class="dot pulse"></span>${v[1]}</span>`}
+function statusTag(s){const m={published:["var(--gr)","Опубликована"],moderation:["var(--am)","На модерации"],draft:["var(--bl)","Черновик"],rejected:["var(--rd)","Отклонена"],open:["var(--am)","Открыт"],answered:["var(--gr)","Отвечен"]};const v=m[s]||["var(--cy)",s];return `<span class="chip" style="--tone:${v[0]}">${v[1]}</span>`}
+function artCard(a){return `<div class="card m4 art" data-act="open-article" data-id="${a.id}">
+ <div class="ico">${a.icon||"📄"}</div><h4>${esc(a.title)}</h4><div class="desc">${esc(a.desc||"")}</div>
+ <div class="row">${a.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>
+ <div class="foot"><span class="rating">⭐ ${a.rating||"—"}</span>${freshBadge(a.freshness)}</div></div>`}
+
+/* ═══════════════════════════ НАВИГАЦИЯ ═══════════════════════════ */
+function go(screen){
+ const u=me();if(!u)return;
+ if(!SCREENS[u.role].includes(screen))screen=MENU[u.role][0][0];
+ S.screen=screen;
+ $$(".screen").forEach(s=>s.hidden=true);
+ const sec=$("#s-"+screen);if(sec)sec.hidden=false;
+ const active=PARENT[screen]||screen;
+ $("#nav").innerHTML=MENU[u.role].map(([id,name])=>`<button data-act="go" data-id="${id}" class="${id===active?"on":""}">${name}</button>`).join("");
+ const lg=SCREEN_LOG[screen];if(lg){const[a,t,id]=lg();logEvent(a,t,id)}
+ const r={overview:rOverview,onboarding:rOnboarding,kb:rKB,article:rArticle,myarticles:rMyArticles,editor:rEditor,questions:rQuestions,moderation:rModeration,analytics:rAnalytics,scenarios:rScenarios,journal:rJournal,profile:rProfile}[screen];
+ if(r)r();
+ save();window.scrollTo({top:0,behavior:"smooth"});
+}
+function render(){
+ const u=me();
+ if(!u){$("#login").hidden=false;$("#shell").hidden=true;$("#top").hidden=true;return}
+ $("#login").hidden=true;$("#shell").hidden=false;$("#top").hidden=false;
+ $("#who").innerHTML=`<b>${esc(u.name)}</b><span>${ROLES[u.role]}</span>`;
+ go(S.screen||MENU[u.role][0][0]);
+}
+
+/* ═══════════════════════════ ЭКРАНЫ ═══════════════════════════ */
+function rOverview(){
+ const u=me(),pub=S.data.articles.filter(a=>a.status==="published");
+ const freshPct=pub.length?Math.round(pub.filter(a=>a.freshness==="green").length/pub.length*100):0;
+ let feature="",stats="";
+ if(u.role==="junior"){
+  const cur=S.data.checklist.find(s=>s.current&&!s.done)||S.data.checklist.find(s=>!s.done);
+  feature=`<div class="card feat"><h3>🔥 Текущий шаг онбординга</h3><div class="big">${esc(cur?cur.title:"Все шаги выполнены")}</div>
+   <p style="opacity:.9;font-size:12.5px">Интерактивная инструкция с песочницей: запускайте команды и получайте автоматическую проверку результата.</p>
+   <div class="meta"><span>👤 М.С. Петрова</span><span>⏱️ 10 мин</span>${freshBadge("green")}</div>
+   <div class="row" style="margin-top:12px"><button class="btn p" data-act="go" data-id="onboarding">Перейти к онбордингу</button>
+   ${cur&&cur.articleId?`<button class="btn" data-act="open-article" data-id="${cur.articleId}">Открыть статью</button>`:""}</div></div>`;
+  stats=`<div class="card stat"><span>Прогресс онбординга</span><b>${progress()}%</b><div class="bar"><i style="width:${progress()}%"></i></div><span style="margin-top:8px">${S.data.checklist.filter(s=>s.done).length} из ${S.data.checklist.length} шагов</span></div>
+   <div class="card stat"><span>Всего статей</span><b>${pub.length}</b><span style="margin-top:8px">${freshPct}% актуальны</span></div>`;
+ }else if(u.role==="senior"){
+  const openQ=S.data.questions.filter(q=>q.status==="open"&&artById(q.articleId)&&artById(q.articleId).author===u.name).length;
+  feature=`<div class="card feat"><h3>💬 Вопросы к вашим статьям</h3><div class="big">${openQ} вопрос(ов) ожидают ответа</div>
+   <p style="opacity:.9;font-size:12.5px">Отвечайте на вопросы читателей и актуализируйте документацию при изменении кода в репозитории.</p>
+   <div class="row" style="margin-top:12px"><button class="btn p" data-act="go" data-id="questions">Перейти к вопросам</button><button class="btn" data-act="art-new">Создать статью</button></div></div>`;
+  stats=`<div class="card stat"><span>Моих статей</span><b>${S.data.articles.filter(a=>a.author===u.name).length}</b><span style="margin-top:8px">включая черновики</span></div>
+   <div class="card stat"><span>Всего статей</span><b>${pub.length}</b><span style="margin-top:8px">${freshPct}% актуальны</span></div>`;
+ }else{
+  const mod=S.data.articles.filter(a=>a.status==="moderation").length;
+  const avg=Math.round(S.data.team.reduce((s,t)=>s+t.progress,0)/S.data.team.length);
+  feature=`<div class="card feat"><h3>🛡️ Статьи на модерации</h3><div class="big">${mod} статья(й) ожидают проверки</div>
+   <p style="opacity:.9;font-size:12.5px">Проверяйте соответствие стандартам компании и публикуйте материалы. Контролируйте прогресс адаптации команды.</p>
+   <div class="row" style="margin-top:12px"><button class="btn p" data-act="go" data-id="moderation">Перейти к модерации</button><button class="btn" data-act="go" data-id="analytics">Аналитика</button></div></div>`;
+  stats=`<div class="card stat"><span>Средний прогресс</span><b>${avg}%</b><div class="bar"><i style="width:${avg}%"></i></div><span style="margin-top:8px">по команде</span></div>
+   <div class="card stat"><span>Всего статей</span><b>${pub.length}</b><span style="margin-top:8px">${freshPct}% актуальны</span></div>`;
+ }
+ $("#s-overview").innerHTML=`<div class="sh"><div><h2><span class="num">М1</span> Рабочее пространство</h2><p>Сводка по роли, текущий контекст и короткие пути к задачам.</p></div></div>
+ <div class="grid">${feature}${stats}${pub.slice(0,3).map(artCard).join("")}</div>`;
+}
+function rOnboarding(){
+ $("#s-onboarding").innerHTML=`<div class="sh"><div><h2><span class="num">М2</span> Онбординг</h2><p>Персональный чеклист адаптации. Шаг можно отметить прямо в статье после успешного задания.</p></div>
+ <span class="chip" style="--tone:var(--cy)">${progress()}% · ${S.data.checklist.filter(s=>s.done).length}/${S.data.checklist.length}</span></div>
+ <div class="card m12" style="margin-bottom:14px"><div class="bar"><i style="width:${progress()}%"></i></div></div>
+ ${S.data.checklist.map((s,i)=>{const cur=!s.done&&!S.data.checklist.slice(0,i).some(x=>!x.done);
+  return `<div class="step ${s.done?"done":""} ${cur?"cur":""}"><div class="step-n">${s.done?"✓":i+1}</div>
+  <div class="step-b"><b>${esc(s.title)}</b><p>${s.done?"Шаг выполнен":cur?"Текущий шаг":"Ожидает выполнения"}</p></div>
+  <div class="row">${s.articleId?`<button class="btn s" data-act="open-article" data-id="${s.articleId}">Статья</button>`:""}
+  ${!s.done?`<button class="btn s g" data-act="complete-step" data-id="${s.id}">Отметить</button>`:""}</div></div>`}).join("")}`;
+}
+function rKB(){
+ const f=S.kbFilters;
+ let list=S.data.articles.filter(a=>a.status==="published");
+ if(f.q){const q=f.q.toLowerCase();list=list.filter(a=>(a.title+" "+a.tags.join(" ")).toLowerCase().includes(q))}
+ if(f.fresh)list=list.filter(a=>a.freshness===f.fresh);
+ const s=f.sort||"rating";
+ list.sort((a,b)=>s==="title"?a.title.localeCompare(b.title):s==="updated"?b.updated.localeCompare(a.updated):b.rating-a.rating);
+ $("#s-kb").innerHTML=`<div class="sh"><div><h2><span class="num">М3</span> База знаний</h2><p>Поиск по названию и тегам, фильтр свежести, сортировка.</p></div><span class="chip" style="--tone:var(--cy)">Найдено: ${list.length}</span></div>
+ <div class="card m12" style="margin-bottom:14px"><div class="row">
+  <input id="kb-q" placeholder="Поиск по названию и тегам…" value="${esc(f.q||"")}" style="flex:2;min-width:170px">
+  <select id="kb-fresh" style="flex:1;min-width:140px"><option value="">Свежесть: любая</option><option value="green" ${f.fresh==="green"?"selected":""}>Актуально</option><option value="yellow" ${f.fresh==="yellow"?"selected":""}>Обновляется</option><option value="red" ${f.fresh==="red"?"selected":""}>Устарело</option></select>
+  <select id="kb-sort" style="flex:1;min-width:140px"><option value="rating" ${s==="rating"?"selected":""}>По рейтингу</option><option value="title" ${s==="title"?"selected":""}>По названию</option><option value="updated" ${s==="updated"?"selected":""}>По дате</option></select>
+  <button class="btn p" data-act="kb-find">Найти</button><button class="btn" data-act="kb-reset">Сброс</button></div></div>
+ <div class="grid">${list.map(artCard).join("")||`<div class="card m12 empty">Статьи не найдены. Измените запрос или сбросьте фильтры.<br><br><button class="btn" data-act="kb-reset">Сбросить фильтры</button></div>`}</div>`;
+}
+function rArticle(){
+ const a=artById(S.articleId);if(!a){go("kb");return}
+ const u=me(),qs=S.data.questions.filter(q=>q.articleId===a.id),step=S.data.checklist.find(s=>s.articleId===a.id);
+ const canEdit=u.role==="senior"&&a.author===u.name,passed=!!S.passed[a.id];
+ $("#s-article").innerHTML=`<div class="sh"><div class="row"><button class="btn s" data-act="go" data-id="${u.role==="senior"?"myarticles":"kb"}">← Назад</button>
+ <h2 style="margin:0">${esc(a.title)}</h2>${freshBadge(a.freshness)}</div>
+ <span class="hint">${esc(a.author)} · обновлено ${a.updated}</span></div>
+ <div class="grid"><div class="card m8">
+  <div class="row" style="justify-content:space-between"><div class="row">${a.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div><span class="rating">⭐ ${a.rating||"—"}</span></div>
+  <div class="doc" style="margin-top:10px">${a.content.split("\n").map(l=>l.startsWith("## ")?`<h4>${esc(l.slice(3))}</h4>`:`<p>${esc(l)}</p>`).join("")}</div>
+  ${a.snippet?`<div class="snippet"><span style="color:var(--mut)"># сниппет</span>\n${esc(a.snippet)}</div>`:""}
+  ${a.repo.length?`<p class="hint" style="margin-top:10px">🔗 Привязано к файлам: ${a.repo.map(r=>`<code class="mono">${esc(r)}</code>`).join(", ")}</p>`:""}
+  <div class="row" style="margin-top:12px"><button class="btn s" data-act="rate" data-id="${a.id}">👍 Полезно</button>
+  <button class="btn s" data-act="ask" data-id="${a.id}">Задать вопрос</button>
+  ${canEdit?`<button class="btn s v" data-act="art-edit" data-id="${a.id}">Редактировать</button>
+  <button class="btn s ${a.freshness==="green"?"a":"g"}" data-act="fresh" data-id="${a.id}">${a.freshness==="green"?"⚠ Отметить неактуальной":"✓ Актуализировать"}</button>`:""}</div>
+  ${qs.length?`<div class="sep"></div><h3>💬 Вопросы и комментарии</h3>${qs.map(q=>`<div class="comment"><b>${esc(q.author)}</b><p>${esc(q.text)}</p>${q.answer?`<div class="ans"><b>Ответ автора:</b> ${esc(q.answer)}</div>`:`<p class="hint" style="margin-top:6px">Ожидает ответа автора</p>`}</div>`).join("")}`:""}
+ </div>
+ <div class="card m4">${a.task?`<h3>🧪 Интерактивное задание</h3><p class="hint">Введите команду — система проверит результат автоматически.</p>
+  <div class="sandbox"><div class="sandbox-h"><i style="background:var(--rd)"></i><i style="background:var(--am)"></i><i style="background:var(--gr)"></i> sandbox · bash</div>
+  <div class="sandbox-b"><input id="sandbox-cmd" list="cmd-list" placeholder="Введите команду, например: docker --version" autocomplete="off">
+  <datalist id="cmd-list">${CMD_DIR.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+  <div class="syntax" id="syntax"></div>
+  <div class="row" style="margin-top:9px"><button class="btn g" data-act="run-sandbox" data-id="${a.id}">▶ Запустить</button><span class="hint mono">Ctrl+Enter</span></div>
+  <div class="out ${passed?"ok":""}" id="sandbox-out">${passed?"$ "+esc(a.task.command)+"\n✓ Задание уже выполнено.":"$ ожидание команды…"}</div>
+  <div class="hintbox" id="sandbox-hint" hidden></div></div></div>`:`<h3>🧪 Интерактивное задание</h3><p class="hint">Для этой статьи интерактивное задание не предусмотрено.</p>`}
+  ${step&&u.role==="junior"?`<div class="sep"></div><h3>🎯 Шаг онбординга</h3><p class="hint">${esc(step.title)}</p>
+   ${step.done?`<span class="chip" style="--tone:var(--gr);margin-top:8px">✓ Шаг выполнен</span>`:
+   `<div class="sticky-bar"><button class="btn g" data-act="complete-step" data-id="${step.id}" ${passed?"":"disabled"}>✓ Отметить шаг выполненным</button>
+    <span class="hint">${passed?"Задание выполнено — отмечайте шаг прямо здесь.":"Кнопка станет доступна после успешного запуска."}</span></div>`}`:""}
+ </div></div>`;
+ const inp=$("#sandbox-cmd");
+ if(inp)inp.addEventListener("input",()=>{const v=inp.value.trim(),sy=$("#syntax");
+  if(!v){sy.textContent="";sy.className="syntax";return}
+  if(v===a.task.command){sy.textContent="✓ синтаксис совпадает с ожидаемым";sy.className="syntax ok"}
+  else{sy.textContent="≈ проверьте флаг или подкоманду";sy.className="syntax bad"}});
+}
+function rMyArticles(){
+ const list=S.data.articles.filter(a=>a.author===me().name);
+ $("#s-myarticles").innerHTML=`<div class="sh"><div><h2><span class="num">М5</span> Мои статьи</h2><p>Авторские материалы и черновики. Массовый выбор, пакетная отправка, отмена удаления.</p></div>
+ <button class="btn p" data-act="art-new">+ Создать статью</button></div>
+ ${list.length?`<div class="card m12" style="margin-bottom:14px"><div class="row">
+  <label class="check"><input type="checkbox" data-act="my-all"> Выбрать все</label>
+  <span class="hint">Выбрано: <b class="mono" style="color:var(--cy)" id="my-count">0</b></span>
+  <button class="btn s g" data-act="my-send">📤 Отправить выбранные на модерацию</button></div></div>`:""}
+ <div class="grid">${list.map(a=>`<div class="card m4"><div class="row" style="justify-content:space-between">
+  <label class="check"><input type="checkbox" class="my-pick" value="${a.id}"> <span class="ico">${a.icon||"📄"}</span></label>${statusTag(a.status)}</div>
+  <h4 style="font-size:14px;margin-top:6px">${esc(a.title)}</h4><div class="hint">обновлено ${a.updated} · ⭐ ${a.rating||"—"}</div>
+  <div class="row" style="margin-top:8px">${a.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><button class="btn s" data-act="open-article" data-id="${a.id}">Открыть</button>
+  <button class="btn s v" data-act="art-edit" data-id="${a.id}">Изменить</button>
+  ${a.status==="draft"?`<button class="btn s g" data-act="send-one" data-id="${a.id}">На модерацию</button>`:""}
+  <button class="btn s r" data-act="art-delete" data-id="${a.id}">Удалить</button></div></div>`).join("")||`<div class="card m12 empty">Статей пока нет.<br><br><button class="btn p" data-act="art-new">Создать первую статью</button></div>`}</div>`;
+ $$(".my-pick").forEach(c=>c.addEventListener("change",()=>{$("#my-count").textContent=$$(".my-pick:checked").length}));
+}
+function rEditor(){
+ const a=S.editorMode==="edit"?artById(S.editArticleId):null;
+ $("#s-editor").innerHTML=`<div class="sh"><div class="row"><button class="btn s" data-act="go" data-id="myarticles">← К моим статьям</button>
+ <h2 style="margin:0"><span class="num">М6</span> ${a?"Редактирование статьи":"Новая статья"}</h2></div></div>
+ <div class="grid"><div class="card m8">
+  <div class="field"><label>Шаблон статьи</label><select id="tpl"><option value="">— без шаблона —</option>${Object.keys(TEMPLATES).map(t=>`<option>${t}</option>`).join("")}</select></div>
+  <div class="field"><label>Заголовок *</label><input id="ed-title" value="${a?esc(a.title):""}" placeholder="Настройка окружения"></div>
+  <div class="field"><label>Содержимое (Markdown) *</label><textarea id="ed-body" placeholder="## Раздел&#10;Текст инструкции…">${a?esc(a.content):""}</textarea></div>
+  <div class="field"><label>Теги (через запятую)</label><input id="ed-tags" value="${a?a.tags.join(", "):""}" placeholder="docker, setup"></div>
+  <div class="field"><label>Сниппет кода</label><input id="ed-snippet" value="${a?esc(a.snippet):""}" placeholder="docker-compose up -d"></div>
+  <div class="field" style="margin:0"><label>Живой предпросмотр</label><div class="preview" id="prev">${a?esc(a.content):"Предпросмотр появится при вводе…"}</div></div>
+ </div>
+ <div class="card m4"><h3>🔗 Привязка к файлам репозитория</h3>
+  ${REPO_FILES.map(r=>`<label class="check"><input type="checkbox" class="repo" value="${r}" ${a&&a.repo.includes(r)?"checked":""}> <code>${r}</code></label>`).join("")}
+  <div class="sep"></div><h3>🧪 Интерактивное задание</h3>
+  <button class="btn s" data-act="add-task">+ Добавить задание</button>
+  <div id="task-block" ${a&&a.task?"":"hidden"} style="margin-top:10px">
+   <div class="field"><label>Ожидаемая команда (справочник)</label><input id="ed-cmd" list="cmd-list2" value="${a&&a.task?esc(a.task.command):""}">
+   <datalist id="cmd-list2">${CMD_DIR.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div>
+   <div class="field" style="margin:0"><label>Подсказка при ошибке</label><input id="ed-hint" value="${a&&a.task?esc(a.task.hint):""}"></div></div>
+  <div class="sep"></div>
+  <div class="row"><button class="btn p" data-act="save-draft" style="flex:1">💾 Сохранить черновик</button>
+  <button class="btn g" data-act="save-mod" style="flex:1">📤 На модерацию</button></div>
+  <p class="hint" style="margin-top:8px">Ctrl+S — сохранить черновик. Черновик остаётся в «Мои статьи».</p>
+ </div></div>`;
+ const body=$("#ed-body");
+ body.addEventListener("input",()=>{$("#prev").innerHTML=body.value.split("\n").map(l=>l.startsWith("## ")?`<h4 style="color:var(--cy);font-size:13px;margin:8px 0 4px">${esc(l.slice(3))}</h4>`:`<p style="font-size:12.5px;color:#cfe2f0">${esc(l)}</p>`).join("")||"Предпросмотр появится при вводе…"});
+ $("#tpl").addEventListener("change",e=>{const t=TEMPLATES[e.target.value];if(!t)return;
+  $("#ed-title").value=t.title;$("#ed-body").value=t.body;$("#ed-tags").value=t.tags;$("#ed-snippet").value=t.cmd||"";
+  $$(".repo").forEach(c=>c.checked=t.repo.includes(c.value));
+  if(t.cmd){$("#task-block").hidden=false;$("#ed-cmd").value=t.cmd;$("#ed-hint").value=t.hint;logEvent("add_task","article",S.editArticleId||"new")}
+  body.dispatchEvent(new Event("input"));
+  logEvent("apply_template","article",S.editArticleId||"new","success",{template:e.target.value});
+  toast("Шаблон подставлен: структура, теги и привязка заполнены","g")});
+}
+function rQuestions(){
+ const u=me(),list=S.data.questions.filter(q=>{const a=artById(q.articleId);return a&&a.author===u.name});
+ $("#s-questions").innerHTML=`<div class="sh"><div><h2><span class="num">М7</span> Вопросы читателей</h2><p>Отвечайте и актуализируйте статью. Переключатель свежести — в заголовке панели.</p></div>
+ <span class="chip" style="--tone:var(--am)">Открытых: ${list.filter(q=>q.status==="open").length}</span></div>
+ <div class="grid">${list.map(q=>{const a=artById(q.articleId);return `<div class="card m6">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(a.title)}</h3>${statusTag(q.status)}</div>
+  <div class="row" style="margin-top:6px">${freshBadge(a.freshness)}<span class="hint">вопрос от ${esc(q.author)}</span></div>
+  <div class="comment" style="margin-top:9px"><b>${esc(q.author)}</b><p>${esc(q.text)}</p>${q.answer?`<div class="ans"><b>Ваш ответ:</b> ${esc(q.answer)}</div>`:""}</div>
+  <div class="row" style="margin-top:10px"><button class="btn s p" data-act="open-question" data-id="${q.id}">Открыть вопрос</button>
+  <button class="btn s g" data-act="answer" data-id="${q.id}">${q.answer?"Изменить ответ":"Ответить"}</button>
+  <button class="btn s ${a.freshness==="green"?"a":"g"}" data-act="fresh" data-id="${a.id}">${a.freshness==="green"?"⚠ Неактуальной":"✓ Актуализировать"}</button></div></div>`}).join("")||`<div class="card m12 empty">Вопросов к вашим статьям пока нет.</div>`}</div>`;
+}
+function rModeration(){
+ const list=S.data.articles.filter(a=>a.status==="moderation");
+ $("#s-moderation").innerHTML=`<div class="sh"><div><h2><span class="num">М8</span> Модерация статей</h2><p>Чек-лист стандартов в карточке. Пакетная публикация проверенных статей.</p></div>
+ <span class="chip" style="--tone:var(--am)">На модерации: ${list.length}</span></div>
+ ${list.length?`<div class="card m12" style="margin-bottom:14px"><div class="row">
+  <label class="check"><input type="checkbox" data-act="mod-all"> Выбрать все</label>
+  <span class="hint">Выбрано: <b class="mono" style="color:var(--cy)" id="mod-count">0</b></span>
+  <button class="btn s g" data-act="mod-publish">📤 Опубликовать выбранные</button></div></div>`:""}
+ ${list.map(a=>`<div class="card m12" style="margin-bottom:12px"><div class="row" style="justify-content:space-between">
+  <label class="check"><input type="checkbox" class="mod-pick" value="${a.id}"> <h3 style="margin:0">${esc(a.title)}</h3></label>${statusTag(a.status)}</div>
+  <p class="hint">Автор: ${esc(a.author)} · отправлено ${a.updated}</p>
+  <div class="grid" style="margin-top:10px;gap:8px">
+   ${[["Примеры кода",!!a.snippet],["Корректность тегов",a.tags.length>0],["Привязка к репозиторию",a.repo.length>0],["Интерактивное задание",!!a.task]].map(([k,ok])=>`<div class="card m3" style="padding:9px"><span class="hint">${k}</span><b style="display:block;color:${ok?"var(--gr)":"var(--rd)"};font:800 13px var(--mono)">${ok?"Есть":"Нет"}</b></div>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><button class="btn s" data-act="open-article" data-id="${a.id}">Просмотреть</button>
+  <button class="btn s g" data-act="publish" data-id="${a.id}">Опубликовать</button>
+  <button class="btn s r" data-act="reject-art" data-id="${a.id}">Отклонить</button></div></div>`).join("")||`<div class="card m12 empty">Статей на модерации нет.<br><br><button class="btn" data-act="go" data-id="analytics">Перейти к аналитике</button></div>`}`;
+ $$(".mod-pick").forEach(c=>c.addEventListener("change",()=>{$("#mod-count").textContent=$$(".mod-pick:checked").length}));
+}
+function rAnalytics(){
+ const pub=S.data.articles.filter(a=>a.status==="published");
+ const avg=Math.round(S.data.team.reduce((s,t)=>s+t.progress,0)/S.data.team.length);
+ const freshPct=pub.length?Math.round(pub.filter(a=>a.freshness==="green").length/pub.length*100):0;
+ $("#s-analytics").innerHTML=`<div class="sh"><div><h2><span class="num">М9</span> Аналитика и команда</h2><p>Прогресс онбординга и назначение наставников. Наставник предлагается автоматически.</p></div>
+ <button class="btn s" data-act="report">Сформировать отчёт</button></div>
+ <div class="grid"><div class="card stat m4"><span>Средний прогресс</span><b>${avg}%</b><div class="bar"><i style="width:${avg}%"></i></div></div>
+ <div class="card stat m4"><span>Опубликовано статей</span><b>${pub.length}</b><span style="margin-top:8px">${freshPct}% актуальны</span></div>
+ <div class="card stat m4"><span>Сотрудников</span><b>${S.data.team.length}</b><span style="margin-top:8px">${S.data.team.filter(t=>t.mentor).length} с наставником</span></div></div>
+ <div class="sep"></div>
+ ${S.data.team.map(t=>`<div class="step"><div class="step-n">${esc(t.name.split(" ").pop()[0])}</div>
+  <div class="step-b"><b>${esc(t.name)}</b><p>${ROLES[t.role]} · ${t.mentor?"наставник: "+esc(t.mentor):"наставник не назначен"}</p><div class="bar"><i style="width:${t.progress}%"></i></div></div>
+  <div class="row"><span class="chip" style="--tone:var(--bl)">${t.progress}%</span>
+  ${t.role==="junior"?`<button class="btn s p" data-act="assign-mentor" data-id="${t.id}">${t.mentor?"Сменить наставника":"Назначить наставника"}</button>`:""}</div></div>`).join("")}`;
+}
+function rScenarios(){
+ const a=analyze();
+ $("#s-scenarios").innerHTML=`<div class="sh"><div><h2><span class="num">М10</span> Тестовые сценарии</h2><p>Эталонные последовательности действий и сопоставление фактического времени с нормативом GOMS.</p></div></div>
+ ${SCENARIOS.map(sc=>{const done=a.rows.filter(r=>r.sc.id===sc.id);const last=done[done.length-1];
+  return `<div class="card m12" style="margin-bottom:12px"><div class="row" style="justify-content:space-between">
+  <h3 style="margin:0">Сценарий ${sc.id}. ${esc(sc.name)}</h3><span class="chip" style="--tone:var(--vi)">${ROLES[sc.role]} · норматив ${sc.norm.toFixed(2)} с</span></div>
+  <div class="row" style="margin-top:9px">${sc.labels.map((l,i)=>`<span class="chip" style="--tone:var(--cy)">${i+1}. ${esc(l)}</span>`).join('<span class="muted">→</span>')}</div>
+  <div class="kv" style="margin-top:10px"><span>Завершённых прогонов</span><b>${done.length}</b>
+  ${last?`<span>Последнее время</span><b>${(last.ms/1000).toFixed(2)} с</b><span>Отклонение от норматива</span><b style="color:${last.ms/1000>sc.norm?"var(--am)":"var(--gr)"}">${last.ms/1000>sc.norm?"+":""}${(last.ms/1000-sc.norm).toFixed(2)} с</b>`:""}</div></div>`}).join("")}`;
+}
+function rJournal(){
+ const a=analyze(),total=a.rows.reduce((s,r)=>s+r.ms,0);
+ $("#s-journal").innerHTML=`<div class="sh"><div><h2><span class="num">М11</span> Журнал действий</h2><p>Аудит операций и хронометраж сценариев. Выгрузка в CSV, JSONL и TXT.</p></div>
+ <div class="row"><button class="btn s" data-act="export" data-id="csv">CSV</button><button class="btn s" data-act="export" data-id="jsonl">JSONL</button><button class="btn s" data-act="export" data-id="txt">TXT</button>
+ <button class="btn s a" data-act="journal-clear">Очистить</button><button class="btn s r" data-act="reset-demo">Сброс демо</button></div></div>
+ <div class="grid"><div class="card stat m4"><b>${S.log.length}</b><span>Записей в журнале</span></div>
+ <div class="card stat m4"><b>${Object.keys(a.sessions).length}</b><span>Сеансов работы</span></div>
+ <div class="card stat m4"><b>${a.rows.length}</b><span>Завершённых сценариев</span></div></div>
+ <div class="sep"></div><h3 style="margin-bottom:9px">Время выполнения сценариев</h3>
+ <div class="tw" style="max-height:240px"><table><thead><tr><th>Сценарий</th><th>Сеанс</th><th>Пользователь</th><th>Время</th><th>Норматив</th><th>Δ</th></tr></thead><tbody>
+ ${a.rows.map(r=>`<tr><td><b>С${r.sc.id}.</b> ${esc(r.sc.name)}</td><td class="mc">${esc(r.sid)}</td><td>${esc(actorName(r.actor))}</td>
+  <td class="mc" style="color:var(--cy)"><b>${(r.ms/1000).toFixed(2)} с</b></td><td class="mc">${r.sc.norm.toFixed(2)} с</td>
+  <td class="mc" style="color:${r.ms/1000>r.sc.norm?"var(--am)":"var(--gr)"}">${r.ms/1000>r.sc.norm?"+":""}${(r.ms/1000-r.sc.norm).toFixed(2)} с</td></tr>`).join("")||`<tr><td colspan="6" class="empty">Завершённых сценариев пока нет — выполните последовательность действий.</td></tr>`}
+ </tbody></table></div>
+ ${total?`<p class="hint" style="margin-top:8px">Суммарное время распознанных сценариев: <b class="mono" style="color:var(--cy)">${(total/1000).toFixed(2)} с</b></p>`:""}
+ <div class="sep"></div><h3 style="margin-bottom:9px">Последние события</h3>
+ <div class="tw"><table><thead><tr><th>Время</th><th>Пользователь</th><th>Роль</th><th>Действие</th><th>Объект</th><th>Результат</th></tr></thead><tbody>
+ ${S.log.slice(-140).reverse().map(e=>`<tr><td class="mc">${e.timestamp.slice(11,23)}</td><td>${esc(actorName(e.actor_id))}</td><td class="mc">${esc(e.actor_role)}</td>
+  <td class="mc" style="color:var(--bl)">${esc(e.action)}</td><td class="mc">${esc(e.object_type)}:${esc(e.object_id)}</td>
+  <td>${e.outcome==="success"?`<span class="chip" style="--tone:var(--gr)">Успешно</span>`:`<span class="chip" style="--tone:var(--rd)">Ошибка</span>`}</td></tr>`).join("")||`<tr><td colspan="6" class="empty">Журнал пуст</td></tr>`}
+ </tbody></table></div>`;
+}
+function rProfile(){
+ const u=me(),mine=S.log.filter(e=>e.actor_id===u.id),t=S.data.team.find(x=>x.id===u.id);
+ const extra=u.role==="junior"?`<p class="hint" style="margin-top:12px">Прогресс онбординга: <b class="mono" style="color:var(--cy)">${progress()}%</b></p><div class="bar"><i style="width:${progress()}%"></i></div><p class="hint" style="margin-top:9px">Наставник: ${t&&t.mentor?esc(t.mentor):"не назначен"}</p>`
+  :u.role==="senior"?`<p class="hint" style="margin-top:12px">Авторских статей: <b>${S.data.articles.filter(a=>a.author===u.name).length}</b> · вопросов к ответу: <b>${S.data.questions.filter(q=>q.status==="open"&&artById(q.articleId)&&artById(q.articleId).author===u.name).length}</b></p>`
+  :`<p class="hint" style="margin-top:12px">Статей на модерации: <b>${S.data.articles.filter(a=>a.status==="moderation").length}</b> · сотрудников: <b>${S.data.team.length}</b></p>`;
+ $("#s-profile").innerHTML=`<div class="sh"><div><h2><span class="num">М12</span> Профиль</h2><p>Учётная запись и активность.</p></div></div>
+ <div class="grid"><div class="card m6"><h3>${esc(u.name)}</h3><p class="hint">Роль: ${ROLES[u.role]}</p>
+  <p class="hint">Учётная запись: <span class="mono">${u.login}</span> · <span class="mono">${u.id}</span></p>${extra}
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="logout">Выйти из системы</button></div></div>
+ <div class="card m6"><h3>История действий</h3>${mine.slice(-9).reverse().map(e=>`<p class="hint" style="padding:7px 0;border-bottom:1px dashed var(--line)"><span class="mono">${e.timestamp.slice(11,19)}</span> · ${esc(e.action)}</p>`).join("")||`<p class="hint">Действий пока нет</p>`}</div></div>`;
+}
+
+/* ═══════════════════════════ РЕЖИМ ТЕСТИРОВАНИЯ ═══════════════════════════ */
+let tick=null;
+function fmt(ms){const t=Math.floor(ms/100),m=Math.floor(t/600),s=Math.floor(t/10)%60,d=t%10;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")+"."+d}
+function testProgress(){
+ const sc=SCENARIOS.find(x=>x.id===S.test.sc);if(!sc)return 0;
+ const evs=S.log.slice(S.test.startIdx);let i=0;
+ for(const e of evs){const st=sc.steps[i];if(!st)break;if(matchStep(e,st))i++}
+ return i;
+}
+function renderDock(){
+ const sc=SCENARIOS.find(x=>x.id===S.test.sc)||SCENARIOS[0];
+ $("#t-sc").innerHTML=SCENARIOS.map(s=>`<option value="${s.id}" ${S.test.sc===s.id?"selected":""}>С${s.id}. ${esc(s.name)}</option>`).join("");
+ $$("#t-try button").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.test.try));
+ $("#t-name").value=S.test.name||"";
+ const n=testProgress();
+ $("#t-progress").innerHTML=sc.labels.map((l,i)=>`<div class="pstep ${i<n?"hit":""}"><i>${i<n?"✓":i+1}</i><span>${esc(l)}</span></div>`).join("");
+ $("#t-norm").innerHTML=`<span>Норматив GOMS</span><b>${sc.norm.toFixed(2)} с</b><span>Шагов распознано</span><b>${n} / ${sc.steps.length}</b>`;
+ $("#t-sid").textContent=S.sid||"—";
+ $("#t-count").textContent=S.log.length;
+ $("#t-feed").innerHTML=S.log.slice(-8).reverse().map(e=>`<div class="${e.outcome==="success"?"":"err"}">${e.timestamp.slice(11,19)} ${esc(e.action)}${e.outcome==="success"?"":" ✕"}</div>`).join("")||`<div>событий пока нет</div>`;
+ const tm=$("#timer");tm.textContent=fmt(S.test.ms);tm.className="timer"+(S.test.running?" run":S.test.done?" done":"");
+ $("#dstate").textContent=S.test.running?"запись…":S.test.done?"сценарий распознан":"ожидание";
+ $("#dstate").className=S.test.running?"rec":"";
+}
+function detectTest(){
+ if(!S.test.running)return;
+ const sc=SCENARIOS.find(x=>x.id===S.test.sc);
+ if(testProgress()>=sc.steps.length){
+  S.test.ms=performance.now()-S.test.t0;S.test.running=false;S.test.done=true;
+  clearInterval(tick);tick=null;
+  logEvent("test_complete","test","S"+sc.id,"success",{ms:Math.round(S.test.ms),norm:sc.norm});
+  toast(`Сценарий С${sc.id} распознан: ${(S.test.ms/1000).toFixed(2)} с (норматив ${sc.norm.toFixed(2)} с)`,"g");
+  save();
+ }
+ renderDock();
+}
+function testStart(){
+ if(!me()){toast("Сначала войдите в систему","a");return}
+ if(S.test.running)return;
+ S.test.name=$("#t-name").value.trim()||me().name;
+ S.test.sc=+$("#t-sc").value;S.test.startIdx=S.log.length;
+ S.test.running=true;S.test.done=false;S.test.t0=performance.now();S.test.ms=0;
+ clearInterval(tick);tick=setInterval(()=>{S.test.ms=performance.now()-S.test.t0;$("#timer").textContent=fmt(S.test.ms)},100);
+ logEvent("test_start","test","S"+S.test.sc,"success",{attempt:S.test.try,respondent:S.test.name});
+ toast("Замер начат. Выполняйте задание в интерфейсе.","g");renderDock();
+}
+function testStop(){clearInterval(tick);tick=null;if(S.test.running)S.test.ms=performance.now()-S.test.t0;S.test.running=false;renderDock();toast("Замер остановлен без зачёта","a")}
+
+/* ═══════════════════════════ ДЕЙСТВИЯ ═══════════════════════════ */
+function saveArticle(toModeration){
+ const title=$("#ed-title").value.trim(),content=$("#ed-body").value.trim();
+ if(!title||!content){
+  logEvent("validation_rejected","article",S.editArticleId||"new","failure",{fields:[!title?"title":null,!content?"content":null].filter(Boolean)});
+  $("#ed-title").classList.toggle("bad",!title);$("#ed-body").classList.toggle("bad",!content);
+  (!title?$("#ed-title"):$("#ed-body")).focus();
+  toast("Заполните заголовок и содержимое","r");return;
+ }
+ const repo=$$(".repo").filter(c=>c.checked).map(c=>c.value);
+ const cmd=$("#ed-cmd")?$("#ed-cmd").value.trim():"";
+ const vals={title,content,desc:content.replace(/##\s*/g,"").split("\n")[0].slice(0,70),
+  tags:$("#ed-tags").value.split(",").map(t=>t.trim()).filter(Boolean),snippet:$("#ed-snippet").value.trim(),repo,
+  task:cmd?{command:cmd,hint:$("#ed-hint").value.trim()}:null,updated:new Date().toISOString().slice(0,10),freshness:"green"};
+ let a=S.editorMode==="edit"?artById(S.editArticleId):null;
+ if(a){Object.assign(a,vals);logEvent("update_article","article",a.id,"success",{title})}
+ else{a={id:uid("art"),icon:"📄",...vals,rating:0,author:me().name,status:"draft"};S.data.articles.push(a);S.editorMode="edit";S.editArticleId=a.id;logEvent("save_draft","article",a.id,"success",{title})}
+ if(toModeration){a.status="moderation";logEvent("send_moderation","article",a.id);toast("Черновик сохранён и отправлен на модерацию","g",{label:"К моим статьям",fn:()=>go("myarticles")});go("myarticles")}
+ else{toast("Черновик сохранён в «Мои статьи»","g",{label:"Открыть список",fn:()=>go("myarticles")});save();rEditor()}
+}
+document.addEventListener("click",e=>{
+ if(e.target.id==="modal"){closeModal();return}
+ if(e.target.id==="scrim"){closeDrawer();return}
+ const el=e.target.closest("[data-act]");if(!el)return;
+ const act=el.dataset.act,id=el.dataset.id;
+ if(act==="go"){go(id);return}
+ if(act==="logout"){logEvent("logout","account",S.session);S.session=null;S.sid=null;S.screen=null;testStop();save();closeModal();closeDrawer();render();return}
+ if(act==="open-article"){S.articleId=id;save();go("article");return}
+ if(act==="kb-find"){S.kbFilters={q:$("#kb-q").value,fresh:$("#kb-fresh").value,sort:$("#kb-sort").value};logEvent("search_kb","search","kb","success",S.kbFilters);save();rKB();toast("Поиск выполнен","g");return}
+ if(act==="kb-reset"){S.kbFilters={};logEvent("reset_search","search","kb");save();rKB();return}
+ if(act==="complete-step"){const s=S.data.checklist.find(x=>x.id===id);if(!s||s.done)return;
+  s.done=true;s.current=false;const next=S.data.checklist.find(x=>!x.done);if(next)next.current=true;
+  const t=S.data.team.find(x=>x.id===me().id);if(t)t.progress=progress();
+  logEvent("complete_step","step",id,"success",{progress:progress()});save();
+  toast(`Шаг выполнен. Прогресс онбординга: ${progress()}%`,"g");
+  if(S.screen==="article")rArticle();else rOnboarding();return}
+ if(act==="run-sandbox"){const a=artById(id),cmd=($("#sandbox-cmd").value||"").trim(),out=$("#sandbox-out"),hint=$("#sandbox-hint");
+  if(a.task&&cmd===a.task.command){out.className="out ok";out.textContent=`$ ${cmd}\nDocker version 24.0.6, build ed223bc\n✓ Команда выполнена успешно. Результат соответствует ожидаемому.`;hint.hidden=true;S.passed[id]=true;logEvent("run_sandbox","sandbox",id,"success",{command:cmd});toast("Задание выполнено успешно","g");rArticle()}
+  else{out.className="out err";out.textContent=`$ ${cmd||"(пусто)"}\n✗ Результат не соответствует ожидаемому. Проверьте команду и попробуйте снова.`;hint.hidden=false;hint.textContent="💡 Подсказка: "+(a.task?a.task.hint:"Проверьте синтаксис команды");S.passed[id]=false;logEvent("run_sandbox","sandbox",id,"failure",{command:cmd});toast("Ошибка выполнения. Прочитайте подсказку","r")}
+  save();return}
+ if(act==="rate"){const a=artById(id);a.rating=Math.min(5,+(a.rating+0.1).toFixed(1));logEvent("rate_article","article",id,"success",{rating:a.rating});save();rArticle();toast("Спасибо за оценку!","g");return}
+ if(act==="ask"){openModal(`<div class="mt"><span>Задать вопрос к статье</span><button class="x" data-act="modal-close">✕</button></div>
+  <p class="hint">${esc(artById(id).title)}</p><div class="field" style="margin-top:11px"><label>Ваш вопрос</label><textarea id="ask-text" placeholder="Опишите, что осталось непонятным…"></textarea></div>
+  <div class="row"><button class="btn p" data-act="ask-send" data-id="${id}">Отправить вопрос</button><button class="btn" data-act="modal-close">Отмена</button></div>`);return}
+ if(act==="ask-send"){const text=($("#ask-text").value||"").trim();if(!text){toast("Введите текст вопроса","r");return}
+  const q={id:uid("q"),articleId:id,author:me().name,text,status:"open",answer:null};S.data.questions.push(q);
+  logEvent("ask_question","question",q.id,"success",{article_id:id});save();closeModal();rArticle();toast("Вопрос отправлен автору статьи","g");return}
+ if(act==="art-new"){S.editorMode="create";S.editArticleId=null;save();go("editor");return}
+ if(act==="art-edit"){S.editorMode="edit";S.editArticleId=id;save();go("editor");return}
+ if(act==="add-task"){$("#task-block").hidden=false;logEvent("add_task","article",S.editArticleId||"new");save();toast("Блок интерактивного задания добавлен","g");return}
+ if(act==="save-draft"){saveArticle(false);return}
+ if(act==="save-mod"){saveArticle(true);return}
+ if(act==="send-one"){const a=artById(id);a.status="moderation";logEvent("send_moderation","article",id);save();rMyArticles();toast("Отправлено на модерацию","g");return}
+ if(act==="my-send"){const ids=$$(".my-pick:checked").map(c=>c.value);if(!ids.length){toast("Выберите статьи","a");return}
+  ids.forEach(i=>{const a=artById(i);if(a&&a.status==="draft"){a.status="moderation";logEvent("send_moderation","article",i)}});save();rMyArticles();toast(`Отправлено на модерацию: ${ids.length}`,"g");return}
+ if(act==="art-delete"){const a=artById(id);openModal(`<div class="mt"><span>Удаление статьи</span><button class="x" data-act="modal-close">✕</button></div>
+  <p class="hint">Статья «${esc(a.title)}» будет удалена. Действие можно отменить сразу после удаления.</p>
+  <div class="row" style="margin-top:13px"><button class="btn r" data-act="art-delete-confirm" data-id="${id}">Удалить</button><button class="btn" data-act="modal-close">Отмена</button></div>`);return}
+ if(act==="art-delete-confirm"){const bk=artById(id);S.data.articles=S.data.articles.filter(a=>a.id!==id);logEvent("delete_article","article",id);save();closeModal();rMyArticles();
+  toast("Статья удалена","a",{label:"Отменить",fn:()=>{S.data.articles.push(bk);logEvent("restore_article","article",bk.id);save();rMyArticles();toast("Статья восстановлена","g")}});return}
+ if(act==="open-question"){S.questionId=id;logEvent("open_question","question",id);save();const q=S.data.questions.find(x=>x.id===id);const a=artById(q.articleId);
+  openDrawer(`<div class="mt"><span>Вопрос к статье</span><button class="x" data-act="drawer-close">✕</button></div>
+  <div class="row" style="margin-top:6px"><h3 style="margin:0">${esc(a.title)}</h3>${freshBadge(a.freshness)}
+  <button class="btn xs ${a.freshness==="green"?"a":"g"}" data-act="fresh" data-id="${a.id}">${a.freshness==="green"?"⚠ Неактуальной":"✓ Актуализировать"}</button></div>
+  <div class="comment" style="margin-top:11px"><b>${esc(q.author)}</b><p>${esc(q.text)}</p>${q.answer?`<div class="ans"><b>Ваш ответ:</b> ${esc(q.answer)}</div>`:""}</div>
+  <div class="field" style="margin-top:12px"><label>Шаблон ответа</label><select id="ans-tpl"><option value="">— выбрать шаблон —</option>${ANSWER_TPL.map((t,i)=>`<option value="${i}">${esc(t.slice(0,60))}…</option>`).join("")}</select></div>
+  <div class="field"><label>Ваш ответ</label><textarea id="ans-text">${esc(q.answer||"")}</textarea></div>
+  <div class="row"><button class="btn g" data-act="answer-send" data-id="${q.id}">Отправить ответ</button>
+  <button class="btn" data-act="insert-snippet" data-id="${a.id}">Вставить сниппет</button><button class="btn" data-act="drawer-close">Закрыть</button></div>`);
+  $("#ans-tpl").addEventListener("change",e=>{const t=ANSWER_TPL[+e.target.value];if(t!=null)$("#ans-text").value=t});return}
+ if(act==="answer"){const q=S.data.questions.find(x=>x.id===id);logEvent("open_question","question",id);save();
+  openModal(`<div class="mt"><span>Ответ на вопрос</span><button class="x" data-act="modal-close">✕</button></div>
+  <p class="hint">${esc(q.author)}: ${esc(q.text)}</p>
+  <div class="field" style="margin-top:11px"><label>Шаблон ответа</label><select id="ans-tpl2"><option value="">— выбрать шаблон —</option>${ANSWER_TPL.map((t,i)=>`<option value="${i}">${esc(t.slice(0,60))}…</option>`).join("")}</select></div>
+  <div class="field"><label>Ваш ответ</label><textarea id="ans-text2">${esc(q.answer||"")}</textarea></div>
+  <div class="row"><button class="btn g" data-act="answer-send2" data-id="${id}">Отправить ответ</button><button class="btn" data-act="modal-close">Отмена</button></div>`);
+  $("#ans-tpl2").addEventListener("change",e=>{const t=ANSWER_TPL[+e.target.value];if(t!=null)$("#ans-text2").value=t});return}
+ if(act==="answer-send"||act==="answer-send2"){const q=S.data.questions.find(x=>x.id===id);
+  const text=((act==="answer-send"?$("#ans-text"):$("#ans-text2")).value||"").trim();
+  if(!text){logEvent("answer_rejected","question",id,"failure",{reason:"empty"});toast("Введите текст ответа","r");return}
+  q.answer=text;q.status="answered";logEvent("answer_question","question",id,"success",{article_id:q.articleId});save();closeModal();closeDrawer();
+  if(S.screen==="questions")rQuestions();else if(S.screen==="article")rArticle();
+  toast("Ответ отправлен. Не забудьте актуализировать статью","g");return}
+ if(act==="insert-snippet"){const a=artById(id);if(a&&a.snippet){const ta=$("#ans-text");ta.value=(ta.value?ta.value+"\n":"")+a.snippet;toast("Сниппет вставлен в ответ","g")}else toast("У статьи нет сниппета","a");return}
+ if(act==="fresh"){const a=artById(id);
+  if(a.freshness==="green"){a.freshness="red";logEvent("mark_outdated","article",id,"success",{freshness:"red"});toast("Статья помечена неактуальной","a")}
+  else{a.freshness="green";logEvent("update_article","article",id,"success",{freshness:"green"});toast("Статья актуализирована","g")}
+  save();closeDrawer();if(S.screen==="questions")rQuestions();else if(S.screen==="article")rArticle();else if(S.screen==="myarticles")rMyArticles();return}
+ if(act==="publish"){const a=artById(id);logEvent("check_standards","article",id,"success",{snippet:!!a.snippet,tags:a.tags.length,repo:a.repo.length});
+  a.status="published";logEvent("publish_article","article",id);save();rModeration();toast("Статья опубликована","g");return}
+ if(act==="mod-publish"){const ids=$$(".mod-pick:checked").map(c=>c.value);if(!ids.length){toast("Выберите статьи","a");return}
+  ids.forEach(i=>{const a=artById(i);if(a){logEvent("check_standards","article",i,"success",{snippet:!!a.snippet,tags:a.tags.length,repo:a.repo.length});a.status="published";logEvent("publish_article","article",i)}});
+  save();rModeration();toast(`Опубликовано статей: ${ids.length}`,"g");return}
+ if(act==="reject-art"){const a=artById(id);a.status="rejected";logEvent("reject_article","article",id);save();rModeration();toast("Статья отклонена и возвращена автору","a");return}
+ if(act==="assign-mentor"){const t=S.data.team.find(x=>x.id===id);
+  const seniors=S.data.team.filter(x=>x.role==="senior"||x.role==="teamlead");
+  const suggested=seniors.slice().sort((a,b)=>S.data.team.filter(x=>x.mentor===a.name).length-S.data.team.filter(x=>x.mentor===b.name).length)[0];
+  openModal(`<div class="mt"><span>Назначение наставника</span><button class="x" data-act="modal-close">✕</button></div>
+  <p class="hint">${esc(t.name)} · прогресс ${t.progress}%</p>
+  <div class="field" style="margin-top:11px"><label>Наставник (предложен автоматически)</label><select id="mentor-sel">${seniors.map(s=>`<option value="${esc(s.name)}" ${s.name===suggested.name?"selected":""}>${esc(s.name)} · ${ROLES[s.role]}</option>`).join("")}</select></div>
+  <div class="row"><button class="btn p" data-act="assign-mentor-confirm" data-id="${id}">Назначить</button><button class="btn" data-act="modal-close">Отмена</button></div>`);return}
+ if(act==="assign-mentor-confirm"){const t=S.data.team.find(x=>x.id===id);t.mentor=$("#mentor-sel").value;
+  logEvent("assign_mentor","team",id,"success",{mentor:t.mentor});save();closeModal();rAnalytics();toast(`Наставник назначен: ${t.mentor}`,"g");return}
+ if(act==="report"){logEvent("generate_report","report",uid("rep"));save();toast("Отчёт по онбордингу сформирован","g");return}
+ if(act==="export"){const content=id==="csv"?toCSV():id==="jsonl"?toJSONL():toTXT();
+  download("devdocs_log."+(id==="jsonl"?"jsonl":id==="csv"?"csv":"txt"),content);
+  logEvent("export_log","log",id,"success",{format:id,records:S.log.length});if(S.screen==="journal")rJournal();toast("Журнал выгружен: "+id.toUpperCase(),"g");return}
+ if(act==="journal-clear"){S.log=[];save();rJournal();renderDock();toast("Журнал очищен","a");return}
+ if(act==="reset-demo"){openModal(`<div class="mt"><span>Сброс демо-данных</span><button class="x" data-act="modal-close">✕</button></div>
+  <p class="hint">Все статьи, чеклист, вопросы и журнал вернутся к исходному состоянию. Учётная запись останется активной.</p>
+  <div class="row" style="margin-top:13px"><button class="btn r" data-act="reset-demo-confirm">Сбросить</button><button class="btn" data-act="modal-close">Отмена</button></div>`);return}
+ if(act==="reset-demo-confirm"){S.data=seedData();S.log=[];S.passed={};S.articleId=null;S.editArticleId=null;S.editorMode="create";S.kbFilters={};S.test.startIdx=0;S.test.done=false;save();closeModal();go(S.screen);renderDock();toast("Демо-данные сброшены","g");return}
+ if(act==="test-start"){testStart();return}
+ if(act==="test-stop"){testStop();return}
+ if(act==="modal-close"){closeModal();return}
+ if(act==="drawer-close"){closeDrawer();return}
+});
+document.addEventListener("change",e=>{
+ if(e.target.classList.contains("repo"))logEvent("link_repo","article",S.editArticleId||"new","success",{file:e.target.value,checked:e.target.checked});
+ if(e.target.dataset.act==="my-all"){$$(".my-pick").forEach(c=>c.checked=e.target.checked);$("#my-count").textContent=$$(".my-pick:checked").length}
+ if(e.target.dataset.act==="mod-all"){$$(".mod-pick").forEach(c=>c.checked=e.target.checked);$("#mod-count").textContent=$$(".mod-pick:checked").length}
+ if(e.target.id==="t-sc"){S.test.sc=+e.target.value;S.test.done=false;save();renderDock()}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeModal();closeDrawer()}
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"&&$("#sandbox-cmd")&&document.activeElement===$("#sandbox-cmd")){const b=document.querySelector('[data-act="run-sandbox"]');if(b)b.click()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&S.screen==="editor"){e.preventDefault();saveArticle(false)}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(me())go("kb")}
+});
+$("#t-try").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.test.try=+b.dataset.v;save();renderDock()});
+$("#t-name").addEventListener("input",e=>{S.test.name=e.target.value;save()});
+$("#f-login").addEventListener("submit",e=>{
+ e.preventDefault();const fd=new FormData(e.target);
+ const acc=ACCOUNTS.find(a=>a.login===String(fd.get("login")).trim()&&a.password===String(fd.get("password")));
+ if(!acc){$("#login-err").hidden=false;$("#login-err").textContent="Неверный логин или пароль";logEvent("login","account",String(fd.get("login")),"failure",{reason:"invalid_credentials"});return}
+ $("#login-err").hidden=true;e.target.reset();
+ S.session=acc.id;S.sid=uid("sess");S.screen=MENU[acc.role][0][0];S.articleId=null;S.editArticleId=null;S.editorMode="create";S.kbFilters={};
+ logEvent("login","account",acc.id,"success",{role:acc.role});render();toast("Вы вошли как "+acc.name,"g");
+});
+$("#accts").innerHTML=ACCOUNTS.map(a=>`<div class="acct" data-login="${a.login}" data-pass="${a.password}"><span><b>${a.name}</b><br><span>${ROLES[a.role]}</span></span><span class="mono muted">${a.login} / ${a.password}</span></div>`).join("");
+$("#accts").addEventListener("click",e=>{const el=e.target.closest(".acct");if(!el)return;
+ $("#f-login").login.value=el.dataset.login;$("#f-login").password.value=el.dataset.pass;$("#f-login").requestSubmit()});
+let scrT=null;
+window.addEventListener("scroll",()=>{document.documentElement.classList.add("scr");clearTimeout(scrT);scrT=setTimeout(()=>document.documentElement.classList.remove("scr"),420)},{passive:true});
+render();renderDock();
+</script>
+</body>
+</html>

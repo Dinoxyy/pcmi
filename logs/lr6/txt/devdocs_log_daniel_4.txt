@@ -1,0 +1,10 @@
+2026-11-24T09:35:52.636Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=sess_r0c5y3 change={"role": "senior"}
+2026-11-24T09:36:00.000Z actor=u_2002 role=senior action=open_question object=question:q_001 outcome=success corr=sess_r0c5y3
+2026-11-24T09:36:07.971Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=sess_r0c5y3
+2026-11-24T09:36:15.943Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=sess_r0c5y3
+2026-11-24T09:36:23.915Z actor=u_2002 role=senior action=answer_question object=question:q_001 outcome=success corr=sess_r0c5y3 change={"article_id": "art_003"}
+2026-11-24T09:36:29.921Z actor=u_2002 role=senior action=ui_miss object=ui:freshness-toggle outcome=failure corr=sess_r0c5y3 change={"reason": "toggle_not_found"}
+2026-11-24T09:36:31.886Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=success corr=sess_r0c5y3
+2026-11-24T09:36:39.858Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=sess_r0c5y3
+2026-11-24T09:36:47.830Z actor=u_2002 role=senior action=update_article object=article:art_003 outcome=success corr=sess_r0c5y3 change={"freshness": "green"}
+2026-11-24T09:36:50.135Z actor=u_2002 role=senior action=export_log object=log:csv outcome=success corr=sess_r0c5y3 change={"format": "csv", "records": 10}

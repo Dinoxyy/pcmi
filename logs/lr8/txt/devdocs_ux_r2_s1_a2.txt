@@ -1,0 +1,32 @@
+2026-12-01T09:55:54.900Z actor=u_2001 role=junior action=login object=account:u_2001 outcome=success corr=ux________s1_a2 change={"role": "junior"}
+2026-12-01T09:55:57.000Z actor=u_2001 role=junior action=test_start object=test:S1 outcome=success corr=ux________s1_a2 change={"attempt": 2, "respondent": "Радмир"}
+2026-12-01T09:56:00.000Z actor=u_2001 role=junior action=open_onboarding object=screen:onboarding outcome=success corr=ux________s1_a2
+2026-12-01T09:56:01.140Z actor=u_2001 role=junior action=ui_click object=ui:analytics outcome=miss corr=ux________s1_a2 change={"target": "non_interactive"}
+2026-12-01T09:56:01.282Z actor=u_2001 role=junior action=screen_open object=screen:article outcome=success corr=ux________s1_a2 change={"back": true}
+2026-12-01T09:56:03.420Z actor=u_2001 role=junior action=ui_click object=ui:editor outcome=miss corr=ux________s1_a2 change={"target": "non_interactive"}
+2026-12-01T09:56:05.130Z actor=u_2001 role=junior action=search_kb object=search:kb outcome=success corr=ux________s1_a2 change={"query": "docker", "results": 3}
+2026-12-01T09:56:05.557Z actor=u_2001 role=junior action=screen_open object=screen:analytics outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:05.700Z actor=u_2001 role=junior action=ui_click object=ui:overview outcome=success corr=ux________s1_a2
+2026-12-01T09:56:07.980Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a2
+2026-12-01T09:56:09.832Z actor=u_2001 role=junior action=screen_open object=screen:myarticles outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:10.260Z actor=u_2001 role=junior action=ui_click object=ui:overview outcome=success corr=ux________s1_a2
+2026-12-01T09:56:11.400Z actor=u_2001 role=junior action=open_article object=article:art_001 outcome=success corr=ux________s1_a2
+2026-12-01T09:56:12.540Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a2
+2026-12-01T09:56:14.107Z actor=u_2001 role=junior action=screen_open object=screen:editor outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:14.820Z actor=u_2001 role=junior action=ui_click object=ui:article outcome=success corr=ux________s1_a2
+2026-12-01T09:56:17.100Z actor=u_2001 role=junior action=ui_click object=ui:moderation outcome=success corr=ux________s1_a2
+2026-12-01T09:56:18.382Z actor=u_2001 role=junior action=screen_open object=screen:article outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:19.380Z actor=u_2001 role=junior action=ui_click object=ui:overview outcome=success corr=ux________s1_a2
+2026-12-01T09:56:21.660Z actor=u_2001 role=junior action=ui_click object=ui:article outcome=success corr=ux________s1_a2
+2026-12-01T09:56:22.657Z actor=u_2001 role=junior action=screen_open object=screen:editor outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:22.800Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=success corr=ux________s1_a2 change={"command": "docker --version"}
+2026-12-01T09:56:23.940Z actor=u_2001 role=junior action=ui_click object=ui:profile outcome=success corr=ux________s1_a2
+2026-12-01T09:56:26.220Z actor=u_2001 role=junior action=ui_click object=ui:analytics outcome=success corr=ux________s1_a2
+2026-12-01T09:56:26.932Z actor=u_2001 role=junior action=screen_open object=screen:editor outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:28.500Z actor=u_2001 role=junior action=ui_click object=ui:kb outcome=success corr=ux________s1_a2
+2026-12-01T09:56:30.780Z actor=u_2001 role=junior action=ui_click object=ui:questions outcome=success corr=ux________s1_a2
+2026-12-01T09:56:31.207Z actor=u_2001 role=junior action=screen_open object=screen:moderation outcome=success corr=ux________s1_a2 change={"back": false}
+2026-12-01T09:56:33.060Z actor=u_2001 role=junior action=ui_click object=ui:editor outcome=success corr=ux________s1_a2
+2026-12-01T09:56:34.200Z actor=u_2001 role=junior action=complete_step object=step:step_5 outcome=success corr=ux________s1_a2 change={"progress": 50}
+2026-12-01T09:56:34.200Z actor=u_2001 role=junior action=test_end object=test:S1 outcome=success corr=ux________s1_a2 change={"result": "success", "ms": 34200}
+2026-12-01T09:56:38.200Z actor=u_2001 role=junior action=seq_answer object=survey:S1 outcome=success corr=ux________s1_a2 change={"seq": 5}

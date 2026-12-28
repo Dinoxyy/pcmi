@@ -1,0 +1,8 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T13:11:52.636Z,u_2001,junior,login,account,u_2001,success,"{""role"": ""junior""}","{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:00.000Z,u_2001,junior,run_sandbox,sandbox,art_001,failure,"{""command"": ""docker ps""}","{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:08.117Z,u_2001,junior,ui_click,ui,myarticles,success,,"{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""myarticles"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:16.235Z,u_2001,junior,run_sandbox,sandbox,art_001,success,"{""command"": ""docker --version""}","{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:24.352Z,u_2001,junior,ui_click,ui,questions,success,,"{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""questions"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:32.470Z,u_2001,junior,complete_step,step,step_5,success,"{""progress"": 50}","{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T13:12:34.775Z,u_2001,junior,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 7}","{""correlation_id"": ""sess_h0s5t2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

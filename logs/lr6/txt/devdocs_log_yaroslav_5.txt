@@ -1,0 +1,11 @@
+2026-11-24T23:47:52.636Z actor=u_2003 role=teamlead action=login object=account:u_2003 outcome=success corr=sess_p0a5s3 change={"role": "teamlead"}
+2026-11-24T23:48:00.000Z actor=u_2003 role=teamlead action=open_moderation object=screen:moderation outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:02.256Z actor=u_2003 role=teamlead action=ui_click object=ui:onboarding outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:04.512Z actor=u_2003 role=teamlead action=check_standards object=article:art_006 outcome=success corr=sess_p0a5s3 change={"snippet": true, "tags": 2, "repo": 2}
+2026-11-24T23:48:06.768Z actor=u_2003 role=teamlead action=ui_click object=ui:questions outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:09.025Z actor=u_2003 role=teamlead action=publish_article object=article:art_006 outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:11.281Z actor=u_2003 role=teamlead action=ui_click object=ui:onboarding outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:13.537Z actor=u_2003 role=teamlead action=open_analytics object=screen:analytics outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:15.793Z actor=u_2003 role=teamlead action=ui_click object=ui:overview outcome=success corr=sess_p0a5s3
+2026-11-24T23:48:18.050Z actor=u_2003 role=teamlead action=assign_mentor object=team:u_2001 outcome=success corr=sess_p0a5s3 change={"mentor": "М.С. Петрова"}
+2026-11-24T23:48:20.355Z actor=u_2003 role=teamlead action=export_log object=log:csv outcome=success corr=sess_p0a5s3 change={"format": "csv", "records": 11}

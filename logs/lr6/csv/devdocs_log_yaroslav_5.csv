@@ -1,0 +1,12 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T23:47:52.636Z,u_2003,teamlead,login,account,u_2003,success,"{""role"": ""teamlead""}","{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:00.000Z,u_2003,teamlead,open_moderation,screen,moderation,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:02.256Z,u_2003,teamlead,ui_click,ui,onboarding,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""onboarding"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:04.512Z,u_2003,teamlead,check_standards,article,art_006,success,"{""snippet"": true, ""tags"": 2, ""repo"": 2}","{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:06.768Z,u_2003,teamlead,ui_click,ui,questions,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""questions"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:09.025Z,u_2003,teamlead,publish_article,article,art_006,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:11.281Z,u_2003,teamlead,ui_click,ui,onboarding,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""onboarding"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:13.537Z,u_2003,teamlead,open_analytics,screen,analytics,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:15.793Z,u_2003,teamlead,ui_click,ui,overview,success,,"{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:18.050Z,u_2003,teamlead,assign_mentor,team,u_2001,success,"{""mentor"": ""М.С. Петрова""}","{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T23:48:20.355Z,u_2003,teamlead,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 11}","{""correlation_id"": ""sess_p0a5s3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

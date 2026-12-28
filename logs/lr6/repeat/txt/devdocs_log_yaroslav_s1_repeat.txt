@@ -1,0 +1,9 @@
+2026-11-25T00:29:52.636Z actor=u_2001 role=junior action=login object=account:u_2001 outcome=success corr=sess_m5n1b8_r2 change={"role": "junior"}
+2026-11-25T00:30:00.000Z actor=u_2001 role=junior action=open_onboarding object=screen:onboarding outcome=success corr=sess_m5n1b8_r2
+2026-11-25T00:30:02.660Z actor=u_2001 role=junior action=ui_click object=ui:moderation outcome=success corr=sess_m5n1b8_r2
+2026-11-25T00:30:05.320Z actor=u_2001 role=junior action=open_article object=article:art_001 outcome=success corr=sess_m5n1b8_r2
+2026-11-25T00:30:07.980Z actor=u_2001 role=junior action=ui_click object=ui:kb outcome=success corr=sess_m5n1b8_r2
+2026-11-25T00:30:10.640Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=success corr=sess_m5n1b8_r2 change={"command": "docker --version"}
+2026-11-25T00:30:13.300Z actor=u_2001 role=junior action=ui_click object=ui:editor outcome=success corr=sess_m5n1b8_r2
+2026-11-25T00:30:15.960Z actor=u_2001 role=junior action=complete_step object=step:step_5 outcome=success corr=sess_m5n1b8_r2 change={"progress": 50}
+2026-11-25T00:30:18.265Z actor=u_2001 role=junior action=export_log object=log:csv outcome=success corr=sess_m5n1b8_r2 change={"format": "csv", "records": 9}

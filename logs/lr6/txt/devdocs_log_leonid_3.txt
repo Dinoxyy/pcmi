@@ -1,0 +1,19 @@
+2026-11-24T13:23:52.636Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=sess_j5m2p9 change={"role": "senior"}
+2026-11-24T13:24:00.000Z actor=u_2002 role=senior action=create_article object=article:new outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:06.632Z actor=u_2002 role=senior action=ui_click object=ui:journal outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:13.264Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:19.896Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=sess_j5m2p9 change={"file": "docker-compose.yml", "checked": true}
+2026-11-24T13:24:26.528Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:33.160Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:39.792Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=sess_j5m2p9 change={"file": ".env.example", "checked": true}
+2026-11-24T13:24:46.424Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:53.056Z actor=u_2002 role=senior action=ui_click object=ui:journal outcome=success corr=sess_j5m2p9
+2026-11-24T13:24:59.688Z actor=u_2002 role=senior action=add_task object=article:new outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:06.320Z actor=u_2002 role=senior action=ui_click object=ui:article outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:12.952Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:16.676Z actor=u_2002 role=senior action=validation_rejected object=article:new outcome=failure corr=sess_j5m2p9 change={"fields": ["title"]}
+2026-11-24T13:25:19.584Z actor=u_2002 role=senior action=save_draft object=article:art_b71x4k outcome=success corr=sess_j5m2p9 change={"title": "Переменные окружения и секреты"}
+2026-11-24T13:25:26.216Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:32.848Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:39.480Z actor=u_2002 role=senior action=send_moderation object=article:art_b71x4k outcome=success corr=sess_j5m2p9
+2026-11-24T13:25:41.785Z actor=u_2002 role=senior action=export_log object=log:csv outcome=success corr=sess_j5m2p9 change={"format": "csv", "records": 19}

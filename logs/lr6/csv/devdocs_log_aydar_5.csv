@@ -1,0 +1,13 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T15:47:52.636Z,u_2003,teamlead,login,account,u_2003,success,"{""role"": ""teamlead""}","{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:00.000Z,u_2003,teamlead,open_moderation,screen,moderation,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:03.495Z,u_2003,teamlead,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:06.990Z,u_2003,teamlead,check_standards,article,art_006,success,"{""snippet"": true, ""tags"": 2, ""repo"": 2}","{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:10.485Z,u_2003,teamlead,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:13.980Z,u_2003,teamlead,publish_article,article,art_006,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:17.475Z,u_2003,teamlead,ui_click,ui,analytics,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""analytics"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:20.007Z,u_2003,teamlead,ui_miss,ui,moderation-row,failure,"{""reason"": ""wrong_article_selected""}","{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:20.970Z,u_2003,teamlead,open_analytics,screen,analytics,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:24.465Z,u_2003,teamlead,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:27.960Z,u_2003,teamlead,assign_mentor,team,u_2001,success,"{""mentor"": ""М.С. Петрова""}","{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T15:48:30.265Z,u_2003,teamlead,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 12}","{""correlation_id"": ""sess_z6y2m9"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

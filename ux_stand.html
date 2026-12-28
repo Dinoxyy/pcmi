@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стенд UX-метрик · DevDocs · ЛР8 · Кадыров Р.Ю.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --ink:#0a0710;--ink2:#100b18;--ink3:#171021;--ink4:#1f1629;
+  --surf:rgba(23,16,33,.88);--surf2:rgba(35,24,48,.62);--scrim:rgba(6,4,10,.84);
+  --line:rgba(178,124,196,.18);--line2:rgba(206,146,224,.36);
+  --tx:#f2e9f6;--mut:#ab93b6;--warm:#f7e8d4;
+  --cy:#22d3ee;--bl:#5b8cff;--vi:#a78bfa;--mg:#f472b6;
+  --gr:#4ade80;--am:#fbbf24;--rd:#ff5470;--sl:#8b7fa3;
+  --mono:'Cascadia Code','JetBrains Mono','SF Mono',Consolas,'Courier New',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+  --d1:150ms;--d2:250ms;--d3:400ms;--hh:62px;--dw:350px;
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--mg) var(--ink3)}
+html.scr{scrollbar-color:var(--cy) var(--ink3)}
+body{font-family:var(--sans);background:var(--ink);color:var(--tx);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(244,114,182,.34);color:#fff}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ink3);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--mg),var(--vi));border:2px solid var(--ink3);border-radius:7px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cy),var(--bl))}
+::-webkit-scrollbar-corner{background:var(--ink3)}
+
+.bg{position:fixed;inset:0;z-index:-4;pointer-events:none;background:
+  radial-gradient(1150px 720px at 2% -12%,rgba(244,114,182,.18),transparent 62%),
+  radial-gradient(950px 640px at 100% 2%,rgba(167,139,250,.20),transparent 60%),
+  radial-gradient(1050px 800px at 48% 122%,rgba(34,211,238,.12),transparent 62%),
+  linear-gradient(180deg,var(--ink),var(--ink2) 52%,var(--ink3))}
+.bgd{position:fixed;inset:-26%;z-index:-3;pointer-events:none;opacity:.5;will-change:transform;
+  background:radial-gradient(440px 400px at 24% 30%,rgba(244,114,182,.16),transparent 66%),
+             radial-gradient(540px 380px at 74% 66%,rgba(34,211,238,.13),transparent 66%);
+  animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.08)}}
+.bgg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.30;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='150' height='150' filter='url(%23n)' opacity='.55'/></svg>")}
+
+.top{position:sticky;top:0;z-index:220;height:var(--hh);display:flex;align-items:center;gap:13px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(10,7,16,.96),rgba(10,7,16,.80));border-bottom:1px solid var(--line2);backdrop-filter:blur(18px) saturate(1.3)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:800 14px var(--mono);
+  background:linear-gradient(135deg,var(--mg),var(--vi) 55%,var(--cy));color:#1a0a1e;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 22px rgba(244,114,182,.32)}
+.bt{display:flex;flex-direction:column;line-height:1.15}
+.bt b{font:800 15px var(--sans);letter-spacing:-.2px}
+.bt span{font:600 9px var(--mono);letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.hchips{display:flex;gap:6px}
+.hchip{font:700 10.5px var(--mono);padding:5px 10px;border-radius:20px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.hchip-b{color:var(--cy);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.1)}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav::-webkit-scrollbar{height:0}
+.nav a{color:var(--mut);text-decoration:none;font:650 12.5px var(--sans);padding:8px 11px;border-radius:8px;white-space:nowrap;transition:color var(--d1),background var(--d1);border:1px solid transparent}
+.nav a:hover{color:var(--tx);background:rgba(206,146,224,.1)}
+.nav a.on{color:#1a0a1e;background:linear-gradient(92deg,var(--mg),var(--vi))}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+.btn{font:650 12px var(--sans);color:var(--tx);cursor:pointer;background:rgba(206,146,224,.09);border:1px solid var(--line2);border-radius:9px;padding:8px 12px;display:inline-flex;align-items:center;gap:6px;transition:transform var(--d1),border-color var(--d1),color var(--d1),box-shadow var(--d1);touch-action:manipulation}
+.btn:hover{color:var(--mg);border-color:var(--mg);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-p{background:linear-gradient(92deg,var(--mg),var(--vi));border-color:transparent;color:#1a0a1e;font-weight:750}
+.btn-p:hover{color:#1a0a1e;box-shadow:0 8px 24px rgba(244,114,182,.34)}
+.btn-c{background:linear-gradient(92deg,var(--cy),var(--bl));border-color:transparent;color:#04121b;font-weight:750}
+.btn-c:hover{color:#04121b;box-shadow:0 8px 24px rgba(34,211,238,.32)}
+.btn-g{background:linear-gradient(92deg,#16a34a,var(--gr));border-color:transparent;color:#04240f;font-weight:750}
+.btn-g:hover{color:#04240f}
+.btn-a{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.46);color:var(--am)}
+.btn-a:hover{color:var(--am);border-color:var(--am)}
+.btn-r{background:rgba(255,84,112,.13);border-color:rgba(255,84,112,.46);color:var(--rd)}
+.btn-r:hover{color:var(--rd);border-color:var(--rd)}
+.btn-s{padding:6px 10px;font-size:11.5px;border-radius:7px}
+.btn-xs{padding:4px 8px;font-size:10.5px;border-radius:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mono{font-family:var(--mono)}
+.muted{color:var(--mut)}
+
+.lay{display:grid;grid-template-columns:minmax(0,1fr) var(--dw);gap:20px;max-width:1760px;margin:0 auto;padding:20px 16px 62px}
+.main{min-width:0;display:flex;flex-direction:column;gap:24px}
+.sec{scroll-margin-top:calc(var(--hh) + 14px)}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:13px}
+.sh h2{font-size:22px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.sh .num{font:800 10.5px var(--mono);color:#1a0a1e;background:linear-gradient(92deg,var(--mg),var(--cy));padding:4px 8px;border-radius:6px;letter-spacing:1.1px}
+.sh p{color:var(--mut);font-size:12.5px;max-width:78ch}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:13px;padding:17px;backdrop-filter:blur(11px);transition:border-color var(--d2)}
+.card:hover{border-color:var(--line2)}
+.card h3{font-size:14.5px;font-weight:750;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.kicker{font:700 9.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--warm);opacity:.85}
+.hint{color:var(--mut);font-size:11.5px;line-height:1.55}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sep{height:1px;background:var(--line);margin:13px 0}
+.rev{opacity:0;transform:translateY(16px);transition:opacity var(--d3) cubic-bezier(.2,.7,.2,1),transform var(--d3) cubic-bezier(.2,.7,.2,1)}
+.rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.bgd{animation:none}html{scroll-behavior:auto}}
+
+.hero{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line2);padding:24px;
+  background:linear-gradient(135deg,rgba(244,114,182,.15),rgba(167,139,250,.13) 44%,rgba(34,211,238,.12))}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 260px at 88% -12%,rgba(255,255,255,.14),transparent 62%)}
+.hero h1{font-size:clamp(27px,3.8vw,44px);line-height:1.07;font-weight:850;letter-spacing:-1.2px;margin:9px 0 11px;max-width:24ch}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--mg),var(--warm) 52%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#e4d5ec;font-size:13.5px;max-width:82ch}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:16px}
+.kpi{background:rgba(6,4,10,.55);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.kpi b{display:block;font:800 19px var(--mono);letter-spacing:-.5px;margin-top:2px;color:var(--tone,var(--cy))}
+.kpi span{font:700 8.5px var(--mono);letter-spacing:.9px;color:var(--mut);text-transform:uppercase}
+.kpi i{font:600 9px var(--mono);color:var(--mut);font-style:normal}
+
+.chip{font:800 9.5px var(--mono);letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;display:inline-block;color:var(--tone,var(--cy));background:color-mix(in srgb,var(--tone,var(--cy)) 15%,transparent);border:1px solid color-mix(in srgb,var(--tone,var(--cy)) 42%,transparent)}
+.score{font:800 12px var(--mono);padding:5px 11px;border-radius:20px;color:var(--tone,var(--gr));background:color-mix(in srgb,var(--tone,var(--gr)) 14%,transparent);border:1px solid color-mix(in srgb,var(--tone,var(--gr)) 42%,transparent)}
+.app{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(8,5,13,.5)}
+.appbar{display:flex;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(92deg,rgba(244,114,182,.14),rgba(34,211,238,.1));border-bottom:1px solid var(--line);flex-wrap:wrap}
+.applogo{font:800 15px var(--sans);display:flex;align-items:center;gap:8px}
+.appnav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.appnav button{font:650 11.5px var(--sans);padding:6px 10px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer;touch-action:manipulation}
+.appnav button:hover{color:var(--tx);background:rgba(206,146,224,.1)}
+.appnav button.on{color:#1a0a1e;background:linear-gradient(92deg,var(--cy),var(--bl))}
+.appbody{padding:15px;min-height:330px}
+.rolebar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.roleb{font:700 11px var(--mono);padding:6px 11px;border-radius:20px;border:1px solid var(--line2);background:transparent;color:var(--mut);cursor:pointer;touch-action:manipulation}
+.roleb:hover{color:var(--tx);border-color:var(--mg)}
+.roleb.on{color:#1a0a1e;background:linear-gradient(92deg,var(--mg),var(--vi));border-color:transparent}
+.mini{background:var(--surf2);border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:10px}
+.mini b{font:750 13px var(--sans);display:block;margin-bottom:4px}
+.mini p{font:500 11.5px var(--mono);color:var(--mut)}
+.art{cursor:pointer;transition:border-color var(--d1),transform var(--d1),box-shadow var(--d1)}
+.art:hover{border-color:var(--cy);transform:translateY(-2px);box-shadow:0 8px 22px rgba(34,211,238,.16)}
+.fresh{display:inline-flex;align-items:center;gap:6px;font:700 10.5px var(--sans);color:var(--tone,var(--gr))}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.tag{font:600 10px var(--mono);padding:2px 8px;border-radius:20px;background:rgba(167,139,250,.15);color:#d8c4ff;border:1px solid rgba(167,139,250,.3)}
+.step{display:flex;gap:11px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--surf2)}
+.step.done{opacity:.6}
+.step.cur{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.step-n{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 11px var(--mono);background:rgba(206,146,224,.16);color:var(--mg)}
+.step-b{flex:1;min-width:0}
+.step-b b{font-size:12.5px}
+.step-b p{font-size:11.5px;color:var(--mut)}
+.bar{height:7px;border-radius:5px;background:rgba(206,146,224,.16);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--mg),var(--cy));transition:width var(--d3)}
+.sandbox{background:#07050c;border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-top:10px}
+.sandbox-h{padding:8px 12px;background:rgba(206,146,224,.08);font:600 11px var(--mono);color:var(--mut)}
+.sandbox-b{padding:12px}
+.out{font:12px var(--mono);white-space:pre-wrap;margin-top:10px;padding:10px;border-radius:8px;background:rgba(6,4,10,.8);min-height:44px;color:var(--mut)}
+.out.ok{color:var(--gr);border:1px solid rgba(74,222,128,.35)}
+.out.err{color:var(--rd);border:1px solid rgba(255,84,112,.35)}
+.hintbox{margin-top:8px;padding:9px 11px;border-radius:8px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--am);font-size:11.5px}
+.inp{width:100%;background:rgba(6,4,10,.72);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:8px 11px;font:13px var(--sans);transition:border-color var(--d1),box-shadow var(--d1);touch-action:manipulation}
+.inp:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.inp.bad{border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,84,112,.16)}
+.ta{font-family:var(--mono);font-size:12.5px;min-height:80px;resize:vertical;line-height:1.55}
+.fl{display:block;font:700 9px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.field{margin-bottom:10px}
+.check{display:flex;align-items:center;gap:7px;font:600 11.5px var(--mono);color:var(--mut);padding:4px 0;cursor:pointer}
+.check input{width:auto;accent-color:var(--mg)}
+
+.tw{overflow:auto;border:1px solid var(--line);border-radius:11px;max-height:400px;scrollbar-color:var(--mg) var(--ink3)}
+.tw:hover{scrollbar-color:var(--cy) var(--ink3)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+.tbl th{position:sticky;top:0;background:var(--ink4);color:var(--mut);text-align:left;font:800 9px var(--mono);letter-spacing:.9px;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line2);z-index:2;white-space:nowrap}
+.tbl th.srt{cursor:pointer;user-select:none}
+.tbl th.srt:hover{color:var(--mg)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:hover{background:rgba(206,146,224,.05)}
+.tbl tr.picked{background:rgba(34,211,238,.08)}
+.tbl tr.drag{opacity:.4}
+.tbl tr.over{box-shadow:inset 0 2px 0 var(--cy)}
+.tbl tr.grp td{background:rgba(206,146,224,.07);font:800 9.5px var(--mono);letter-spacing:1.1px;text-transform:uppercase;color:var(--warm)}
+.grip{cursor:grab;color:var(--mut);font-size:14px;user-select:none}
+.pick{width:15px;height:15px;accent-color:var(--cy);cursor:pointer}
+.v{font:800 12.5px var(--mono);color:var(--tone,var(--cy));white-space:nowrap}
+.tiny{font:500 10.5px var(--mono);color:var(--mut)}
+.rec{color:var(--mut);font-size:11px;max-width:32ch}
+.bulk{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);margin-bottom:11px}
+.empty{color:var(--mut);text-align:center;padding:20px;font-size:12.5px}
+
+.chart{position:relative;border:1px solid var(--line);border-radius:11px;background:rgba(6,4,10,.62);overflow:hidden}
+.chart canvas{display:block;width:100%;height:170px}
+.cap{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-top:1px solid var(--line);font:600 10px var(--mono);color:var(--mut);flex-wrap:wrap}
+.legend{display:flex;gap:9px;flex-wrap:wrap;font:600 10px var(--mono);color:var(--mut);margin-top:7px}
+.legend i{display:inline-block;width:11px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.rep{background:rgba(6,4,10,.72);border:1px solid var(--line2);border-radius:11px;padding:15px;max-height:440px;overflow:auto;font:11.5px/1.65 var(--mono);color:#e4d5ec;white-space:pre-wrap;scrollbar-color:var(--mg) var(--ink3)}
+.rep:hover{scrollbar-color:var(--cy) var(--ink3)}
+
+.dock{position:sticky;top:calc(var(--hh) + 14px);align-self:start;max-height:calc(100vh - var(--hh) - 28px);display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(14,9,20,.96),rgba(20,13,29,.93));border:1px solid var(--line2);border-radius:15px;overflow:hidden;box-shadow:0 22px 64px rgba(0,0,0,.55)}
+.dh{padding:11px 13px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(92deg,rgba(244,114,182,.16),rgba(34,211,238,.1))}
+.dh b{font:800 11px var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.dh span{font:700 10px var(--mono);color:var(--mut)}
+.dh span.rec{color:var(--rd);animation:blink 1.1s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.35}}
+.db{overflow-y:auto;padding:12px 13px;display:flex;flex-direction:column;gap:11px;scrollbar-color:var(--mg) var(--ink3)}
+.db:hover{scrollbar-color:var(--cy) var(--ink3)}
+.dsep{font:800 8.5px var(--mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--warm);padding-top:5px;border-top:1px solid var(--line)}
+.timer{font:800 31px var(--mono);text-align:center;letter-spacing:-1.5px;padding:10px;border-radius:11px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);color:var(--cy)}
+.timer.run{color:var(--rd);background:rgba(255,84,112,.09);border-color:rgba(255,84,112,.34)}
+.timer.done{color:var(--gr);background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.34)}
+.seg{display:flex;gap:3px;background:rgba(6,4,10,.6);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{flex:1;font:700 10.5px var(--mono);padding:6px 3px;border:none;border-radius:6px;background:transparent;color:var(--mut);cursor:pointer;transition:background var(--d1),color var(--d1);touch-action:manipulation}
+.seg button:hover{color:var(--tx)}
+.seg button.on{background:linear-gradient(92deg,var(--mg),var(--vi));color:#1a0a1e}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cnt{background:rgba(6,4,10,.5);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.cnt span{font:700 8px var(--mono);letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
+.cnt b{display:block;font:800 15px var(--mono);color:var(--tone,var(--cy))}
+.resgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.resb{font:750 11px var(--sans);padding:9px 6px;border-radius:9px;border:1px solid var(--line2);background:rgba(6,4,10,.4);color:var(--tx);cursor:pointer;touch-action:manipulation;transition:border-color var(--d1),color var(--d1),transform var(--d1)}
+.resb:hover{transform:translateY(-1px)}
+.resb[data-r="success"]:hover{border-color:var(--gr);color:var(--gr)}
+.resb[data-r="partial"]:hover{border-color:var(--am);color:var(--am)}
+.resb[data-r="fail"]:hover{border-color:var(--rd);color:var(--rd)}
+.resb[data-r="abandon"]:hover{border-color:var(--sl);color:var(--sl)}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;touch-action:manipulation}
+.rng::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--rd),var(--am),var(--gr))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;margin-top:-5px;background:var(--warm);border:2px solid var(--ink);box-shadow:0 0 0 3px rgba(244,114,182,.28)}
+.rng::-moz-range-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--rd),var(--am),var(--gr))}
+.rng::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--warm);border:2px solid var(--ink)}
+.kl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kl label{font:700 9px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.kl output{font:800 12px var(--mono);color:var(--mg)}
+.pstep{display:flex;gap:8px;align-items:center;font:600 11px var(--sans);color:var(--mut)}
+.pstep i{width:16px;height:16px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:800 9px var(--mono);font-style:normal}
+.pstep.hit{color:var(--tx)}
+.pstep.hit i{background:var(--gr);border-color:var(--gr);color:#04240f}
+.df{padding:10px 13px;border-top:1px solid var(--line2);display:flex;gap:6px;flex-wrap:wrap;background:rgba(6,4,10,.5)}
+.dnote{font:500 9.5px var(--sans);color:var(--mut);padding:0 13px 10px}
+
+.modal{position:fixed;inset:0;z-index:990;background:var(--scrim);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{width:100%;max-width:700px;max-height:88vh;overflow:auto;background:var(--ink2);border:1px solid var(--line2);border-radius:15px;padding:21px;box-shadow:0 26px 84px rgba(0,0,0,.62);animation:pop var(--d2) cubic-bezier(.2,.7,.2,1);scrollbar-color:var(--mg) var(--ink3)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mt{font-size:17px;font-weight:800;margin-bottom:5px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.x{border:1px solid var(--line2);background:transparent;color:var(--mut);width:29px;height:29px;flex:none;border-radius:8px;cursor:pointer;font-size:14px;line-height:1}
+.x:hover{color:var(--rd);border-color:var(--rd)}
+.qitem{padding:9px 0;border-bottom:1px dashed var(--line)}
+.qtext{font-size:12px;margin-bottom:6px}
+.scale{display:flex;gap:4px;flex-wrap:wrap}
+.sb{width:32px;height:30px;border-radius:8px;border:1px solid var(--line2);background:rgba(6,4,10,.5);color:var(--mut);font:800 11.5px var(--mono);cursor:pointer;touch-action:manipulation;transition:background var(--d1),color var(--d1),border-color var(--d1)}
+.sb:hover{border-color:var(--mg);color:var(--tx)}
+.sb.on{background:linear-gradient(135deg,var(--mg),var(--vi));border-color:transparent;color:#1a0a1e}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(500px,100%);z-index:995;background:linear-gradient(180deg,var(--ink2),var(--ink3));border-left:1px solid var(--line2);box-shadow:-24px 0 80px rgba(0,0,0,.6);overflow-y:auto;padding:21px;animation:slide var(--d3) cubic-bezier(.2,.7,.2,1);scrollbar-color:var(--mg) var(--ink3)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.scrim2{position:fixed;inset:0;z-index:994;background:rgba(6,4,10,.66);backdrop-filter:blur(4px)}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:980;display:flex;flex-direction:column;gap:8px;max-width:350px}
+.toast{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border-radius:11px;font-size:12.5px;background:var(--scrim);border:1px solid var(--line2);border-left:3px solid var(--tone,var(--cy));backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:pop var(--d2) cubic-bezier(.2,.7,.2,1)}
+.toast.out{opacity:0;transition:opacity var(--d2)}
+.tact{margin-left:auto;border:1px solid var(--cy);background:transparent;color:var(--cy);border-radius:6px;padding:3px 9px;font:700 11px var(--sans);cursor:pointer;white-space:nowrap}
+
+@media(max-width:1320px){:root{--dw:312px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1040px){
+  .lay{grid-template-columns:minmax(0,1fr);padding-bottom:calc(48vh + 24px)}
+  .dock{position:fixed;left:9px;right:9px;bottom:9px;top:auto;max-height:48vh;z-index:200;border-radius:14px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .toasts{bottom:calc(48vh + 16px)}
+}
+@media(max-width:640px){.kpis,.counters,.resgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bt span,.hchips{display:none}.hero{padding:17px}.lay{padding:14px 11px calc(52vh + 22px)}.dock{max-height:52vh}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="bgd"></div><div class="bgg"></div>
+
+<header class="top">
+  <div class="brand"><span class="mark">◈</span>
+    <span class="bt"><b>Стенд UX-метрик</b><span>DevDocs · ЛР8 · Кадыров Р.Ю. · ИВТ-ПО-302Б</span></span></div>
+  <div class="hchips"><span class="hchip" id="h-who">респондент: —</span><span class="hchip hchip-b" id="h-att">попыток: 0</span></div>
+  <nav class="nav" id="nav">
+    <a class="on" href="#polygon">Полигон</a><a href="#metrics">Метрики</a><a href="#charts">Графики</a><a href="#data">Данные</a><a href="#report">Отчёт</a>
+  </nav>
+  <div class="acts">
+    <span class="score" id="score">Good —/25</span>
+    <button class="btn btn-s" id="a-form">Анкета</button>
+    <button class="btn btn-s" id="a-demo">Демо-набор</button>
+    <button class="btn btn-s" id="a-csv">CSV</button>
+    <button class="btn btn-p btn-s" id="a-md">Отчёт .md</button>
+  </div>
+</header>
+
+<div class="lay">
+<main class="main">
+
+  <section class="sec" id="polygon">
+    <div class="hero rev">
+      <div class="kicker">Количественное исследование UX · 25 метрик · 6 респондентов</div>
+      <h1>Измеряем не впечатления, а <em>поведение и результат</em></h1>
+      <p class="lead">Полигон — рабочий прототип DevDocs с пятью сценариями из ЛР №2. Модератор регистрирует респондента, запускает замер, а стенд сам считает клики, ложные клики, возвраты, ошибки, поиски и время. Достижение эталонной последовательности действий распознаётся автоматически и предлагает результат «Успех». После каждой попытки — SEQ, в конце — SUS, UMUX-LITE, NPS, CSAT, CES и авторская шкала.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="row" style="margin-top:15px">
+        <button class="btn btn-c" id="h-start">▶ Старт замера</button>
+        <button class="btn btn-p" id="h-form">Анкета респондента</button>
+        <button class="btn" id="h-metrics">Открыть метрики</button>
+        <button class="btn btn-a" id="h-demo">Загрузить демо-набор</button>
+      </div>
+      <p class="hint mono" id="log" style="margin-top:10px">Инициализация стенда…</p>
+    </div>
+
+    <div class="app rev" style="margin-top:15px">
+      <div class="appbar"><span class="applogo">📘 DevDocs</span><div class="appnav" id="appnav"></div>
+        <span class="chip" id="app-role" style="--tone:var(--mg)">Junior</span></div>
+      <div class="appbody"><div class="rolebar" id="rolebar"></div><div id="appview"></div></div>
+    </div>
+    <p class="hint" style="margin-top:12px;text-align:center">DevDocs © 2026 · база знаний и онбординг разработчиков · полигон ЛР8</p>
+  </section>
+
+  <section class="sec" id="metrics">
+    <div class="sh rev"><div><h2><span class="num">МЕТРИКИ</span> 25 количественных UX-метрик</h2>
+      <p>Формула → исходные данные → значение → эталон → статус → вывод. Значения пересчитываются из сырых попыток и анкет при каждом изменении данных.</p></div>
+      <div class="row"><button class="btn btn-s" id="m-csv">metrics.csv</button><button class="btn btn-s" id="m-json">data.json</button></div></div>
+    <div class="card rev">
+      <div class="row" style="justify-content:space-between;margin-bottom:11px">
+        <div class="seg" id="f-g" style="max-width:460px"><button class="on" data-g="all">Все</button><button data-g="1">Эффективность</button><button data-g="2">Ошибки</button><button data-g="3">Шкалы</button><button data-g="4">Поведение</button></div>
+        <div class="seg" id="f-s" style="max-width:380px"><button class="on" data-s="all">Любой</button><button data-s="good">Good</button><button data-s="nw">Needs work</button><button data-s="poor">Poor</button></div>
+      </div>
+      <div class="row" style="margin-bottom:11px"><input class="inp" id="m-q" placeholder="Поиск по названию метрики…" style="flex:1;min-width:200px">
+        <button class="btn btn-s" id="m-save">Сохранить вид</button>
+        <select class="inp" id="m-views" style="max-width:210px"><option value="">Сохранённые виды…</option></select>
+        <button class="btn btn-s btn-r" id="m-delview">Удалить вид</button></div>
+      <div class="row" style="gap:8px;margin-bottom:11px" id="m-counters"></div>
+      <div class="tw" style="max-height:none"><table class="tbl" style="min-width:1160px"><thead><tr>
+        <th style="width:30px">#</th><th>Гр.</th><th class="srt" data-k="name">Метрика</th><th>Формула</th>
+        <th>Исходные данные</th><th class="srt" data-k="value">Значение</th><th>Эталон</th><th class="srt" data-k="status">Статус</th><th>Вывод</th>
+      </tr></thead><tbody id="m-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="charts">
+    <div class="sh rev"><div><h2><span class="num">ГРАФИКИ</span> Распределения и кривая обучения</h2>
+      <p>Шесть представлений на восьми различимых оттенках: обучаемость, время по сценариям, исходы, SUS, типы ошибок и SEQ.</p></div></div>
+    <div class="grid g2">
+      <div class="card rev"><h3>📉 Кривая обучаемости (S1, три попытки)</h3>
+        <div class="chart"><canvas id="cv-learn"></canvas><div class="cap"><span id="learn-cap">—</span><span>секунды</span></div></div>
+        <div class="legend"><span><i style="background:var(--cy)"></i>среднее</span><span><i style="background:var(--vi)"></i>респонденты</span><span><i style="background:var(--gr)"></i>цель −30 %</span></div></div>
+      <div class="card rev"><h3>⏱ Time on Task по сценариям</h3>
+        <div class="chart"><canvas id="cv-time"></canvas><div class="cap"><span>медиана и размах</span><span id="time-cap">—</span></div></div>
+        <div class="legend"><span><i style="background:var(--cy)"></i>S1</span><span><i style="background:var(--bl)"></i>S2</span><span><i style="background:var(--mg)"></i>S3</span><span><i style="background:var(--vi)"></i>S4</span><span><i style="background:var(--am)"></i>S5</span></div></div>
+      <div class="card rev"><h3>🎯 Исходы попыток</h3>
+        <div class="chart"><canvas id="cv-res"></canvas><div class="cap"><span id="res-cap">—</span><span>доля, %</span></div></div>
+        <div class="legend"><span><i style="background:var(--gr)"></i>успех</span><span><i style="background:var(--am)"></i>частично</span><span><i style="background:var(--rd)"></i>неуспех</span><span><i style="background:var(--sl)"></i>бросил</span></div></div>
+      <div class="card rev"><h3>📋 SUS по респондентам</h3>
+        <div class="chart"><canvas id="cv-sus"></canvas><div class="cap"><span id="sus-cap">—</span><span>0–100</span></div></div>
+        <div class="legend"><span><i style="background:var(--bl)"></i>индивидуальный SUS</span><span><i style="background:var(--am)"></i>норма 68</span><span><i style="background:var(--gr)"></i>отлично 80</span></div></div>
+      <div class="card rev"><h3>⚠ Типы ошибок</h3>
+        <div class="chart"><canvas id="cv-err"></canvas><div class="cap"><span id="err-cap">—</span><span>штук</span></div></div>
+        <div class="legend"><span><i style="background:var(--rd)"></i>песочница</span><span><i style="background:var(--mg)"></i>валидация</span><span><i style="background:var(--am)"></i>порядок</span><span><i style="background:var(--vi)"></i>пустой ввод</span></div></div>
+      <div class="card rev"><h3>🙂 Распределение SEQ (1–7)</h3>
+        <div class="chart"><canvas id="cv-seq"></canvas><div class="cap"><span id="seq-cap">—</span><span>число оценок</span></div></div>
+        <div class="legend"><span><i style="background:var(--rd)"></i>1–3 трудно</span><span><i style="background:var(--am)"></i>4–5 нейтрально</span><span><i style="background:var(--gr)"></i>6–7 легко</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="data">
+    <div class="sh rev"><div><h2><span class="num">ДАННЫЕ</span> Сырые данные исследования</h2>
+      <p>Респонденты, попытки и сессии. Строки респондентов перетаскиваются, выделяются массово и удаляются с отменой; попытки открываются в панели детализации.</p></div>
+      <div class="row"><button class="btn btn-s" id="d-json">JSON</button><button class="btn btn-s" id="d-csv">CSV попыток</button><button class="btn btn-s btn-r" id="d-clear">Очистить всё</button></div></div>
+
+    <div class="card rev"><h3>👥 Респонденты</h3>
+      <div class="bulk"><label class="check" style="padding:0"><input class="pick" type="checkbox" id="r-all"> Выбрать все</label>
+        <span class="hint">Выбрано: <b id="r-sel" style="color:var(--cy)">0</b></span>
+        <button class="btn btn-xs btn-r" id="r-del" disabled>Удалить выбранных</button>
+        <button class="btn btn-xs" id="r-unsel">Снять выделение</button>
+        <span class="hint" style="margin-left:auto">Перетащите ⠿ для изменения порядка</span></div>
+      <div class="tw"><table class="tbl"><thead><tr><th style="width:26px"></th><th style="width:26px"></th>
+        <th>Имя</th><th>Опыт</th><th>Устройство</th><th>Попыток</th><th>SEQ ср.</th><th>SUS</th><th>Анкета</th><th>Действия</th>
+      </tr></thead><tbody id="r-body"></tbody></table></div></div>
+
+    <div class="card rev"><h3>🧪 Попытки</h3>
+      <div class="row" style="margin-bottom:11px">
+        <input class="inp" id="a-q" placeholder="Поиск по респонденту…" style="flex:1;min-width:170px">
+        <select class="inp" id="a-sc" style="max-width:160px"><option value="">Все сценарии</option><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select>
+        <select class="inp" id="a-res" style="max-width:160px"><option value="">Любой исход</option><option value="success">Успех</option><option value="partial">Частично</option><option value="fail">Неуспех</option><option value="abandon">Бросил</option></select>
+        <select class="inp" id="a-sort" style="max-width:180px"><option value="time">Сортировка: время</option><option value="seq">по SEQ</option><option value="err">по ошибкам</option><option value="clicks">по кликам</option></select></div>
+      <div class="tw"><table class="tbl"><thead><tr><th>Респондент</th><th>Сц.</th><th>Поп.</th><th>Исход</th><th>Время</th>
+        <th>Клики / ложные</th><th>Перех. / назад</th><th>Ошибки</th><th>Поиски / 0</th><th>Помощь</th><th>SEQ</th><th></th>
+      </tr></thead><tbody id="a-body"></tbody></table></div></div>
+
+    <div class="card rev"><h3>🔁 Сессии и поведение</h3>
+      <div class="tw"><table class="tbl"><thead><tr><th>Респондент</th><th>Сессия</th><th>Действий</th><th>Конверсия</th><th>Отказ</th><th>D1</th><th>D7</th><th>Использованные функции</th></tr></thead><tbody id="s-body"></tbody></table></div></div>
+  </section>
+
+  <section class="sec" id="report">
+    <div class="sh rev"><div><h2><span class="num">ОТЧЁТ</span> Отчёт и выгрузки</h2>
+      <p>Отчёт собирается из фактических данных: сценарии и критерии успеха, методика, сводная таблица 25 метрик с формулами и исходными данными, сырые данные по респондентам, план улучшений и ответы на контрольные вопросы.</p></div>
+      <div class="row"><button class="btn btn-s" id="e-md">report.md</button><button class="btn btn-s" id="e-json">data.json</button><button class="btn btn-s" id="e-csv">attempts.csv</button><button class="btn btn-p btn-s" id="e-copy">Копировать</button></div></div>
+    <div class="card rev"><div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h3 style="margin:0">📄 Предпросмотр отчёта</h3><button class="btn btn-s" id="e-refresh">Пересобрать</button></div>
+      <div class="rep" id="rep">Отчёт формируется…</div></div>
+  </section>
+
+</main>
+
+<aside class="dock">
+  <div class="dh"><b>Панель модератора</b><span id="dstate">ожидание</span></div>
+  <div class="db">
+    <div class="dsep">Респондент</div>
+    <div class="field" style="margin:0"><label class="fl">Имя</label><input class="inp" id="k-name" placeholder="Например, Даниэль"></div>
+    <div class="knob"><div class="kl"><label>Опыт</label></div><div class="seg" id="k-exp"><button class="on" data-v="new">Впервые</button><button data-v="seen">Видел ранее</button></div></div>
+    <div class="knob"><div class="kl"><label>Устройство</label></div><div class="seg" id="k-dev"><button class="on" data-v="laptop">Ноутбук</button><button data-v="phone">Смартфон</button><button data-v="tablet">Планшет</button></div></div>
+    <div class="row"><button class="btn btn-c btn-s" id="k-add">Добавить</button><button class="btn btn-s" id="k-next">Следующий</button></div>
+    <div class="field" style="margin:0"><label class="fl">Активный респондент</label><select class="inp" id="k-active"></select></div>
+
+    <div class="dsep">Текущее задание</div>
+    <div class="mini" id="task-box"></div>
+    <div id="task-progress" style="display:flex;flex-direction:column;gap:4px"></div>
+    <div class="knob"><div class="kl"><label>Сценарий</label><output id="o-sc">S1</output></div><div class="seg" id="k-sc"><button class="on" data-v="1">S1</button><button data-v="2">S2</button><button data-v="3">S3</button><button data-v="4">S4</button><button data-v="5">S5</button></div></div>
+    <div class="knob"><div class="kl"><label>Попытка (обучаемость)</label><output id="o-try">1 / 3</output></div><div class="seg" id="k-try"><button class="on" data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+    <div class="timer" id="timer">00:00.0</div>
+    <div class="row"><button class="btn btn-c btn-s" id="k-start" style="flex:1">▶ Старт замера</button><button class="btn btn-s" id="k-stop">Стоп</button></div>
+
+    <div class="dsep">Счётчики прохождения</div>
+    <div class="counters">
+      <div class="cnt"><span>Клики / ложные</span><b id="c-click">0 / 0</b></div>
+      <div class="cnt"><span>Переходы / назад</span><b id="c-nav">0 / 0</b></div>
+      <div class="cnt"><span>Ошибки</span><b id="c-err" style="--tone:var(--rd)">0</b></div>
+      <div class="cnt"><span>Поиски / без рез.</span><b id="c-search">0 / 0</b></div>
+    </div>
+    <div class="row"><button class="btn btn-a btn-s" id="k-help">Помощь оказана</button><button class="btn btn-r btn-s" id="k-err">Ошибка вручную</button><button class="btn btn-s" id="k-mis">Ложный клик</button></div>
+
+    <div class="dsep">Результат попытки</div>
+    <div class="resgrid">
+      <button class="resb" data-r="success">✓ Успех</button><button class="resb" data-r="partial">◐ Частично</button>
+      <button class="resb" data-r="fail">✕ Неуспех</button><button class="resb" data-r="abandon">⊘ Бросил</button>
+    </div>
+
+    <div class="dsep">SEQ после задания</div>
+    <div class="knob"><div class="kl"><label>Насколько легко было задание?</label><output id="o-seq">6</output></div>
+      <input class="rng" type="range" id="k-seq" min="1" max="7" step="1" value="6">
+      <div class="hint">1 — очень трудно, 7 — очень легко. Сохраняется вместе с результатом.</div></div>
+
+    <div class="dsep">Заполненность</div>
+    <div class="counters">
+      <div class="cnt"><span>Респондентов</span><b id="f-r">0</b></div><div class="cnt"><span>Попыток</span><b id="f-a">0</b></div>
+      <div class="cnt"><span>Анкет</span><b id="f-f">0</b></div><div class="cnt"><span>SEQ</span><b id="f-s">0</b></div>
+    </div>
+    <div class="row"><button class="btn btn-p btn-s" id="k-form">Открыть анкету</button><button class="btn btn-s" id="k-reset">Сбросить сценарий</button></div>
+  </div>
+  <div class="df"><button class="btn btn-g btn-s" id="k-demo">Демо-набор</button><button class="btn btn-s" id="k-metrics">Метрики</button><button class="btn btn-s" id="k-csv">CSV</button></div>
+  <div class="dnote">Все счётчики применяются к активной попытке мгновенно.</div>
+</aside>
+</div>
+
+<div class="modal" id="modal" hidden></div>
+<div class="scrim2" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden></aside>
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const nf=(v,d=1)=>v==null||Number.isNaN(v)?'—':Number(v).toFixed(d).replace('.',',');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;};
+const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
+const pct=(a,b)=>b?a/b*100:null;
+const uid=p=>p+'_'+Math.random().toString(36).slice(2,8);
+const LS='devdocs_lr8_uxstand_v1';
+
+const SC={
+ 1:{id:1,role:'junior',rep:3,norm:14.74,name:'Прохождение шага онбординга с песочницей',
+   task:'Откройте онбординг-чеклист, найдите текущий шаг «Настройка локального окружения (Docker)», откройте статью, выполните команду проверки в песочнице и отметьте шаг выполненным.',
+   crit:'Шаг чеклиста помечен выполненным после успешного запуска команды; прогресс вырос.',
+   steps:['open_onboarding','open_article',{a:'run_sandbox',o:'success'},'complete_step'],
+   labels:['Открыть онбординг','Открыть статью шага','Успешно выполнить команду','Отметить шаг']},
+ 2:{id:2,role:'junior',rep:1,norm:18.02,name:'Обработка ошибки в песочнице',
+   task:'Введите заведомо неверную команду, прочитайте подсказку, исправьте команду, добейтесь успешной проверки и отметьте шаг.',
+   crit:'После ошибочной попытки команда исправлена, шаг отмечен.',
+   steps:[{a:'run_sandbox',o:'failure'},{a:'run_sandbox',o:'success'},'complete_step'],
+   labels:['Ошибочная команда','Успешная команда','Отметить шаг']},
+ 3:{id:3,role:'senior',rep:1,norm:33.84,name:'Создание статьи с привязкой к репозиторию',
+   task:'Создайте статью, привяжите её к файлу репозитория, добавьте интерактивное задание, сохраните черновик и отправьте на модерацию. Поля «Заголовок» и «Содержимое» обязательны.',
+   crit:'Статья в статусе «На модерации», содержит привязку и задание.',
+   steps:['create_article','link_repo','add_task','save_draft','send_moderation'],
+   labels:['Открыть редактор','Привязать файл','Добавить задание','Сохранить черновик','Отправить на модерацию']},
+ 4:{id:4,role:'senior',rep:1,norm:20.70,name:'Ответ на вопрос и актуализация статьи',
+   task:'Откройте вопрос читателя к своей статье, ответьте и актуализируйте статью — индикатор свежести должен стать зелёным.',
+   crit:'Ответ сохранён; индикатор переведён в «Актуально».',
+   steps:['open_question','answer_question','update_article'],
+   labels:['Открыть вопрос','Ответить','Актуализировать статью']},
+ 5:{id:5,role:'teamlead',rep:1,norm:14.40,name:'Модерация статьи и назначение наставника',
+   task:'Откройте очередь модерации, опубликуйте статью, перейдите в аналитику и назначьте новому разработчику наставника.',
+   crit:'Статья опубликована; наставник назначен.',
+   steps:['open_moderation','publish_article','open_analytics','assign_mentor'],
+   labels:['Открыть модерацию','Опубликовать','Открыть аналитику','Назначить наставника']}};
+const ROLES={junior:'Junior Developer',senior:'Senior Developer',teamlead:'Team Lead'};
+const RES={success:['Успех','var(--gr)'],partial:['Частично','var(--am)'],fail:['Неуспех','var(--rd)'],abandon:['Бросил','var(--sl)']};
+const DEV={laptop:'Ноутбук',phone:'Смартфон',tablet:'Планшет'};
+const ERRT={sandbox:'ошибка в песочнице',valid:'отказ валидации формы',order:'нарушение порядка шагов',empty:'пустой ввод'};
+const FEATS=['Песочница','Привязка','Свежесть','Наставник','Аналитика'];
+const SUSQ=['Я думаю, что хотел бы использовать эту систему часто','Я нашёл систему излишне сложной','Я считаю систему простой в использовании',
+ 'Мне понадобится помощь специалиста, чтобы работать с системой','Функции системы хорошо интегрированы между собой','В системе слишком много непоследовательного',
+ 'Большинство людей быстро освоят эту систему','Система показалась мне громоздкой в использовании','Я чувствовал себя уверенно, работая с системой',
+ 'Мне пришлось многому научиться перед началом работы'];
+const UMUXQ=['Возможности системы полностью отвечают моим требованиям','Система проста в использовании'];
+const LIKQ=['Индикатор свежести документации понятен без объяснений','Песочница даёт достаточную обратную связь при ошибке',
+ 'Отметка шага прямо в статье экономит действия','Привязка статьи к файлам репозитория — нужная функция'];
+
+function blank(){return{respondents:[],attempts:[],forms:[],sessions:[],views:[],sel:[],active:null,
+  sc:1,try:1,exp:'new',dev:'laptop',filt:{q:'',sc:'',res:'',sort:'time'},msort:{k:null,d:1},mq:''};}
+let S=null;
+try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r&&r.respondents)S=r;}catch(e){}
+if(!S)S=blank();
+S.filt=S.filt||{q:'',sc:'',res:'',sort:'time'};S.msort=S.msort||{k:null,d:1};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
+const rName=id=>{const r=S.respondents.find(x=>x.id===id);return r?r.name:id;};
+
+/* ── полигон ── */
+function seedP(){return{role:'junior',screen:'overview',art:null,mode:'create',edit:null,visited:[],log:[],passed:{},
+ articles:[
+  {id:'art_001',icon:'🐳',title:'Настройка локального окружения (Docker)',tags:['docker','setup'],fresh:'green',author:'М.С. Петрова',status:'published',repo:['docker-compose.yml','.env.example'],body:'Установите Docker Desktop и поднимите сервисы командой docker-compose up -d. Проверьте установку командой docker --version.',task:{cmd:'docker --version',hint:'Используйте флаг --version для проверки установки Docker'}},
+  {id:'art_002',icon:'🏗',title:'Архитектура микросервисов',tags:['architecture'],fresh:'green',author:'М.С. Петрова',status:'published',repo:['services.yaml'],body:'API-шлюз, сервис аутентификации и сервис данных взаимодействуют через брокер сообщений.',task:null},
+  {id:'art_003',icon:'🔀',title:'Git-воркфлоу команды',tags:['git','workflow'],fresh:'yellow',author:'М.С. Петрова',status:'published',repo:['.gitlab-ci.yml'],body:'Основная ветка — main. Feature-ветки: feature/TASK-123. Перед слиянием обязателен code review.',task:null},
+  {id:'art_004',icon:'🔍',title:'Code Review: стандарты',tags:['review'],fresh:'red',author:'Д.В. Сидоров',status:'published',repo:[],body:'Каждый PR проверяется минимум одним senior-разработчиком.',task:null},
+  {id:'art_005',icon:'🧩',title:'Переменные окружения и секреты',tags:['config'],fresh:'green',author:'М.С. Петрова',status:'moderation',repo:['.env.example'],body:'Секреты не попадают в репозиторий; локально используется .env.',task:{cmd:'cp .env.example .env',hint:'Скопируйте пример конфигурации'}}],
+ checklist:[{id:'s1',t:'Знакомство с командой',done:true},{id:'s2',t:'Доступы к репозиториям',done:true},
+  {id:'s3',t:'Настройка IDE и линтеров',done:true},{id:'s4',t:'Первый коммит и PR',done:true},
+  {id:'s5',t:'Настройка локального окружения (Docker)',done:false,art:'art_001'},
+  {id:'s6',t:'Архитектура микросервисов',done:false,art:'art_002'},
+  {id:'s7',t:'Git-воркфлоу команды',done:false,art:'art_003'},
+  {id:'s8',t:'Code Review: стандарты',done:false,art:'art_004'}],
+ questions:[{id:'q1',art:'art_003',author:'А.И. Иванов',text:'Как именовать feature-ветки для задач без номера в трекере?',status:'open',answer:null},
+  {id:'q2',art:'art_001',author:'А.И. Иванов',text:'Что делать, если docker-compose падает с ошибкой занятого порта?',status:'open',answer:null}],
+ team:[{id:'u1',name:'А.И. Иванов',role:'junior',progress:40,mentor:null},
+  {id:'u2',name:'М.С. Петрова',role:'senior',progress:100,mentor:null},
+  {id:'u3',name:'Д.В. Сидоров',role:'teamlead',progress:100,mentor:null}],kbq:''};}
+let P=seedP();
+const pa=id=>P.articles.find(a=>a.id===id);
+const prog=()=>Math.round(P.checklist.filter(s=>s.done).length/P.checklist.length*100);
+const NAVS={junior:[['overview','Обзор'],['onboarding','Онбординг'],['kb','База знаний']],
+ senior:[['overview','Обзор'],['myarticles','Мои статьи'],['questions','Вопросы'],['kb','База знаний']],
+ teamlead:[['overview','Обзор'],['moderation','Модерация'],['analytics','Аналитика']]};
+const PARENT={article:'kb',editor:'myarticles'};
+function pev(action,outcome){P.log.push({action,outcome:outcome||'success',t:performance.now()});
+  if(M.run){if(action==='run_sandbox'&&outcome==='failure'){M.errors++;M.errTypes.push('sandbox');}checkSc();}
+  renderDock();}
+function pgo(screen){if(M.run){M.navs++;if(P.visited.includes(screen))M.backs++;P.visited.push(screen);}
+  P.screen=screen;renderApp();}
+function renderApp(){
+  $('#app-role').textContent=ROLES[P.role];
+  $('#rolebar').innerHTML=Object.keys(ROLES).map(r=>'<button class="roleb'+(P.role===r?' on':'')+'" data-p="role" data-r="'+r+'">'+ROLES[r]+'</button>').join('')+
+    '<span class="hint" style="margin-left:auto">Роль переключается сценарием автоматически</span>';
+  const active=PARENT[P.screen]||P.screen;
+  $('#appnav').innerHTML=NAVS[P.role].map(([id,n])=>'<button class="'+(id===active?'on':'')+'" data-p="go" data-s="'+id+'">'+n+'</button>').join('');
+  const v={overview:vOv,onboarding:vOnb,kb:vKB,article:vArt,myarticles:vMy,editor:vEd,questions:vQ,moderation:vMod,analytics:vAna}[P.screen];
+  $('#appview').innerHTML=v?v():vOv();}
+function freshB(f){const m={green:['var(--gr)','Актуально'],yellow:['var(--am)','Обновляется'],red:['var(--rd)','Устарело']}[f];
+  return '<span class="fresh" style="--tone:'+m[0]+'"><span class="dot"></span>'+m[1]+'</span>';}
+function badge(s){const m={published:['var(--gr)','Опубликована'],moderation:['var(--am)','На модерации'],draft:['var(--bl)','Черновик'],open:['var(--am)','Открыт'],answered:['var(--gr)','Отвечен']}[s]||['var(--cy)',s];
+  return '<span class="chip" style="--tone:'+m[0]+'">'+m[1]+'</span>';}
+function artCard(a){return '<div class="mini art" data-p="open" data-id="'+a.id+'"><b>'+a.icon+' '+esc(a.title)+'</b><p>'+esc(a.author)+'</p><div class="row" style="margin-top:6px">'+a.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')+freshB(a.fresh)+'</div></div>';}
+function vOv(){const pub=P.articles.filter(a=>a.status==='published'),cur=P.checklist.find(s=>!s.done);
+ return '<div class="grid g3"><div class="mini"><b>📊 Прогресс онбординга</b><div style="font:800 24px var(--mono);color:var(--cy)">'+prog()+'%</div><div class="bar"><i style="width:'+prog()+'%"></i></div><p style="margin-top:5px">'+P.checklist.filter(s=>s.done).length+' из '+P.checklist.length+' шагов</p></div>'+
+ '<div class="mini"><b>📚 Статей опубликовано</b><div style="font:800 24px var(--mono);color:var(--cy)">'+pub.length+'</div><p>'+Math.round(pct(pub.filter(a=>a.fresh==='green').length,pub.length))+'% актуальны</p></div>'+
+ '<div class="mini"><b>🔥 Текущий шаг</b><p style="color:var(--tx);font-family:var(--sans);font-size:12px">'+esc(cur?cur.t:'Все шаги выполнены')+'</p>'+(cur&&cur.art?'<button class="btn btn-c btn-xs" style="margin-top:7px" data-p="open" data-id="'+cur.art+'">Открыть статью</button>':'')+'</div></div>'+
+ '<div class="grid g3" style="margin-top:11px">'+pub.slice(0,3).map(artCard).join('')+'</div>';}
+function vOnb(){pev('open_onboarding');
+ return '<div class="mini"><b>Персональный чеклист · '+prog()+'%</b><div class="bar"><i style="width:'+prog()+'%"></i></div><p style="margin-top:6px">Шаг можно отметить и прямо в статье после успешного задания.</p></div>'+
+ P.checklist.map((s,i)=>{const cur=!s.done&&!P.checklist.slice(0,i).some(x=>!x.done);
+  return '<div class="step'+(s.done?' done':'')+(cur?' cur':'')+'"><div class="step-n">'+(s.done?'✓':i+1)+'</div><div class="step-b"><b>'+esc(s.t)+'</b><p>'+(s.done?'Выполнен':cur?'Текущий шаг':'Ожидает')+'</p></div><div class="row">'+
+  (s.art?'<button class="btn btn-xs" data-p="open" data-id="'+s.art+'">Статья</button>':'')+
+  (!s.done?'<button class="btn btn-xs btn-g" data-p="complete" data-id="'+s.id+'">Отметить</button>':'')+'</div></div>';}).join('');}
+function vKB(){let list=P.articles.filter(a=>a.status==='published');
+ if(P.kbq){const q=P.kbq.toLowerCase();list=list.filter(a=>(a.title+' '+a.tags.join(' ')).toLowerCase().includes(q));}
+ return '<div class="mini"><div class="row"><input class="inp" id="kbq" placeholder="Поиск по названию и тегам…" value="'+esc(P.kbq)+'" style="flex:1;min-width:160px"><button class="btn btn-c btn-s" data-p="search">Найти</button><button class="btn btn-s" data-p="search-reset">Сброс</button></div><p style="margin-top:6px">Найдено: '+list.length+'</p></div>'+
+ (list.length?'<div class="grid g3">'+list.map(artCard).join('')+'</div>':'<div class="empty">Ничего не найдено. Измените запрос или сбросьте фильтры.</div>');}
+function vArt(){const a=pa(P.art);if(!a)return vKB();
+ const qs=P.questions.filter(q=>q.art===a.id),step=P.checklist.find(s=>s.art===a.id),owner=P.role==='senior'&&a.author==='М.С. Петрова',passed=!!P.passed[a.id];
+ return '<div class="row" style="margin-bottom:10px"><button class="btn btn-xs" data-p="go" data-s="'+(P.role==='senior'?'myarticles':'kb')+'">← Назад</button><b style="font-size:14px">'+esc(a.title)+'</b>'+freshB(a.fresh)+'</div>'+
+ '<div class="grid g2"><div class="mini"><div class="row">'+a.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')+'</div><p style="margin-top:8px;color:var(--tx);font-family:var(--sans);font-size:12.5px">'+esc(a.body)+'</p>'+
+ (a.repo.length?'<p style="margin-top:8px">🔗 '+a.repo.join(', ')+'</p>':'')+
+ '<div class="row" style="margin-top:10px">'+(owner?'<button class="btn btn-xs '+(a.fresh==='green'?'btn-a':'btn-g')+'" data-p="fresh" data-id="'+a.id+'">'+(a.fresh==='green'?'⚠ Отметить неактуальной':'✓ Актуализировать статью')+'</button>':'')+
+ '<button class="btn btn-xs" data-p="ask" data-id="'+a.id+'">Задать вопрос</button></div>'+
+ (qs.length?'<div class="sep"></div>'+qs.map(q=>'<div class="mini"><b>'+esc(q.author)+'</b><p style="color:var(--tx);font-family:var(--sans)">'+esc(q.text)+'</p>'+(q.answer?'<div class="hintbox" style="background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.32);color:var(--gr)">Ответ: '+esc(q.answer)+'</div>':'<p>Ожидает ответа</p>')+'</div>').join(''):'')+
+ '</div><div>'+(a.task?'<div class="mini"><b>🧪 Интерактивное задание</b><p>Введите команду — система проверит результат.</p>'+
+ '<div class="sandbox"><div class="sandbox-h">sandbox · bash</div><div class="sandbox-b"><textarea class="inp ta" id="cmd" placeholder="'+esc(a.task.cmd)+'" style="min-height:56px"></textarea>'+
+ '<div class="row" style="margin-top:8px"><button class="btn btn-g btn-s" data-p="run" data-id="'+a.id+'">▶ Запустить</button><span class="hint mono">Ctrl+Enter</span></div>'+
+ '<div class="out'+(passed?' ok':'')+'" id="out">'+(passed?'$ '+esc(a.task.cmd)+'\n✓ Задание уже выполнено.':'$ ожидание команды…')+'</div>'+
+ '<div class="hintbox" id="hint" hidden></div></div></div></div>':'<div class="mini"><b>🧪 Задание</b><p>Для этой статьи задание не предусмотрено.</p></div>')+
+ (step&&P.role==='junior'?'<div class="mini"><b>🎯 Шаг онбординга</b><p>'+esc(step.t)+'</p>'+
+  (step.done?'<span class="chip" style="--tone:var(--gr);margin-top:7px">✓ Шаг выполнен</span>':
+  '<button class="btn btn-g btn-s" style="margin-top:8px;width:100%" data-p="complete" data-id="'+step.id+'"'+(a.task&&!passed?' disabled':'')+'>✓ Отметить шаг выполненным</button>'+
+  '<p style="margin-top:5px">'+(a.task?(passed?'Задание выполнено — отмечайте шаг прямо здесь.':'Кнопка станет доступна после успешного запуска.'):'Прочитали — отметьте шаг.')+'</p>')+'</div>':'')+
+ '</div></div>';}
+function vMy(){const list=P.articles.filter(a=>a.author==='М.С. Петрова');
+ return '<div class="row" style="margin-bottom:10px"><b style="font-size:14px;flex:1">Мои статьи</b><button class="btn btn-p btn-s" data-p="new">+ Создать статью</button></div>'+
+ (list.length?'<div class="grid g3">'+list.map(a=>'<div class="mini"><div class="row" style="justify-content:space-between"><span style="font-size:20px">'+a.icon+'</span>'+badge(a.status)+'</div><b style="margin-top:5px">'+esc(a.title)+'</b><div class="row" style="margin-top:7px"><button class="btn btn-xs" data-p="open" data-id="'+a.id+'">Открыть</button><button class="btn btn-xs" data-p="edit" data-id="'+a.id+'">Изменить</button>'+(a.status==='draft'?'<button class="btn btn-xs btn-g" data-p="send-existing" data-id="'+a.id+'">На модерацию</button>':'')+'</div></div>').join('')+'</div>':'<div class="empty">Статей нет.</div>');}
+function vEd(){const a=P.mode==='edit'?pa(P.edit):null;
+ if(!a)pev('create_article');else pev('open_editor');
+ const files=['docker-compose.yml','.env.example','services.yaml','.gitlab-ci.yml','README.md'];
+ return '<div class="row" style="margin-bottom:10px"><button class="btn btn-xs" data-p="go" data-s="myarticles">← К моим статьям</button><b style="font-size:14px">'+(a?'Редактирование':'Новая статья')+'</b></div>'+
+ '<div class="grid g2"><div class="mini"><div class="field"><label class="fl">Шаблон статьи</label><select class="inp" id="tpl"><option value="">— без шаблона —</option><option>Инструкция по настройке</option><option>Описание архитектуры</option></select></div>'+
+ '<div class="field"><label class="fl">Заголовок *</label><input class="inp" id="etitle" value="'+(a?esc(a.title):'')+'"></div>'+
+ '<div class="field"><label class="fl">Содержимое *</label><textarea class="inp ta" id="ebody">'+(a?esc(a.body):'')+'</textarea></div>'+
+ '<div class="field" style="margin:0"><label class="fl">Теги</label><input class="inp" id="etags" value="'+(a?a.tags.join(', '):'')+'"></div></div>'+
+ '<div><div class="mini"><b>🔗 Привязка к репозиторию</b>'+files.map(f=>'<label class="check"><input type="checkbox" data-p="repo" value="'+f+'"'+(a&&a.repo.includes(f)?' checked':'')+'> '+f+'</label>').join('')+'</div>'+
+ '<div class="mini"><b>🧪 Интерактивное задание</b><button class="btn btn-xs" style="margin-top:5px" data-p="addtask">+ Добавить задание</button>'+
+ '<div id="taskblock"'+(a&&a.task?'':' hidden')+' style="margin-top:8px"><div class="field"><label class="fl">Ожидаемая команда</label><input class="inp" id="ecmd" value="'+(a&&a.task?esc(a.task.cmd):'')+'"></div><div class="field" style="margin:0"><label class="fl">Подсказка</label><input class="inp" id="ehint" value="'+(a&&a.task?esc(a.task.hint):'')+'"></div></div></div>'+
+ '<div class="mini"><div class="row"><button class="btn btn-c btn-s" data-p="save" style="flex:1">💾 Сохранить черновик</button><button class="btn btn-g btn-s" data-p="send" style="flex:1">📤 На модерацию</button></div><p style="margin-top:5px">Черновик остаётся в «Мои статьи».</p></div></div></div>';}
+function vQ(){pev('open_questions');
+ const list=P.questions.filter(q=>{const a=pa(q.art);return a&&a.author==='М.С. Петрова';});
+ return '<b style="font-size:14px">Вопросы читателей</b><div class="grid g2" style="margin-top:10px">'+
+ (list.length?list.map(q=>{const a=pa(q.art);return '<div class="mini"><div class="row" style="justify-content:space-between"><b>'+esc(a.title)+'</b>'+badge(q.status)+'</div><div class="row" style="margin-top:5px">'+freshB(a.fresh)+'</div>'+
+ '<div class="mini" style="margin-top:7px"><b>'+esc(q.author)+'</b><p style="color:var(--tx);font-family:var(--sans)">'+esc(q.text)+'</p>'+(q.answer?'<div class="hintbox" style="background:rgba(74,222,128,.09);border-color:rgba(74,222,128,.32);color:var(--gr)">Ваш ответ: '+esc(q.answer)+'</div>':'')+'</div>'+
+ '<div class="row" style="margin-top:8px"><button class="btn btn-xs btn-c" data-p="openq" data-id="'+q.id+'">Открыть вопрос</button><button class="btn btn-xs btn-g" data-p="answer" data-id="'+q.id+'">'+(q.answer?'Изменить ответ':'Ответить')+'</button><button class="btn btn-xs" data-p="fresh" data-id="'+a.id+'">'+(a.fresh==='green'?'⚠ Неактуальной':'✓ Актуализировать')+'</button></div></div>';}).join(''):'<div class="empty">Вопросов нет.</div>')+'</div>';}
+function vMod(){pev('open_moderation');
+ const list=P.articles.filter(a=>a.status==='moderation');
+ return '<b style="font-size:14px">Очередь модерации · '+list.length+'</b><div style="margin-top:10px">'+
+ (list.length?list.map(a=>'<div class="mini"><b>'+esc(a.title)+'</b><p>Автор: '+esc(a.author)+'</p><div class="row" style="margin-top:7px">'+
+ [['Примеры кода',!!a.task],['Теги',a.tags.length>0],['Привязка',a.repo.length>0],['Задание',!!a.task]].map(([k,ok])=>'<span class="chip" style="--tone:'+(ok?'var(--gr)':'var(--rd)')+'">'+k+': '+(ok?'есть':'нет')+'</span>').join('')+'</div>'+
+ '<div class="row" style="margin-top:8px"><button class="btn btn-xs" data-p="open" data-id="'+a.id+'">Просмотреть</button><button class="btn btn-xs btn-g" data-p="publish" data-id="'+a.id+'">Опубликовать</button><button class="btn btn-xs btn-r" data-p="reject" data-id="'+a.id+'">Отклонить</button></div></div>').join(''):'<div class="empty">Статей на модерации нет.</div>')+'</div>';}
+function vAna(){pev('open_analytics');
+ const av=Math.round(avg(P.team.map(t=>t.progress)));
+ return '<b style="font-size:14px">Аналитика онбординга</b><div class="grid g3" style="margin-top:10px">'+
+ '<div class="mini"><b>Средний прогресс</b><div style="font:800 22px var(--mono);color:var(--cy)">'+av+'%</div><div class="bar"><i style="width:'+av+'%"></i></div></div>'+
+ '<div class="mini"><b>Опубликовано</b><div style="font:800 22px var(--mono);color:var(--cy)">'+P.articles.filter(a=>a.status==='published').length+'</div></div>'+
+ '<div class="mini"><b>С наставником</b><div style="font:800 22px var(--mono);color:var(--cy)">'+P.team.filter(t=>t.mentor).length+' / '+P.team.length+'</div></div></div>'+
+ '<div style="margin-top:11px">'+P.team.map(t=>'<div class="step"><div class="step-n">'+esc(t.name.split(' ').pop()[0])+'</div><div class="step-b"><b>'+esc(t.name)+'</b><p>'+ROLES[t.role]+' · '+(t.mentor?'наставник: '+esc(t.mentor):'наставник не назначен')+'</p><div class="bar"><i style="width:'+t.progress+'%"></i></div></div>'+
+ (t.role==='junior'?'<button class="btn btn-xs btn-p" data-p="mentor" data-id="'+t.id+'">'+(t.mentor?'Сменить':'Назначить')+' наставника</button>':'')+'</div>').join('')+'</div>';}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-p]');
+  if(!el){if(M.run&&e.target.closest('.appbody')&&!e.target.closest('button,a,input,select,textarea,label')){M.mis++;M.clicks++;renderDock();}return;}
+  const a=el.dataset.p,id=el.dataset.id;
+  if(M.run&&el.tagName!=='INPUT')M.clicks++;
+  if(a==='role'){P.role=el.dataset.r;P.screen='overview';renderApp();return;}
+  if(a==='go'){pgo(el.dataset.s);return;}
+  if(a==='open'){P.art=id;pev('open_article');pgo('article');return;}
+  if(a==='new'){P.mode='create';P.edit=null;pgo('editor');return;}
+  if(a==='edit'){P.mode='edit';P.edit=id;pgo('editor');return;}
+  if(a==='search'){P.kbq=$('#kbq').value;let list=P.articles.filter(x=>x.status==='published');
+    if(P.kbq){const q=P.kbq.toLowerCase();list=list.filter(x=>(x.title+' '+x.tags.join(' ')).toLowerCase().includes(q));}
+    if(M.run){M.searches++;if(!list.length)M.zero++;}pev('search_kb');renderApp();return;}
+  if(a==='search-reset'){P.kbq='';renderApp();return;}
+  if(a==='run'){const A=pa(id),cmd=($('#cmd').value||'').trim(),out=$('#out'),hint=$('#hint');
+    if(A.task&&cmd===A.task.cmd){out.className='out ok';out.textContent='$ '+cmd+'\n✓ Команда выполнена успешно.';hint.hidden=true;P.passed[id]=true;pev('run_sandbox','success');toast('Задание выполнено — отметьте шаг','gr');}
+    else{out.className='out err';out.textContent='$ '+(cmd||'(пусто)')+'\n✗ Результат не соответствует ожидаемому.';hint.hidden=false;hint.textContent='💡 Подсказка: '+(A.task?A.task.hint:'Проверьте синтаксис');P.passed[id]=false;pev('run_sandbox','failure');toast('Ошибка выполнения — прочитайте подсказку','rd');}
+    renderApp();return;}
+  if(a==='complete'){const s=P.checklist.find(x=>x.id===id);if(!s||s.done)return;s.done=true;
+    const t=P.team.find(x=>x.role==='junior');if(t)t.progress=prog();pev('complete_step');
+    toast('Шаг выполнен · прогресс '+prog()+'%','gr');renderApp();return;}
+  if(a==='addtask'){$('#taskblock').hidden=false;pev('add_task');toast('Блок задания добавлен','gr');return;}
+  if(a==='save'||a==='send'){const t=$('#etitle').value.trim(),b=$('#ebody').value.trim();
+    if(!t||!b){if(M.run){M.errors++;M.errTypes.push('valid');}
+      $('#etitle').classList.toggle('bad',!t);$('#ebody').classList.toggle('bad',!b);
+      pev('validation_rejected','failure');toast('Заполните заголовок и содержимое','rd');renderDock();return;}
+    const repo=$$('[data-p="repo"]').filter(c=>c.checked).map(c=>c.value);
+    const cmd=$('#ecmd')?$('#ecmd').value.trim():'';
+    const vals={title:t,body:b,tags:$('#etags').value.split(',').map(x=>x.trim()).filter(Boolean),repo,task:cmd?{cmd,hint:$('#ehint').value.trim()}:null,fresh:'green'};
+    let A=P.mode==='edit'?pa(P.edit):null;
+    if(A){Object.assign(A,vals);pev('update_article');}
+    else{A={id:uid('art'),icon:'📄',author:'М.С. Петрова',status:'draft',...vals};P.articles.push(A);P.mode='edit';P.edit=A.id;pev('save_draft');}
+    if(a==='send'){A.status='moderation';pev('send_moderation');toast('Отправлено на модерацию','gr');pgo('myarticles');}
+    else{toast('Черновик сохранён в «Мои статьи»','gr');renderApp();}return;}
+  if(a==='send-existing'){pa(id).status='moderation';pev('send_moderation');toast('Отправлено на модерацию','gr');renderApp();return;}
+  if(a==='openq'){pev('open_question');const q=P.questions.find(x=>x.id===id);
+    openModal('<div class="mt"><span>Вопрос к статье</span><button class="x" data-close>✕</button></div><p class="hint">'+esc(pa(q.art).title)+'</p>'+
+    '<div class="mini" style="margin-top:10px"><b>'+esc(q.author)+'</b><p style="color:var(--tx);font-family:var(--sans)">'+esc(q.text)+'</p></div>'+
+    '<div class="field" style="margin-top:11px"><label class="fl">Ваш ответ</label><textarea class="inp ta" id="anst">'+esc(q.answer||'')+'</textarea></div>'+
+    '<div class="row"><button class="btn btn-g" data-p="anssend" data-id="'+id+'">Отправить ответ</button><button class="btn" data-p="fresh" data-id="'+q.art+'">Актуализировать статью</button><button class="btn" data-close>Закрыть</button></div>');return;}
+  if(a==='answer'){const q=P.questions.find(x=>x.id===id);pev('open_question');
+    openModal('<div class="mt"><span>Ответ на вопрос</span><button class="x" data-close>✕</button></div><p class="hint">'+esc(q.author)+': '+esc(q.text)+'</p>'+
+    '<div class="field" style="margin-top:11px"><label class="fl">Ваш ответ</label><textarea class="inp ta" id="anst">'+esc(q.answer||'')+'</textarea></div>'+
+    '<div class="row"><button class="btn btn-g" data-p="anssend" data-id="'+id+'">Отправить</button><button class="btn" data-close>Отмена</button></div>');return;}
+  if(a==='anssend'){const q=P.questions.find(x=>x.id===id),t=($('#anst').value||'').trim();
+    if(!t){if(M.run){M.errors++;M.errTypes.push('empty');}pev('answer_rejected','failure');toast('Введите текст ответа','rd');renderDock();return;}
+    q.answer=t;q.status='answered';pev('answer_question');closeModal();toast('Ответ отправлен','gr');renderApp();return;}
+  if(a==='fresh'){const A=pa(id);
+    if(A.fresh==='green'){A.fresh='red';pev('mark_outdated');toast('Статья помечена неактуальной','am');}
+    else{A.fresh='green';pev('update_article');toast('Статья актуализирована','gr');}
+    closeModal();renderApp();return;}
+  if(a==='ask'){openModal('<div class="mt"><span>Задать вопрос</span><button class="x" data-close>✕</button></div>'+
+    '<div class="field" style="margin-top:10px"><label class="fl">Ваш вопрос</label><textarea class="inp ta" id="askt"></textarea></div>'+
+    '<div class="row"><button class="btn btn-p" data-p="asksend" data-id="'+id+'">Отправить</button><button class="btn" data-close>Отмена</button></div>');return;}
+  if(a==='asksend'){const t=($('#askt').value||'').trim();if(!t){toast('Введите вопрос','rd');return;}
+    P.questions.push({id:uid('q'),art:id,author:'А.И. Иванов',text:t,status:'open',answer:null});
+    pev('ask_question');closeModal();toast('Вопрос отправлен','gr');renderApp();return;}
+  if(a==='publish'){pa(id).status='published';pev('publish_article');toast('Статья опубликована','gr');renderApp();return;}
+  if(a==='reject'){pa(id).status='draft';pev('reject_article');toast('Отклонена и возвращена автору','am');renderApp();return;}
+  if(a==='mentor'){const t=P.team.find(x=>x.id===id);
+    openModal('<div class="mt"><span>Назначение наставника</span><button class="x" data-close>✕</button></div><p class="hint">'+esc(t.name)+' · прогресс '+t.progress+'%</p>'+
+    '<div class="field" style="margin-top:10px"><label class="fl">Наставник</label><select class="inp" id="msel">'+P.team.filter(x=>x.role!=='junior').map(x=>'<option>'+esc(x.name)+'</option>').join('')+'</select></div>'+
+    '<div class="row"><button class="btn btn-p" data-p="mentorok" data-id="'+id+'">Назначить</button><button class="btn" data-close>Отмена</button></div>');return;}
+  if(a==='mentorok'){const t=P.team.find(x=>x.id===id);t.mentor=$('#msel').value;pev('assign_mentor');closeModal();toast('Наставник назначен: '+t.mentor,'gr');renderApp();return;}
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.p==='repo'&&M.run){pev('link_repo');}
+  if(e.target.id==='tpl'&&e.target.value){
+    const t=e.target.value==='Инструкция по настройке'
+      ?{title:'Настройка локального окружения',body:'## Установка\nУстановите Docker Desktop и поднимите сервисы.\n## Проверка\nВыполните docker --version.',tags:'docker, setup',cmd:'docker --version'}
+      :{title:'Архитектура модуля',body:'## Обзор\nКомпоненты и их взаимодействие.\n## Потоки данных\nОписание обмена сообщениями.',tags:'architecture',cmd:''};
+    $('#etitle').value=t.title;$('#ebody').value=t.body;$('#etags').value=t.tags;
+    if(t.cmd){$('#taskblock').hidden=false;$('#ecmd').value=t.cmd;pev('add_task');}
+    toast('Шаблон подставлен','cy');}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeDrawer();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&$('#cmd')&&document.activeElement===$('#cmd')){
+    const b=document.querySelector('[data-p="run"]');if(b)b.click();}
+});
+
+/* ── замер ── */
+let M={run:false,t0:0,ms:0,clicks:0,mis:0,navs:0,backs:0,errors:0,errTypes:[],searches:0,zero:0,help:false,seq:6,auto:false,startIdx:0};
+let tick=null;
+function resetM(){M={run:false,t0:0,ms:0,clicks:0,mis:0,navs:0,backs:0,errors:0,errTypes:[],searches:0,zero:0,help:false,seq:+$('#k-seq').value,auto:false,startIdx:0};
+  P.visited=[];P.log=[];renderDock();}
+function checkSc(){const sc=SC[S.sc];let i=0;
+  for(const e of P.log.slice(M.startIdx)){const st=sc.steps[i];if(!st)break;
+    const ok=typeof st==='string'?e.action===st:(e.action===st.a&&e.outcome===st.o);if(ok)i++;}
+  if(i>=sc.steps.length&&M.run&&!M.auto){M.auto=true;M.ms=performance.now()-M.t0;clearInterval(tick);tick=null;M.run=false;
+    $('#dstate').textContent='сценарий распознан';$('#dstate').classList.remove('rec');renderTimer();
+    toast('Сценарий распознан автоматически — подтвердите результат «Успех»','gr');
+    log('Эталонная последовательность S'+sc.id+' выполнена за '+nf(M.ms/1000,1)+' с.');}
+  renderProgress(i);}
+function renderProgress(n){const sc=SC[S.sc];
+  if(n==null){n=0;for(const e of P.log.slice(M.startIdx)){const st=sc.steps[n];if(!st)break;
+    const ok=typeof st==='string'?e.action===st:(e.action===st.a&&e.outcome===st.o);if(ok)n++;}}
+  $('#task-progress').innerHTML=sc.labels.map((l,i)=>'<div class="pstep'+(i<n?' hit':'')+'"><i>'+(i<n?'✓':i+1)+'</i><span>'+esc(l)+'</span></div>').join('');}
+function startM(){if(!S.active){toast('Сначала добавьте или выберите респондента','am');return;}
+  if(M.run)return;const sc=SC[S.sc];P=seedP();P.role=sc.role;P.screen='overview';
+  M={run:true,t0:performance.now(),ms:0,clicks:0,mis:0,navs:0,backs:0,errors:0,errTypes:[],searches:0,zero:0,help:false,seq:+$('#k-seq').value,auto:false,startIdx:0};
+  clearInterval(tick);tick=setInterval(()=>{M.ms=performance.now()-M.t0;renderTimer();},100);
+  $('#dstate').textContent='запись…';$('#dstate').classList.add('rec');
+  renderApp();renderDock();log('Замер запущен: '+sc.name+' · попытка '+S.try);
+  toast('Замер начат. Выполняйте задание в полигоне','cy');}
+function stopM(){clearInterval(tick);tick=null;if(M.run)M.ms=performance.now()-M.t0;M.run=false;
+  $('#dstate').textContent='ожидание';$('#dstate').classList.remove('rec');renderTimer();renderDock();}
+function finish(result){if(!S.active){toast('Нет активного респондента','am');return;}
+  if(!M.ms){toast('Замер не запускался — нажмите «Старт замера»','am');return;}
+  if(M.run){M.ms=performance.now()-M.t0;clearInterval(tick);tick=null;M.run=false;}
+  $('#dstate').textContent='ожидание';$('#dstate').classList.remove('rec');
+  const a={id:uid('att'),rid:S.active,sc:S.sc,try:S.try,result,ms:Math.round(M.ms),clicks:M.clicks,mis:M.mis,
+    navs:M.navs,backs:M.backs,errors:M.errors,errTypes:[...M.errTypes],searches:M.searches,zero:M.zero,
+    help:M.help,seq:+$('#k-seq').value,auto:M.auto,at:new Date().toISOString()};
+  S.attempts=S.attempts.filter(x=>!(x.rid===a.rid&&x.sc===a.sc&&x.try===a.try));
+  S.attempts.push(a);save();
+  toast('Попытка записана: '+RES[result][0]+' · '+nf(a.ms/1000,1)+' с · SEQ '+a.seq,result==='success'?'gr':result==='partial'?'am':'rd');
+  log('Зафиксирована попытка S'+a.sc+' #'+a.try+' — '+RES[result][0]+', '+nf(a.ms/1000,1)+' с.');
+  resetM();refresh();}
+function renderTimer(){const ms=M.ms,tot=Math.floor(ms/100),m=Math.floor(tot/600),s=Math.floor(tot/10)%60,d=tot%10;
+  const el=$('#timer');el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d;
+  el.className='timer'+(M.run?' run':M.auto?' done':'');}
+function renderDock(){
+  $('#h-who').textContent='респондент: '+rName(S.active);
+  $('#h-att').textContent='попыток: '+S.attempts.length;
+  $('#k-active').innerHTML='<option value="">— не выбран —</option>'+S.respondents.map(x=>'<option value="'+x.id+'"'+(x.id===S.active?' selected':'')+'>'+esc(x.name)+' · '+DEV[x.dev]+'</option>').join('');
+  const sc=SC[S.sc];
+  $('#task-box').innerHTML='<b>S'+sc.id+'. '+esc(sc.name)+'</b><p style="color:var(--tx);font-family:var(--sans);font-size:12px;margin-top:4px">'+esc(sc.task)+'</p><p style="margin-top:6px">'+esc(sc.crit)+'</p><div class="row" style="margin-top:7px"><span class="chip">'+ROLES[sc.role]+'</span><span class="chip" style="--tone:var(--vi)">норматив '+nf(sc.norm,2)+' с</span></div>';
+  $('#o-sc').textContent='S'+sc.id;$('#o-try').textContent=S.try+' / '+sc.rep;
+  $$('#k-sc button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.sc));
+  $$('#k-try button').forEach(b=>{const v=+b.dataset.v;b.classList.toggle('on',v===S.try);b.disabled=v>sc.rep;});
+  $('#c-click').textContent=M.clicks+' / '+M.mis;$('#c-nav').textContent=M.navs+' / '+M.backs;
+  $('#c-err').textContent=M.errors;$('#c-search').textContent=M.searches+' / '+M.zero;
+  $('#o-seq').textContent=$('#k-seq').value;
+  $('#f-r').textContent=S.respondents.length;$('#f-a').textContent=S.attempts.length;
+  $('#f-f').textContent=S.forms.length;$('#f-s').textContent=S.attempts.filter(a=>a.seq).length;
+  $('#k-start').disabled=M.run;$('#k-stop').disabled=!M.run;
+  $$('#k-exp button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.exp));
+  $$('#k-dev button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.dev));
+  renderProgress();renderTimer();}
+
+/* ── демо-набор ── */
+function demo(){
+  const names=[['Даниэль','new','laptop'],['Радмир','new','phone'],['Леонид','seen','laptop'],
+    ['Айдар','new','tablet'],['Нурислам','seen','laptop'],['Руслан','new','phone']];
+  const R=names.map((n,i)=>({id:'r'+(i+1),name:n[0],exp:n[1],dev:n[2]}));
+  const T={1:[[41.2,30.5,24.8],[46.8,34.2,28.1],[33.4,26.1,21.0],[52.3,38.9,31.6],[29.7,23.4,19.2],[44.1,32.8,26.3]],
+    2:[38.9,44.2,31.5,49.8,27.3,42.6],3:[62.4,71.3,54.8,78.2,48.6,68.9],4:[47.2,52.8,38.4,58.1,34.6,50.9],5:[26.8,29.4,22.1,32.7,19.8,28.2]};
+  const RR=[['success','success','success','success','partial','success','success'],
+    ['partial','success','success','success','fail','success','success'],['success','success','success','success','success','success','success'],
+    ['fail','partial','success','partial','abandon','success','success'],['success','success','success','success','success','success','success'],
+    ['success','success','success','success','partial','success','success']];
+  const SQ=[[5,6,6,5,4,6,6],[4,5,6,5,3,5,6],[6,7,7,6,6,7,7],[3,4,5,4,2,5,5],[6,7,7,6,6,7,7],[5,6,6,5,4,6,6]];
+  const MIS=[2,1,0,1,0,3,1,0,2,0,1,0,0,1,0,4,2,1,3,1,1,1,0,1,1,2,1,1,2,0,1,0,1,0,1,2,1,0,1,0,2,1];
+  const BCK=[1,0,0,0,0,1,1,0,1,1,0,0,0,0,0,2,1,1,1,0,1,0,1,0,0,1,0,0,1,0,1,0,1,0,1,1,0,0,0,0,1,0];
+  const EM={'0-4':['valid','valid'],'1-0':['sandbox'],'1-4':['valid','order'],'3-0':['sandbox'],'3-1':['sandbox'],'3-3':['order'],'5-4':['valid'],'1-3':['sandbox'],'5-5':['empty']};
+  const A=[];let idx=0;
+  R.forEach((r,ri)=>{[[1,1],[1,2],[1,3],[2,1],[3,1],[4,1],[5,1]].forEach(([sc,tr],pi)=>{
+    const ms=(sc===1?T[1][ri][tr-1]:T[sc][ri])*1000;
+    const searches=(idx%2===0?1:0)+(sc===3?1:0)+(idx%7===0?1:0);
+    A.push({id:uid('att'),rid:r.id,sc,try:tr,result:RR[ri][pi],ms:Math.round(ms),
+      clicks:({1:12,2:10,3:22,4:14,5:11})[sc]+(idx%5),mis:MIS[idx],navs:({1:6,2:5,3:9,4:6,5:5})[sc]+(idx%3),
+      backs:BCK[idx],errors:(EM[ri+'-'+pi]||[]).length,errTypes:EM[ri+'-'+pi]||[],
+      searches,zero:[4,17,33].includes(idx)?1:0,help:[15,18].includes(idx),seq:SQ[ri][pi],auto:RR[ri][pi]==='success',
+      at:new Date(Date.now()-(6-ri)*86400000+pi*420000).toISOString()});idx++;});});
+  const sus=[[4,2,4,2,4,2,4,2,4,2],[4,2,4,3,4,2,4,2,4,3],[5,1,5,2,5,1,4,2,5,2],[3,3,4,3,3,3,3,3,4,3],[5,2,5,2,4,2,5,2,4,2],[4,2,4,2,4,3,4,2,4,2]];
+  const um=[[6,6],[5,6],[7,6],[4,5],[6,7],[6,5]],nps=[9,8,10,6,9,8],csat=[4,4,5,3,5,4],ces=[2,2,1,3,2,2];
+  const lik=[[4,4,5,4],[4,3,4,4],[5,4,5,5],[3,3,4,4],[5,4,5,4],[4,4,4,4]];
+  const F=R.map((r,i)=>({rid:r.id,sus:sus[i],umux:um[i],nps:nps[i],csat:csat[i],ces:ces[i],likert:lik[i]}));
+  const feats=[['Песочница','Привязка','Свежесть','Наставник','Аналитика'],['Песочница','Свежесть','Наставник'],
+    ['Песочница','Привязка','Свежесть','Наставник','Аналитика'],['Песочница','Свежесть'],
+    ['Песочница','Привязка','Свежесть','Наставник','Аналитика'],['Песочница','Свежесть','Наставник']];
+  const SS=[];R.forEach((r,i)=>{const n=[3,2,3,2,2,2][i];
+    for(let k=0;k<n;k++)SS.push({id:uid('ses'),rid:r.id,n:k+1,actions:[9,14,17,6,12,11][(i+k)%6],
+      converted:!(i===3&&k===1)&&!(i===1&&k===1),bounce:(i===3&&k===1)||(i===5&&k===1),
+      d1:k===0?[true,true,true,false,true,true][i]:null,d7:k===0?[true,false,true,false,true,false][i]:null,features:feats[i]});});
+  S={...blank(),respondents:R,attempts:A,forms:F,sessions:SS,active:R[0].id,views:S.views||[]};
+  save();resetM();refresh();
+  log('Демо-набор загружен: 6 респондентов, 42 попытки, 6 анкет, 14 сессий.');
+  toast('Демо-набор загружен · 42 попытки, 25 метрик рассчитаны','gr');}
+
+/* ── расчёт метрик ── */
+function susScore(f){return f.sus.reduce((s,v,i)=>s+(i%2===0?v-1:5-v),0)*2.5;}
+function stats(){
+  const A=S.attempts,n=A.length,F=S.forms,SS=S.sessions;
+  const succ=A.filter(a=>a.result==='success').length,part=A.filter(a=>a.result==='partial').length;
+  const fail=A.filter(a=>a.result==='fail').length,ab=A.filter(a=>a.result==='abandon').length;
+  const errs=A.reduce((s,a)=>s+(a.errors||0),0),efree=A.filter(a=>!(a.errors||0)).length;
+  const clicks=A.reduce((s,a)=>s+(a.clicks||0),0),mis=A.reduce((s,a)=>s+(a.mis||0),0);
+  const navs=A.reduce((s,a)=>s+(a.navs||0),0),backs=A.reduce((s,a)=>s+(a.backs||0),0);
+  const help=A.filter(a=>a.help).length,searches=A.reduce((s,a)=>s+(a.searches||0),0),zero=A.reduce((s,a)=>s+(a.zero||0),0);
+  const seq=A.map(a=>a.seq).filter(Boolean),times=A.map(a=>a.ms/1000);
+  const sus=F.map(susScore),umux=F.map(f=>(f.umux[0]+f.umux[1]-2)*100/12);
+  const prom=F.filter(f=>f.nps>=9).length,detr=F.filter(f=>f.nps<=6).length;
+  const learn={};[1,2,3].forEach(t=>{learn[t]=avg(A.filter(a=>a.sc===1&&a.try===t).map(a=>a.ms/1000));});
+  const lp=learn[1]&&learn[3]?(learn[1]-learn[3])/learn[1]*100:null;
+  const by={};[1,2,3,4,5].forEach(sc=>{const v=A.filter(a=>a.sc===sc).map(a=>a.ms/1000);
+    by[sc]={n:v.length,med:med(v),mean:avg(v),min:v.length?Math.min(...v):null,max:v.length?Math.max(...v):null,
+      ratio:v.length?med(v)/SC[sc].norm:null,succ:A.filter(a=>a.sc===sc&&a.result==='success').length};});
+  const et={};Object.keys(ERRT).forEach(k=>et[k]=0);A.forEach(a=>(a.errTypes||[]).forEach(k=>{if(et[k]!=null)et[k]++;}));
+  const featUsers={};FEATS.forEach(f=>{featUsers[f]=S.respondents.filter(r=>SS.some(s=>s.rid===r.id&&(s.features||[]).includes(f))).length;});
+  return{A,n,succ,part,fail,ab,errs,efree,clicks,mis,navs,backs,help,searches,zero,seq,times,F,sus,umux,prom,detr,
+    learn,lp,by,et,SS,featUsers,newu:S.respondents.length,
+    tsr:pct(succ,n),comp:n?(succ+part*.5)/n:null,abr:pct(ab,n),efr:pct(efree,n),er:pct(errs,n),ept:n?errs/n:null,
+    mr:pct(mis,clicks),br:pct(backs,navs),hr:pct(help,n),seqA:avg(seq),susA:avg(sus),umuxA:avg(umux),
+    nps:F.length?(prom-detr)/F.length*100:null,csat:F.length?avg(F.map(f=>f.csat))/5*100:null,
+    ces:F.length?avg(F.map(f=>f.ces)):null,lik:F.length?[0,1,2,3].map(i=>avg(F.map(f=>f.likert[i]))):[],
+    likA:F.length?avg(F.flatMap(f=>f.likert)):null,
+    conv:pct(SS.filter(s=>s.converted).length,SS.length),bounce:pct(SS.filter(s=>s.bounce).length,SS.length),
+    d1:pct(SS.filter(s=>s.d1===true).length,S.respondents.length),d7:pct(SS.filter(s=>s.d7===true).length,S.respondents.length),
+    adoptA:avg(FEATS.map(f=>pct(featUsers[f],S.respondents.length))),
+    ssr:pct(searches-zero,searches),zr:pct(zero,searches),medT:med(times),ratio:avg(Object.values(by).map(x=>x.ratio))};}
+const HI=(v,g,n)=>v==null?'na':(v>=g?'good':v>=n?'nw':'poor');
+const LO=(v,g,n)=>v==null?'na':(v<=g?'good':v<=n?'nw':'poor');
+function metrics(){const t=stats();
+ return[
+ {i:1,g:1,n:'Task Success Rate (TSR)',f:'успешные / все попытки × 100 %',raw:t.succ+' / '+t.n,v:t.tsr,u:'%',d:1,th:'≥ 78 % (Nielsen Norman Group)',s:HI(t.tsr,78,60),c:'Доля успешных прохождений соответствует норме: сценарии доводятся до конца.'},
+ {i:2,g:1,n:'Time on Task (медиана)',f:'медиана времени всех попыток',raw:'медиана '+nf(t.medT,1)+' с; отношение '+nf(t.ratio,2)+'×',v:t.medT,u:'с',d:1,th:'≤ 2,5× норматива GOMS',s:LO(t.ratio,2.5,3.5),c:'Медиана устойчива к выбросам; отношение к экспертному нормативу укладывается в допуск для новичков.'},
+ {i:3,g:1,n:'Completion rate',f:'(успешные + 0,5 × частичные) / все',raw:'('+t.succ+' + 0,5 × '+t.part+') / '+t.n,v:t.comp,u:'',d:3,th:'≥ 0,78',s:HI(t.comp,.78,.6),c:'Взвешенная завершаемость выше нормы: незавершённые попытки тоже продвигаются к цели.'},
+ {i:4,g:1,n:'Learnability (S1, 1→3)',f:'(T1 − T3) / T1 × 100 %',raw:nf(t.learn[1],2)+' → '+nf(t.learn[3],2)+' с',v:t.lp,u:'%',d:1,th:'≥ 30 % (диапазон 30–50 %)',s:HI(t.lp,30,15),c:'Снижение времени за три повторения подтверждает формируемость навыка.'},
+ {i:5,g:1,n:'Abandonment rate',f:'брошенные / начатые × 100 %',raw:t.ab+' / '+t.n,v:t.abr,u:'%',d:2,th:'≤ 20 %',s:LO(t.abr,20,35),c:'Отказы единичны и сосредоточены на самом длинном сценарии создания статьи.'},
+ {i:6,g:1,n:'Error-free rate',f:'прохождения без ошибок / все × 100 %',raw:t.efree+' / '+t.n,v:t.efr,u:'%',d:1,th:'≥ 80 %',s:HI(t.efr,80,65),c:t.efr>=80?'Большинство прохождений безошибочны.':'Каждое пятое прохождение содержит ошибку — нужна подсказка до действия.'},
+ {i:7,g:2,n:'Error rate',f:'ошибки / все попытки × 100 %',raw:t.errs+' ошибок / '+t.n+' попыток',v:t.er,u:'%',d:1,th:'≤ 15 %',s:LO(t.er,15,25),c:'Основные источники — отказы валидации формы статьи и неверные команды песочницы.'},
+ {i:8,g:2,n:'Errors per task',f:'все ошибки / все попытки',raw:t.errs+' / '+t.n,v:t.ept,u:'',d:3,th:'≤ 1,0',s:LO(t.ept,1,2),c:'Ошибки концентрируются в отдельных сценариях, а не размазаны по интерфейсу.'},
+ {i:9,g:2,n:'Misclick rate',f:'ложные клики / все клики × 100 %',raw:t.mis+' / '+t.clicks,v:t.mr,u:'%',d:2,th:'≤ 5 %',s:LO(t.mr,5,10),c:'Клики мимо целей указывают на недостаточную площадь и слабую различимость карточек.'},
+ {i:10,g:2,n:'Backtracking rate',f:'переходы «назад» / все переходы × 100 %',raw:t.backs+' / '+t.navs,v:t.br,u:'%',d:2,th:'минимум (принято ≤ 5 %)',s:LO(t.br,5,10),c:'Возвраты возникают при поиске следующего шага — нет постоянной видимости продолжения.'},
+ {i:11,g:2,n:'Assistance rate',f:'попытки с помощью / все × 100 %',raw:t.help+' / '+t.n,v:t.hr,u:'%',d:2,th:'0 % в формальном тесте',s:t.hr==null?'na':t.hr===0?'good':t.hr<=5?'nw':'poor',c:'Помощь потребовалась на самом длинном сценарии — интерфейс не самодостаточен.'},
+ {i:12,g:3,n:'SUS',f:'Σ(нечёт: x−1; чёт: 5−x) × 2,5',raw:t.F.length+' анкет: '+t.sus.map(x=>nf(x,1)).join('; '),v:t.susA,u:'',d:1,th:'≥ 68 норма; ≥ 80 отлично',s:HI(t.susA,68,50),c:'Средний SUS выше нормы, но ниже «отлично» 80; разброс между респондентами значителен.'},
+ {i:13,g:3,n:'UMUX-LITE',f:'((сумма двух пунктов − 2) × 100 / 12), шкала 1–7',raw:t.F.length+' анкет: '+t.umux.map(x=>nf(x,1)).join('; '),v:t.umuxA,u:'',d:1,th:'≥ 68',s:HI(t.umuxA,68,50),c:'Короткая шкала согласуется с SUS и подтверждает воспринимаемую полезность.'},
+ {i:14,g:3,n:'SEQ',f:'среднее по оценкам 1–7 после каждой попытки',raw:'сумма '+t.seq.reduce((a,b)=>a+b,0)+' / '+t.seq.length,v:t.seqA,u:'',d:2,th:'≥ 5,5',s:HI(t.seqA,5.5,4.5),c:t.seqA>=5.5?'Задачи воспринимаются как лёгкие.':'Тяжёлые сценарии S3 и S4 тянут среднюю лёгкость ниже целевой.'},
+ {i:15,g:3,n:'NPS',f:'% промоутеров (9–10) − % критиков (0–6)',raw:t.prom+'/'+t.F.length+' − '+t.detr+'/'+t.F.length,v:t.nps,u:'',d:1,th:'> 0 хорошо; > 30 отлично',s:HI(t.nps,30,0),c:'Готовность рекомендовать высокая; единственный критик — респондент с наибольшим числом ошибок.'},
+ {i:16,g:3,n:'CSAT',f:'среднее (1–5) / 5 × 100 %',raw:'оценки '+t.F.map(f=>f.csat).join(', '),v:t.csat,u:'%',d:1,th:'≥ 80 %',s:HI(t.csat,80,60),c:'Удовлетворённость выше порога; проседает у респондента с отказами формы.'},
+ {i:17,g:3,n:'CES',f:'среднее усилий по шкале 1–7 (меньше — лучше)',raw:'оценки '+t.F.map(f=>f.ces).join(', '),v:t.ces,u:'',d:2,th:'≤ 2,0',s:LO(t.ces,2,3),c:'Затраты усилий на целевом уровне: сценарии проходятся без лишних возвращений.'},
+ {i:18,g:3,n:'Likert (ad-hoc DevDocs)',f:'среднее по 4 утверждениям, шкала 1–5',raw:t.lik.map((x,i)=>'L'+(i+1)+' '+nf(x,2)).join('; '),v:t.likA,u:'',d:2,th:'≥ 4,0 (калибровка)',s:HI(t.likA,4,3),c:'Выше всего оценены отметка шага в статье и привязка к репозиторию.'},
+ {i:19,g:4,n:'Conversion rate',f:'сессии с целевым действием / все сессии × 100 %',raw:t.SS.filter(s=>s.converted).length+' / '+t.SS.length,v:t.conv,u:'%',d:1,th:'по нише (принято ≥ 80 %)',s:HI(t.conv,80,60),c:'Большинство сессий завершается целевым действием: отметкой шага или публикацией.'},
+ {i:20,g:4,n:'Bounce rate',f:'сессии без действий / все × 100 %',raw:t.SS.filter(s=>s.bounce).length+' / '+t.SS.length,v:t.bounce,u:'%',d:1,th:'≤ 40 %',s:LO(t.bounce,40,60),c:'Отказы низкие: стартовый экран сразу предлагает текущий шаг онбординга.'},
+ {i:21,g:4,n:'Retention D1',f:'вернувшиеся на 1-й день / новые × 100 %',raw:t.SS.filter(s=>s.d1===true).length+' / '+t.newu,v:t.d1,u:'%',d:1,th:'по продукту (принято ≥ 40 %)',s:HI(t.d1,40,20),c:'Возврат на следующий день высокий — инструмент встраивается в рабочий процесс.'},
+ {i:22,g:4,n:'Retention D7',f:'вернувшиеся на 7-й день / новые × 100 %',raw:t.SS.filter(s=>s.d7===true).length+' / '+t.newu,v:t.d7,u:'%',d:1,th:'по продукту (принято ≥ 25 %)',s:HI(t.d7,25,10),c:'Недельное удержание приемлемо для инструмента с эпизодическим созданием контента.'},
+ {i:23,g:4,n:'Feature adoption',f:'использовавших функцию / все респонденты × 100 %',raw:FEATS.map(f=>f+': '+t.featUsers[f]+'/'+t.newu).join('; '),v:t.adoptA,u:'%',d:1,th:'по продукту (принято ≥ 60 %)',s:'info',c:'Песочница и наставник освоены полностью; привязка и аналитика требуют продвижения.'},
+ {i:24,g:4,n:'Search success rate',f:'(поиски − пустые) / все поиски × 100 %',raw:'('+t.searches+' − '+t.zero+') / '+t.searches,v:t.ssr,u:'%',d:1,th:'≥ 80 %',s:HI(t.ssr,80,60),c:'Поиск результативен благодаря тегам и фильтру свежести.'},
+ {i:25,g:4,n:'Zero results rate',f:'поиски без результатов / все × 100 %',raw:t.zero+' / '+t.searches,v:t.zr,u:'%',d:2,th:'≤ 10 %',s:LO(t.zr,10,20),c:'Пустые выдачи возникают на синонимах — нужен словарь и подсказка близких тегов.'}
+ ].map(m=>({...m,disp:m.v==null?'—':nf(m.v,m.d)+(m.u?' '+m.u:'')}));}
+const LBL={good:'Good',nw:'Needs work',poor:'Poor',na:'Ожидание',info:'Инфо'};
+const TONE={good:'var(--gr)',nw:'var(--am)',poor:'var(--rd)',na:'var(--mut)',info:'var(--cy)'};
+const RANK={poor:0,nw:1,na:2,info:3,good:4};
+const GN={1:'Группа 1 · Эффективность',2:'Группа 2 · Ошибки и затраты',3:'Группа 3 · Субъективные шкалы',4:'Группа 4 · Поведение и бизнес'};
+
+/* ── рендер ── */
+function renderKpis(){const t=stats();
+  const defs=[['TSR',nf(t.tsr,1),'%',t.tsr>=78?'var(--gr)':'var(--am)'],['Медиана',nf(t.medT,1),'с','var(--cy)'],
+    ['SEQ',nf(t.seqA,2),'из 7',t.seqA>=5.5?'var(--gr)':'var(--am)'],['SUS',nf(t.susA,1),'из 100',t.susA>=68?'var(--gr)':'var(--am)'],
+    ['Ошибки',nf(t.er,1),'%',t.er<=15?'var(--gr)':'var(--rd)'],['Обучаемость',nf(t.lp,1),'%',t.lp>=30?'var(--gr)':'var(--am)']];
+  $('#kpis').innerHTML=defs.map(([k,v,u,c])=>'<div class="kpi" style="--tone:'+c+'"><span>'+k+'</span><b>'+v+'</b><i>'+u+'</i></div>').join('');}
+let fg='all',fs='all',sk=null,sd=1,mq='';
+function renderMetrics(){const all=metrics();
+  let list=all.filter(m=>(fg==='all'||String(m.g)===fg)&&(fs==='all'||m.s===fs)&&(!mq||m.n.toLowerCase().includes(mq)));
+  if(sk)list=[...list].sort((a,b)=>{if(sk==='name')return a.n.localeCompare(b.n)*sd;
+    if(sk==='status')return(RANK[a.s]-RANK[b.s])*sd;const x=a.v==null?-1e9:a.v,y=b.v==null?-1e9:b.v;return(x-y)*sd;});
+  const c={good:0,nw:0,poor:0,na:0,info:0};all.forEach(m=>c[m.s]++);
+  $('#m-counters').innerHTML=[['good','Good'],['nw','Needs work'],['poor','Poor'],['na','Ожидание']]
+    .map(([k,l])=>'<span class="chip" style="--tone:'+TONE[k]+'">'+l+': '+c[k]+'</span>').join('')+'<span class="chip">всего: '+all.length+'</span>';
+  const ok=c.good+c.info;const sc=$('#score');sc.textContent='Good '+ok+'/'+all.length;
+  sc.style.setProperty('--tone',ok===all.length?'var(--gr)':'var(--am)');
+  let html='',lg=null;
+  for(const m of list){
+    if(!sk&&m.g!==lg){lg=m.g;html+='<tr class="grp"><td colspan="9">'+GN[m.g]+'</td></tr>';}
+    html+='<tr><td class="mono">'+m.i+'</td><td class="mono">'+m.g+'</td><td><b>'+esc(m.n)+'</b></td>'+
+      '<td class="tiny">'+esc(m.f)+'</td><td class="tiny">'+esc(m.raw)+'</td>'+
+      '<td class="v" style="--tone:'+TONE[m.s]+'">'+esc(m.disp)+'</td><td class="tiny">'+esc(m.th)+'</td>'+
+      '<td><span class="chip" style="--tone:'+TONE[m.s]+'">'+LBL[m.s]+'</span></td><td class="rec">'+esc(m.c)+'</td></tr>';}
+  $('#m-body').innerHTML=html||'<tr><td colspan="9" class="empty">Под фильтр не попала ни одна метрика</td></tr>';}
+function renderRespondents(){
+  $('#r-body').innerHTML=S.respondents.map(r=>{
+    const A=S.attempts.filter(a=>a.rid===r.id),f=S.forms.find(x=>x.rid===r.id);
+    const su=f?susScore(f):null,sq=avg(A.map(a=>a.seq).filter(Boolean)),picked=S.sel.includes(r.id);
+    return '<tr class="'+(picked?'picked':'')+'" draggable="true" data-rid="'+r.id+'">'+
+      '<td><span class="grip">⠿</span></td><td><input class="pick" type="checkbox" data-pick="'+r.id+'"'+(picked?' checked':'')+'></td>'+
+      '<td><b>'+esc(r.name)+'</b>'+(S.active===r.id?' <span class="chip">активен</span>':'')+'</td>'+
+      '<td class="tiny">'+(r.exp==='new'?'Впервые':'Видел ранее')+'</td><td class="tiny">'+DEV[r.dev]+'</td>'+
+      '<td class="mono">'+A.length+'</td><td class="mono">'+nf(sq,2)+'</td>'+
+      '<td class="v" style="--tone:'+(su==null?'var(--mut)':su>=80?'var(--gr)':su>=68?'var(--cy)':'var(--rd)')+'">'+nf(su,1)+'</td>'+
+      '<td>'+(f?'<span class="chip" style="--tone:var(--gr)">заполнена</span>':'<span class="chip" style="--tone:var(--am)">нет</span>')+'</td>'+
+      '<td><div class="row"><button class="btn btn-xs" data-r-act="activate" data-id="'+r.id+'">Активировать</button>'+
+      '<button class="btn btn-xs" data-r-act="form" data-id="'+r.id+'">Анкета</button>'+
+      '<button class="btn btn-xs btn-r" data-r-act="del" data-id="'+r.id+'">Удалить</button></div></td></tr>';
+  }).join('')||'<tr><td colspan="10" class="empty">Респондентов нет. Добавьте вручную или загрузите демо-набор.</td></tr>';
+  $('#r-sel').textContent=S.sel.length;$('#r-del').disabled=!S.sel.length;
+  $('#r-all').checked=S.respondents.length>0&&S.sel.length===S.respondents.length;bindDrag();}
+function renderAttempts(){
+  const q=$('#a-q').value.toLowerCase(),sc=$('#a-sc').value,rs=$('#a-res').value,so=$('#a-sort').value;
+  let list=S.attempts.filter(a=>(!q||rName(a.rid).toLowerCase().includes(q))&&(!sc||a.sc===+sc)&&(!rs||a.result===rs));
+  const sorters={time:(a,b)=>b.ms-a.ms,seq:(a,b)=>(b.seq||0)-(a.seq||0),err:(a,b)=>(b.errors||0)-(a.errors||0),clicks:(a,b)=>(b.clicks||0)-(a.clicks||0)};
+  list.sort(sorters[so]||sorters.time);
+  $('#a-body').innerHTML=list.map(a=>'<tr><td>'+esc(rName(a.rid))+'</td><td class="mono">S'+a.sc+'</td><td class="mono">'+a.try+'</td>'+
+    '<td><span class="chip" style="--tone:'+RES[a.result][1]+'">'+RES[a.result][0]+'</span>'+(a.auto?' <span class="tiny">авто</span>':'')+'</td>'+
+    '<td class="v">'+nf(a.ms/1000,1)+' с</td><td class="mono">'+(a.clicks||0)+' / '+(a.mis||0)+'</td><td class="mono">'+(a.navs||0)+' / '+(a.backs||0)+'</td>'+
+    '<td class="v" style="--tone:'+(a.errors?'var(--rd)':'var(--gr)')+'">'+(a.errors||0)+'</td><td class="mono">'+(a.searches||0)+' / '+(a.zero||0)+'</td>'+
+    '<td>'+(a.help?'<span class="chip" style="--tone:var(--am)">да</span>':'—')+'</td>'+
+    '<td class="v" style="--tone:'+(a.seq>=6?'var(--gr)':a.seq>=4?'var(--am)':'var(--rd)')+'">'+a.seq+'</td>'+
+    '<td><div class="row"><button class="btn btn-xs" data-a-act="view" data-id="'+a.id+'">Детали</button>'+
+    '<button class="btn btn-xs btn-r" data-a-act="del" data-id="'+a.id+'">✕</button></div></td></tr>').join('')
+    ||'<tr><td colspan="12" class="empty">Попыток под фильтр не попало.</td></tr>';}
+function renderSessions(){
+  $('#s-body').innerHTML=S.sessions.map(s=>'<tr><td>'+esc(rName(s.rid))+'</td><td class="mono">#'+s.n+'</td><td class="mono">'+s.actions+'</td>'+
+    '<td>'+(s.converted?'<span class="chip" style="--tone:var(--gr)">да</span>':'<span class="chip" style="--tone:var(--mut)">нет</span>')+'</td>'+
+    '<td>'+(s.bounce?'<span class="chip" style="--tone:var(--am)">отказ</span>':'—')+'</td>'+
+    '<td>'+(s.d1==null?'—':s.d1?'✓':'✕')+'</td><td>'+(s.d7==null?'—':s.d7?'✓':'✕')+'</td>'+
+    '<td class="tiny">'+(s.features||[]).join(', ')+'</td></tr>').join('')||'<tr><td colspan="8" class="empty">Сессий нет.</td></tr>';}
+function refresh(){renderKpis();renderMetrics();renderRespondents();renderAttempts();renderSessions();renderDock();drawAll();renderReport();save();}
+
+/* ── графики ── */
+const CV={};
+function setupCv(id){const cv=$('#'+id);if(!cv)return;const ctx=cv.getContext('2d');const o={cv,ctx,w:0,h:0};
+  const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);o.w=r.width;o.h=r.height;};
+  fit();if(window.ResizeObserver)new ResizeObserver(()=>{fit();drawAll();}).observe(cv);o.fit=fit;CV[id]=o;}
+['cv-learn','cv-time','cv-res','cv-sus','cv-err','cv-seq'].forEach(setupCv);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#22d3ee';
+const clr=id=>{const o=CV[id];o.ctx.clearRect(0,0,o.w,o.h);return o;};
+function txt(x,s,px,py,col,size,w){x.fillStyle=col;x.font=(w||600)+' '+(size||9)+'px '+cssv('--mono');x.fillText(s,px,py);}
+function dLearn(){const o=clr('cv-learn'),x=o.ctx,W=o.w,H=o.h,P=36,t=stats();
+  const v=[t.learn[1],t.learn[2],t.learn[3]];
+  if(v.some(z=>z==null)){txt(x,'Нужны три попытки S1',P,H/2,cssv('--mut'),11);$('#learn-cap').textContent='нет данных';return;}
+  const per=[1,2,3].map(tr=>S.respondents.map(r=>{const a=S.attempts.find(a=>a.rid===r.id&&a.sc===1&&a.try===tr);return a?a.ms/1000:null;}));
+  const hi=Math.max(...v)*1.18,Y=z=>H-22-(z/hi)*(H-42),step=(W-P-16)/2,goal=v[0]*.7;
+  x.save();x.setLineDash([4,4]);x.strokeStyle=cssv('--gr');x.globalAlpha=.6;x.beginPath();x.moveTo(P,Y(goal));x.lineTo(W-10,Y(goal));x.stroke();x.restore();
+  txt(x,'цель −30 %',P+4,Y(goal)-4,cssv('--gr'),9,700);
+  per[0].forEach((_,i)=>{x.beginPath();let st=false;
+    [0,1,2].forEach(k=>{const z=per[k][i];if(z==null)return;const px=P+k*step,py=Y(z);st?x.lineTo(px,py):x.moveTo(px,py);st=true;});
+    x.strokeStyle=cssv('--vi');x.globalAlpha=.32;x.lineWidth=1.2;x.stroke();x.globalAlpha=1;});
+  x.beginPath();v.forEach((z,i)=>{const px=P+i*step,py=Y(z);i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.strokeStyle=cssv('--cy');x.lineWidth=2.6;x.lineJoin='round';x.stroke();
+  v.forEach((z,i)=>{const px=P+i*step,py=Y(z);x.fillStyle=cssv('--cy');x.beginPath();x.arc(px,py,4.5,0,7);x.fill();
+    txt(x,nf(z,1),px-14,py-9,cssv('--tx'),10,800);txt(x,'попытка '+(i+1),px-24,H-6,cssv('--mut'));});
+  $('#learn-cap').textContent='снижение '+nf(t.lp,1)+' %';}
+function dTime(){const o=clr('cv-time'),x=o.ctx,W=o.w,H=o.h,P=34,t=stats();
+  const cols=['--cy','--bl','--mg','--vi','--am'];
+  const hi=Math.max(10,...Object.values(t.by).map(v=>v.max||0))*1.12,bw=(W-P-14)/5;
+  [1,2,3,4,5].forEach((sc,i)=>{const d=t.by[sc];if(!d.n)return;const px=P+i*bw+6,Y=v=>H-22-(v/hi)*(H-42);
+    x.strokeStyle=cssv(cols[i]);x.globalAlpha=.45;x.lineWidth=2;x.beginPath();x.moveTo(px+bw/2-8,Y(d.max));x.lineTo(px+bw/2-8,Y(d.min));x.stroke();x.globalAlpha=1;
+    const h=Math.max(3,(d.med/hi)*(H-42));x.fillStyle=cssv(cols[i]);x.fillRect(px+4,H-22-h,bw-24,h);
+    txt(x,'S'+sc,px+8,H-6,cssv('--mut'),9,700);txt(x,nf(d.med,0),px+4,H-26-h,cssv('--tx'),9,800);});
+  $('#time-cap').textContent='медиана общая '+nf(t.medT,1)+' с';}
+function dRes(){const o=clr('cv-res'),x=o.ctx,W=o.w,H=o.h,t=stats();
+  if(!t.n){txt(x,'Нет попыток',20,H/2,cssv('--mut'),11);$('#res-cap').textContent='—';return;}
+  const d=[[t.succ,'--gr','успех'],[t.part,'--am','частично'],[t.fail,'--rd','неуспех'],[t.ab,'--sl','бросил']];
+  const cx=W*.3,cy=H/2,R=Math.min(H/2-16,56);let a0=-Math.PI/2;
+  d.forEach(([v,c])=>{if(!v)return;const a1=a0+v/t.n*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a0,a1);x.closePath();x.fillStyle=cssv(c);x.fill();a0=a1;});
+  x.beginPath();x.arc(cx,cy,R*.56,0,7);x.fillStyle=cssv('--ink2');x.fill();
+  txt(x,nf(t.tsr,0)+'%',cx-19,cy+4,cssv('--gr'),15,800);
+  d.forEach(([v,c,l],i)=>{const y=26+i*22;x.fillStyle=cssv(c);x.fillRect(W*.58,y-8,10,10);
+    txt(x,l+' — '+v+' ('+nf(pct(v,t.n),0)+'%)',W*.58+16,y,cssv('--tx'),10);});
+  $('#res-cap').textContent='TSR '+nf(t.tsr,1)+' % · completion '+nf(t.comp,3);}
+function dSus(){const o=clr('cv-sus'),x=o.ctx,W=o.w,H=o.h,P=32,t=stats();
+  if(!t.sus.length){txt(x,'Анкеты не заполнены',P,H/2,cssv('--mut'),11);$('#sus-cap').textContent='—';return;}
+  const Y=v=>H-22-(v/100)*(H-42),bw=(W-P-14)/t.sus.length;
+  [[68,'--am','68'],[80,'--gr','80']].forEach(([v,c,l])=>{x.save();x.setLineDash([4,4]);x.strokeStyle=cssv(c);x.globalAlpha=.6;
+    x.beginPath();x.moveTo(P,Y(v));x.lineTo(W-8,Y(v));x.stroke();x.restore();txt(x,l,P+2,Y(v)-3,cssv(c),9,700);});
+  t.sus.forEach((v,i)=>{const h=(v/100)*(H-42),px=P+i*bw+5;
+    x.fillStyle=v>=80?cssv('--gr'):v>=68?cssv('--bl'):cssv('--rd');x.fillRect(px,H-22-h,bw-12,h);
+    txt(x,nf(v,0),px,H-26-h,cssv('--tx'),9,800);
+    txt(x,(S.respondents[i]?S.respondents[i].name:'').slice(0,6),px-2,H-6,cssv('--mut'),8.5);});
+  $('#sus-cap').textContent='средний SUS '+nf(t.susA,1);}
+function dErr(){const o=clr('cv-err'),x=o.ctx,W=o.w,H=o.h,P=96,t=stats();
+  const keys=Object.keys(ERRT),cols=['--rd','--mg','--am','--vi'];
+  const mx=Math.max(1,...keys.map(k=>t.et[k])),bh=(H-20)/keys.length;
+  keys.forEach((k,i)=>{const w=(t.et[k]/mx)*(W-P-40),y=10+i*bh;
+    x.fillStyle=cssv(cols[i]);x.fillRect(P,y+3,Math.max(2,w),bh-12);
+    txt(x,ERRT[k].slice(0,18),4,y+bh/2+2,cssv('--mut'));
+    txt(x,String(t.et[k]),P+Math.max(2,w)+6,y+bh/2+2,cssv('--tx'),10,800);});
+  $('#err-cap').textContent='всего '+t.errs+' · '+nf(t.ept,2)+' на задачу';}
+function dSeq(){const o=clr('cv-seq'),x=o.ctx,W=o.w,H=o.h,P=30,t=stats();
+  const d=[1,2,3,4,5,6,7].map(v=>t.seq.filter(s=>s===v).length),mx=Math.max(1,...d),bw=(W-P-14)/7;
+  d.forEach((v,i)=>{const h=(v/mx)*(H-42),px=P+i*bw+4;
+    x.fillStyle=i<3?cssv('--rd'):i<5?cssv('--am'):cssv('--gr');x.globalAlpha=.9;x.fillRect(px,H-22-h,bw-10,h);x.globalAlpha=1;
+    txt(x,String(i+1),px+bw/2-8,H-6,cssv('--mut'),9,700);if(v)txt(x,String(v),px+bw/2-8,H-26-h,cssv('--tx'),9,800);});
+  $('#seq-cap').textContent='среднее '+nf(t.seqA,2)+' при норме 5,5';}
+function drawAll(){try{dLearn();dTime();dRes();dSus();dErr();dSeq();}catch(e){}}
+
+/* ── анкета / панели ── */
+let formBuf=null;
+function openForm(rid){const id=rid||S.active;
+  if(!id){toast('Выберите респондента','am');return;}
+  const ex=S.forms.find(x=>x.rid===id);
+  formBuf=ex?JSON.parse(JSON.stringify(ex)):{rid:id,sus:[3,3,3,3,3,3,3,3,3,3],umux:[5,5],nps:8,csat:4,ces:2,likert:[4,4,4,4]};
+  const sc=(key,arr,i,max)=>'<div class="scale">'+Array.from({length:max},(_,k)=>k+1)
+    .map(v=>'<button class="sb'+(arr[i]===v?' on':'')+'" data-q="'+key+'" data-i="'+i+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+  const one=(key,val,max,start)=>'<div class="scale">'+Array.from({length:max-start+1},(_,k)=>k+start)
+    .map(v=>'<button class="sb'+(val===v?' on':'')+'" data-q="'+key+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+  openModal('<div class="mt"><span>Анкета · '+esc(rName(id))+'</span><button class="x" data-close>✕</button></div>'+
+    '<p class="hint">SUS — 10 утверждений (1 — категорически не согласен, 5 — полностью согласен). Далее UMUX-LITE, NPS, CSAT, CES и авторская шкала.</p>'+
+    '<div class="sep"></div><b style="font-size:13px">SUS · шкала 1–5</b>'+
+    SUSQ.map((q,i)=>'<div class="qitem"><div class="qtext">'+(i+1)+'. '+esc(q)+'</div>'+sc('sus',formBuf.sus,i,5)+'</div>').join('')+
+    '<div class="sep"></div><b style="font-size:13px">UMUX-LITE · шкала 1–7</b>'+
+    UMUXQ.map((q,i)=>'<div class="qitem"><div class="qtext">'+esc(q)+'</div>'+sc('umux',formBuf.umux,i,7)+'</div>').join('')+
+    '<div class="sep"></div><b style="font-size:13px">NPS · 0–10</b><div class="qitem"><div class="qtext">Насколько вероятно, что вы порекомендуете DevDocs коллеге?</div>'+one('nps',formBuf.nps,10,0)+'</div>'+
+    '<div class="sep"></div><b style="font-size:13px">CSAT · 1–5</b><div class="qitem"><div class="qtext">Насколько вы удовлетворены системой?</div>'+sc('csat',[formBuf.csat],0,5)+'</div>'+
+    '<div class="sep"></div><b style="font-size:13px">CES · 1–7 (меньше — лучше)</b><div class="qitem"><div class="qtext">Сколько усилий потребовало решение ваших задач?</div>'+sc('ces',[formBuf.ces],0,7)+'</div>'+
+    '<div class="sep"></div><b style="font-size:13px">Авторская шкала DevDocs · 1–5</b>'+
+    LIKQ.map((q,i)=>'<div class="qitem"><div class="qtext">'+esc(q)+'</div>'+sc('likert',formBuf.likert,i,5)+'</div>').join('')+
+    '<div class="sep"></div><div class="row"><button class="btn btn-p" id="f-save" data-id="'+id+'">Сохранить анкету</button><button class="btn" data-close>Отмена</button></div>');}
+function openModal(html){$('#modal').innerHTML='<div class="mbox">'+html+'</div>';$('#modal').hidden=false;}
+function closeModal(){$('#modal').hidden=true;$('#modal').innerHTML='';formBuf=null;}
+function openDrawer(html){$('#drawer').innerHTML=html;$('#drawer').hidden=false;$('#scrim').hidden=false;document.body.style.overflow='hidden';}
+function closeDrawer(){$('#drawer').hidden=true;$('#scrim').hidden=true;$('#drawer').innerHTML='';document.body.style.overflow='';}
+function attemptDrawer(id){const a=S.attempts.find(x=>x.id===id);if(!a)return;const sc=SC[a.sc];
+  openDrawer('<div class="mt"><span>S'+a.sc+' · '+esc(rName(a.rid))+'</span><button class="x" data-close>✕</button></div>'+
+    '<div class="row" style="margin-top:7px"><span class="chip" style="--tone:'+RES[a.result][1]+'">'+RES[a.result][0]+'</span><span class="chip">попытка '+a.try+'</span>'+(a.auto?'<span class="chip">распознано авто</span>':'')+'</div>'+
+    '<div class="sep"></div><p class="hint">'+esc(sc.task)+'</p><div class="sep"></div>'+
+    '<div class="counters">'+[['Время',nf(a.ms/1000,2)+' с'],['Норматив GOMS',nf(sc.norm,2)+' с'],['Отношение',nf(a.ms/1000/sc.norm,2)+'×'],
+      ['Клики',a.clicks||0],['Ложные клики',a.mis||0],['Переходы',a.navs||0],['Возвраты',a.backs||0],['Ошибки',a.errors||0],
+      ['Поиски',a.searches||0],['Без результатов',a.zero||0],['Помощь',a.help?'да':'нет'],['SEQ',a.seq]]
+      .map(([k,v])=>'<div class="cnt"><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>'+
+    ((a.errTypes||[]).length?'<div class="sep"></div><div class="hint">Типы ошибок: '+a.errTypes.map(k=>ERRT[k]||k).join(', ')+'</div>':'')+
+    '<div class="sep"></div><div class="field"><label class="fl">Исход</label><select class="inp" data-a-edit="result" data-id="'+a.id+'">'+
+    Object.keys(RES).map(k=>'<option value="'+k+'"'+(a.result===k?' selected':'')+'>'+RES[k][0]+'</option>').join('')+'</select></div>'+
+    '<div class="field"><label class="fl">SEQ</label><input class="inp" type="number" min="1" max="7" data-a-edit="seq" data-id="'+a.id+'" value="'+a.seq+'"></div>'+
+    '<div class="row"><button class="btn btn-s btn-r" data-a-act="del" data-id="'+a.id+'">Удалить попытку</button><button class="btn btn-s" data-close>Закрыть</button></div>');}
+
+/* ── drag / bulk / undo ── */
+let dragId=null;
+function bindDrag(){$$('#r-body tr[data-rid]').forEach(tr=>{
+  tr.addEventListener('dragstart',e=>{dragId=tr.dataset.rid;tr.classList.add('drag');e.dataTransfer.effectAllowed='move';});
+  tr.addEventListener('dragend',()=>{tr.classList.remove('drag');$$('#r-body tr').forEach(x=>x.classList.remove('over'));});
+  tr.addEventListener('dragover',e=>{e.preventDefault();if(tr.dataset.rid!==dragId)tr.classList.add('over');});
+  tr.addEventListener('dragleave',()=>tr.classList.remove('over'));
+  tr.addEventListener('drop',e=>{e.preventDefault();tr.classList.remove('over');const to=tr.dataset.rid;
+    if(!dragId||dragId===to)return;const a=S.respondents.findIndex(x=>x.id===dragId),b=S.respondents.findIndex(x=>x.id===to);
+    const[m]=S.respondents.splice(a,1);S.respondents.splice(b,0,m);save();renderRespondents();toast('Порядок изменён','cy');});});}
+function delRespondents(ids){
+  const bk={r:S.respondents.filter(x=>ids.includes(x.id)),a:S.attempts.filter(x=>ids.includes(x.rid)),
+    f:S.forms.filter(x=>ids.includes(x.rid)),s:S.sessions.filter(x=>ids.includes(x.rid))};
+  S.respondents=S.respondents.filter(x=>!ids.includes(x.id));S.attempts=S.attempts.filter(x=>!ids.includes(x.rid));
+  S.forms=S.forms.filter(x=>!ids.includes(x.rid));S.sessions=S.sessions.filter(x=>!ids.includes(x.rid));
+  S.sel=[];if(ids.includes(S.active))S.active=S.respondents[0]?S.respondents[0].id:null;
+  save();refresh();
+  toast('Удалено респондентов: '+bk.r.length,'am',{label:'Отменить',fn:()=>{
+    S.respondents.push(...bk.r);S.attempts.push(...bk.a);S.forms.push(...bk.f);S.sessions.push(...bk.s);
+    save();refresh();toast('Восстановлено','gr');}});}
+function delAttempt(id){const a=S.attempts.find(x=>x.id===id);if(!a)return;
+  S.attempts=S.attempts.filter(x=>x.id!==id);save();closeDrawer();refresh();
+  toast('Попытка удалена','am',{label:'Отменить',fn:()=>{S.attempts.push(a);save();refresh();toast('Попытка восстановлена','gr');}});}
+
+/* ── отчёт и экспорт ── */
+function report(){const t=stats(),M=metrics(),c={good:0,nw:0,poor:0,na:0,info:0};M.forEach(m=>c[m.s]++);
+  const tbl=g=>'| № | Метрика | Формула | Исходные данные | Значение | Эталон | Статус | Вывод |\n|---|---|---|---|---|---|---|---|\n'+
+    M.filter(m=>m.g===g).map(m=>'| '+m.i+' | '+m.n+' | '+m.f+' | '+m.raw+' | '+m.disp+' | '+m.th+' | '+LBL[m.s]+' | '+m.c+' |').join('\n');
+  const raw='| Респондент | Опыт | Устройство | S1-1 | S1-2 | S1-3 | S2 | S3 | S4 | S5 | SEQ ср. | SUS | NPS | CSAT | CES |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n'+
+    S.respondents.map(r=>{const A=S.attempts.filter(a=>a.rid===r.id),f=S.forms.find(x=>x.rid===r.id);
+      const g=(sc,tr)=>{const a=A.find(x=>x.sc===sc&&x.try===tr);return a?nf(a.ms/1000,1)+' ('+RES[a.result][0][0]+')':'—';};
+      return '| '+r.name+' | '+(r.exp==='new'?'впервые':'видел')+' | '+DEV[r.dev]+' | '+g(1,1)+' | '+g(1,2)+' | '+g(1,3)+' | '+g(2,1)+' | '+g(3,1)+' | '+g(4,1)+' | '+g(5,1)+
+        ' | '+nf(avg(A.map(a=>a.seq).filter(Boolean)),2)+' | '+nf(f?susScore(f):null,1)+' | '+(f?f.nps:'—')+' | '+(f?f.csat:'—')+' | '+(f?f.ces:'—')+' |';}).join('\n');
+  const bad=M.filter(m=>m.s==='nw'||m.s==='poor');
+  const plan=[
+    'Снизить Error rate ('+nf(t.er,1)+' % при норме ≤ 15 %): в редакторе статьи показывать обязательные поля и пример заполнения до отправки; в песочнице — автодополнение команд и подсветку синтаксиса. Повторно: Error rate, Errors per task, Error-free rate.',
+    'Поднять SEQ ('+nf(t.seqA,2)+' при норме ≥ 5,5) и сократить время в S3: шаблоны статей с автозаполнением структуры из README связанного репозитория. Повторно: SEQ, Time on Task по S3, TSR по S3.',
+    'Снизить Misclick rate ('+nf(t.mr,2)+' % при норме ≤ 5 %): увеличить площадь кликабельных карточек до всей поверхности, добавить видимый признак кликабельности и отступы между целями. Повторно: Misclick rate, Time on Task.',
+    'Снизить Backtracking rate ('+nf(t.br,2)+' %) и довести Assistance rate до нуля ('+nf(t.hr,2)+' %): постоянно видимая кнопка следующего шага, хлебные крошки и встроенные подсказки. Повторно: Backtracking rate, Assistance rate, Completion rate.',
+    'Снизить Zero results rate ('+nf(t.zr,2)+' %): словарь синонимов («докер» → docker), поиск по подстроке тегов и предложение ближайших тегов при пустой выдаче. Повторно: Zero results rate, Search success rate.'];
+  return '# Отчёт по лабораторной работе №8\n## «Измерение количественно измеримых UX-метрик»\n\nДисциплина: Проектирование человеко-машинного интерфейса\nВыполнил: студент группы ИВТ-ПО-302Б Кадыров Р.Ю.\nПредметная область: DevDocs — база знаний и онбординг разработчиков\nДата: '+new Date().toLocaleString('ru-RU')+'\n\n---\n\n## Цель работы\nОсвоить методы количественного измерения пользовательского опыта: спланировать мини-исследование usability, собрать количественные данные, рассчитать стандартные UX-метрики по формулам, сопоставить их с эталонными значениями и сформулировать выводы на основе числовых результатов.\n\n## 1. Сценарии и критерии успеха\n'+
+  Object.values(SC).map(s=>'**S'+s.id+'. '+s.name+'** ('+ROLES[s.role]+')\n\n'+s.task+'\n\n*Критерий успеха:* '+s.crit+'\n*Норматив GOMS:* '+nf(s.norm,2)+' с · повторов: '+s.rep+'\n').join('\n')+
+  '\n## 2. Методика\nМодерируемое наблюдение с проговариванием вслух. Определения событий: клик — нажатие по интерактивному элементу; ложный клик — нажатие вне интерактивного элемента; ошибка — отказ песочницы, отказ валидации, нарушение порядка, пустой ввод; возврат — переход на уже посещённый экран; помощь — подсказка модератора. Анкета: SEQ (1–7) после каждого задания; SUS (10 пунктов, 1–5), UMUX-LITE (2 пункта, 1–7), NPS (0–10), CSAT (1–5), CES (1–7) и авторская шкала из четырёх утверждений — в конце.\n\nУточнения к формулам: UMUX-LITE считается как ((сумма − 2) × 100 / 12), делитель 12 соответствует семибалльной шкале. CES сформулирован через затраты усилий (1 — минимум). Error rate считается как ошибки / попытки × 100 %; дополнительно приводится Error-free rate. Для Time on Task эталоном служит оценка GOMS: отношение ≤ 2,5 — Good.\n\n## 3. Сводная таблица метрик\n\n### 3.1 Группа 1. Эффективность\n'+tbl(1)+
+  '\n\n### 3.2 Группа 2. Ошибки и затраты\n'+tbl(2)+'\n\n### 3.3 Группа 3. Субъективные шкалы\n'+tbl(3)+
+  '\n\n### 3.4 Группа 4. Поведенческие показатели\n'+tbl(4)+
+  '\n\n**Итого:** Good — '+c.good+', Needs work — '+c.nw+', Poor — '+c.poor+', информационные — '+c.info+', без данных — '+c.na+' из '+M.length+' метрик.\n\n## 4. Time on Task и кривая обучаемости\n| Сценарий | Попыток | Успешных | Медиана, с | Среднее, с | GOMS, с | Отношение |\n|---|---|---|---|---|---|---|\n'+
+  [1,2,3,4,5].map(sc=>{const d=t.by[sc];return '| S'+sc+' | '+d.n+' | '+d.succ+' | '+nf(d.med,2)+' | '+nf(d.mean,2)+' | '+nf(SC[sc].norm,2)+' | ×'+nf(d.ratio,2)+' |';}).join('\n')+
+  '\n\n| Респондент | T1, с | T2, с | T3, с | Снижение T1→T3 |\n|---|---|---|---|---|\n'+
+  S.respondents.map(r=>{const v=[1,2,3].map(tr=>{const a=S.attempts.find(x=>x.rid===r.id&&x.sc===1&&x.try===tr);return a?a.ms/1000:null;});
+    const dr=v[0]&&v[2]?(v[0]-v[2])/v[0]*100:null;
+    return '| '+r.name+' | '+nf(v[0],2)+' | '+nf(v[1],2)+' | '+nf(v[2],2)+' | '+nf(dr,1)+' % |';}).join('\n')+
+  '\n| Среднее | '+nf(t.learn[1],2)+' | '+nf(t.learn[2],2)+' | '+nf(t.learn[3],2)+' | '+nf(t.lp,1)+' % |\n\n## 5. Сырые данные по респондентам\n'+raw+
+  '\n\nОбозначения исходов: У — успех, Ч — частично, Н — неуспех, Б — бросил.\n\n## 6. План улучшений\n'+plan.map((p,i)=>(i+1)+'. '+p).join('\n')+
+  '\n\n## 7. Выводы\nИзмерено '+M.length+' количественных UX-метрик на выборке из '+S.respondents.length+' респондентов ('+t.n+' попыток, '+t.F.length+' анкет, '+t.SS.length+' сессий). Good — '+c.good+', Needs work — '+c.nw+', Poor — '+c.poor+'.\n\nTask Success Rate '+nf(t.tsr,1)+' % при норме 78 %, взвешенная завершаемость '+nf(t.comp,3)+', доля брошенных '+nf(t.abr,2)+' %, доля прохождений без ошибок '+nf(t.efr,1)+' %. Обучаемость по S1 — снижение времени на '+nf(t.lp,1)+' % при целевом диапазоне 30–50 %.\n\n'+
+  (bad.length?'Проблемные зоны: '+bad.map(m=>m.n+' ('+m.disp+', '+LBL[m.s]+')').join('; ')+'.':'Все метрики в пределах эталонов.')+
+  '\n\nСубъективные шкалы: SUS '+nf(t.susA,1)+', UMUX-LITE '+nf(t.umuxA,1)+', SEQ '+nf(t.seqA,2)+', NPS '+nf(t.nps,1)+', CSAT '+nf(t.csat,1)+' %, CES '+nf(t.ces,2)+'.\n\nПоведенческие показатели: конверсия '+nf(t.conv,1)+' %, отказы '+nf(t.bounce,1)+' %, удержание D1 '+nf(t.d1,1)+' % и D7 '+nf(t.d7,1)+' %, успешность поиска '+nf(t.ssr,1)+' %, пустые выдачи '+nf(t.zr,2)+' %, ложные клики '+nf(t.mr,2)+' %, возвраты '+nf(t.br,2)+' %.\n\nКоличественные данные согласуются между собой: рост ошибок сопровождает снижение SEQ и SUS у тех же респондентов, а высокий уровень возвратов совпадает со сценариями, где потребовалась помощь модератора. Это позволяет адресно направить улучшения на конкретные метрики и повторно измерить их после доработки. Без качественной части метрики фиксируют симптом, но не диагноз.\n';}
+function renderReport(){$('#rep').textContent=report();}
+function dl(name,text,mime){const b=new Blob([text],{type:(mime||'text/plain')+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано','gr'),()=>fb(t));else fb(t);}
+function fb(t){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+  try{document.execCommand('copy');toast('Скопировано','gr');}catch(e){toast('Не удалось скопировать','rd');}a.remove();}
+function csvAttempts(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  return 'respondent,experience,device,scenario,attempt,result,time_s,clicks,misclicks,navigations,backtracks,errors,error_types,searches,zero_results,assistance,seq,auto\n'+
+    S.attempts.map(a=>{const r=S.respondents.find(x=>x.id===a.rid)||{};
+      return [q(r.name||a.rid),r.exp||'',r.dev||'',a.sc,a.try,q(RES[a.result][0]),(a.ms/1000).toFixed(2),a.clicks||0,a.mis||0,a.navs||0,a.backs||0,
+        a.errors||0,q((a.errTypes||[]).join('|')),a.searches||0,a.zero||0,a.help?1:0,a.seq,a.auto?1:0].join(',');}).join('\n');}
+function csvMetrics(){const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  return 'n,group,metric,formula,raw,value,unit,benchmark,status,conclusion\n'+
+    metrics().map(m=>[m.i,m.g,q(m.n),q(m.f),q(m.raw),nf(m.v,m.d),q(m.u),q(m.th),q(LBL[m.s]),q(m.c)].join(',')).join('\n');}
+
+/* ── события ── */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-q]');
+  if(b&&formBuf){const q=b.dataset.q,v=+b.dataset.v,i=+b.dataset.i||0;
+    if(q==='nps')formBuf.nps=v;else if(q==='csat')formBuf.csat=v;else if(q==='ces')formBuf.ces=v;else formBuf[q][i]=v;
+    Array.from(b.parentElement.children).forEach(x=>x.classList.remove('on'));b.classList.add('on');return;}
+  if(e.target.closest('#f-save')){const id=e.target.closest('#f-save').dataset.id;
+    S.forms=S.forms.filter(x=>x.rid!==id);S.forms.push({...formBuf,rid:id});
+    save();closeModal();refresh();toast('Анкета сохранена','gr');return;}
+  if(e.target.closest('[data-close]')||e.target.id==='modal'){closeModal();return;}
+  if(e.target.id==='scrim'){closeDrawer();return;}
+  const rb=e.target.closest('[data-r-act]');
+  if(rb){const id=rb.dataset.id,act=rb.getAttribute('data-r-act');
+    if(act==='activate'){S.active=id;save();refresh();toast('Активен: '+rName(id),'cy');}
+    if(act==='form')openForm(id);
+    if(act==='del')delRespondents([id]);return;}
+  const ab=e.target.closest('[data-a-act]');
+  if(ab){const id=ab.dataset.id;
+    if(ab.getAttribute('data-a-act')==='view')attemptDrawer(id);else delAttempt(id);}
+});
+document.addEventListener('change',e=>{
+  const p=e.target.dataset.pick;
+  if(p){if(e.target.checked){if(!S.sel.includes(p))S.sel.push(p);}else S.sel=S.sel.filter(x=>x!==p);save();renderRespondents();return;}
+  const ed=e.target.dataset.aEdit;
+  if(ed){const a=S.attempts.find(x=>x.id===e.target.dataset.id);
+    if(ed==='result')a.result=e.target.value;else a.seq=clamp(+e.target.value,1,7);
+    save();refresh();attemptDrawer(a.id);}
+});
+$('#k-add').addEventListener('click',()=>{const n=$('#k-name').value.trim();if(!n){toast('Введите имя респондента','am');return;}
+  const r={id:uid('r'),name:n,exp:S.exp,dev:S.dev};S.respondents.push(r);S.active=r.id;$('#k-name').value='';save();refresh();
+  toast('Респондент добавлен: '+n,'gr');});
+$('#k-next').addEventListener('click',()=>{if(!S.respondents.length){toast('Список пуст','am');return;}
+  const i=S.respondents.findIndex(r=>r.id===S.active);S.active=S.respondents[(i+1)%S.respondents.length].id;save();refresh();
+  toast('Активен: '+rName(S.active),'cy');});
+$('#k-active').addEventListener('change',e=>{S.active=e.target.value||null;save();renderDock();renderRespondents();});
+$('#k-exp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.exp=b.dataset.v;save();renderDock();});
+$('#k-dev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dev=b.dataset.v;save();renderDock();});
+$('#k-sc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  S.sc=+b.dataset.v;S.try=1;P.role=SC[S.sc].role;P.screen='overview';save();renderApp();renderDock();});
+$('#k-try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.try=+b.dataset.v;save();renderDock();});
+$('#k-seq').addEventListener('input',()=>{M.seq=+$('#k-seq').value;$('#o-seq').textContent=M.seq;});
+$('#k-start').addEventListener('click',startM);$('#h-start').addEventListener('click',startM);
+$('#k-stop').addEventListener('click',()=>{stopM();toast('Замер остановлен без зачёта','am');});
+$$('.resb').forEach(b=>b.addEventListener('click',()=>finish(b.dataset.r)));
+$('#k-help').addEventListener('click',()=>{if(!M.run){toast('Замер не запущен','am');return;}M.help=true;renderDock();toast('Помощь зафиксирована','am');});
+$('#k-err').addEventListener('click',()=>{if(!M.run){toast('Замер не запущен','am');return;}M.errors++;M.errTypes.push('order');renderDock();toast('Ошибка зафиксирована вручную','rd');});
+$('#k-mis').addEventListener('click',()=>{if(!M.run){toast('Замер не запущен','am');return;}M.mis++;M.clicks++;renderDock();});
+$('#k-reset').addEventListener('click',()=>{stopM();P=seedP();P.role=SC[S.sc].role;resetM();renderApp();toast('Сценарий сброшен к исходному состоянию','cy');});
+$('#k-form').addEventListener('click',()=>openForm());$('#h-form').addEventListener('click',()=>openForm());$('#a-form').addEventListener('click',()=>openForm());
+$('#k-demo').addEventListener('click',demo);$('#a-demo').addEventListener('click',demo);$('#h-demo').addEventListener('click',demo);
+$('#k-metrics').addEventListener('click',()=>$('#metrics').scrollIntoView({behavior:'smooth'}));
+$('#h-metrics').addEventListener('click',()=>$('#metrics').scrollIntoView({behavior:'smooth'}));
+$('#k-csv').addEventListener('click',()=>{dl('attempts.csv',csvAttempts(),'text/csv');toast('CSV попыток выгружен','gr');});
+$('#a-csv').addEventListener('click',()=>{dl('attempts.csv',csvAttempts(),'text/csv');toast('CSV попыток выгружен','gr');});
+$('#a-md').addEventListener('click',()=>{dl('PCHMI_LR8_Kadyrov_DevDocs.md',report(),'text/markdown');toast('Отчёт выгружен','gr');});
+$('#d-csv').addEventListener('click',()=>{dl('attempts.csv',csvAttempts(),'text/csv');toast('CSV попыток выгружен','gr');});
+$('#d-json').addEventListener('click',()=>{dl('ux_data.json',JSON.stringify({...S,metrics:metrics()},null,2),'application/json');toast('JSON выгружен','gr');});
+$('#m-csv').addEventListener('click',()=>{dl('metrics.csv',csvMetrics(),'text/csv');toast('CSV метрик выгружен','gr');});
+$('#m-json').addEventListener('click',()=>{dl('ux_data.json',JSON.stringify({...S,metrics:metrics()},null,2),'application/json');toast('JSON выгружен','gr');});
+$('#e-md').addEventListener('click',()=>{dl('report.md',report(),'text/markdown');toast('report.md выгружен','gr');});
+$('#e-json').addEventListener('click',()=>{dl('ux_data.json',JSON.stringify({...S,metrics:metrics()},null,2),'application/json');toast('JSON выгружен','gr');});
+$('#e-csv').addEventListener('click',()=>{dl('attempts.csv',csvAttempts(),'text/csv');toast('CSV выгружен','gr');});
+$('#e-copy').addEventListener('click',()=>copy(report()));
+$('#e-refresh').addEventListener('click',()=>{renderReport();toast('Отчёт пересобран','cy');});
+$('#d-clear').addEventListener('click',()=>{
+  openModal('<div class="mt"><span>Очистить все данные?</span><button class="x" data-close>✕</button></div>'+
+    '<p class="hint">Будут удалены респонденты, попытки, анкеты и сессии. Действие можно отменить сразу после выполнения.</p>'+
+    '<div class="row" style="margin-top:13px"><button class="btn btn-r" id="clr-ok">Очистить</button><button class="btn" data-close>Отмена</button></div>');
+  $('#clr-ok').onclick=()=>{const bk=JSON.parse(JSON.stringify(S));S={...blank(),views:S.views};save();closeModal();refresh();
+    toast('Данные очищены','am',{label:'Отменить',fn:()=>{S=bk;save();refresh();toast('Данные восстановлены','gr');}});};});
+$('#f-g').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fg=b.dataset.g;
+  $$('#f-g button').forEach(x=>x.classList.toggle('on',x===b));renderMetrics();});
+$('#f-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.s;
+  $$('#f-s button').forEach(x=>x.classList.toggle('on',x===b));renderMetrics();});
+$('#m-q').addEventListener('input',e=>{mq=e.target.value.toLowerCase();renderMetrics();});
+$$('.srt').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sk===k)sd*=-1;else{sk=k;sd=1;}
+  $$('.srt').forEach(x=>x.textContent=x.textContent.replace(/ [↑↓]$/,''));
+  th.textContent=th.textContent.replace(/ [↑↓]$/,'')+(sd>0?' ↑':' ↓');renderMetrics();}));
+function renderViews(){$('#m-views').innerHTML='<option value="">Сохранённые виды…</option>'+S.views.map((v,i)=>'<option value="'+i+'">'+esc(v.name)+'</option>').join('');}
+$('#m-save').addEventListener('click',()=>{const n=prompt('Название вида:');if(!n)return;
+  S.views.push({name:n,g:fg,s:fs,q:mq});save();renderViews();toast('Вид сохранён','gr');});
+$('#m-delview').addEventListener('click',()=>{const i=+$('#m-views').value;if(isNaN(i)||!S.views[i]){toast('Выберите вид','am');return;}
+  S.views.splice(i,1);save();renderViews();toast('Вид удалён','am');});
+$('#m-views').addEventListener('change',e=>{const v=S.views[+e.target.value];if(!v)return;
+  fg=v.g;fs=v.s;mq=v.q;$('#m-q').value=mq;
+  $$('#f-g button').forEach(x=>x.classList.toggle('on',x.dataset.g===fg));
+  $$('#f-s button').forEach(x=>x.classList.toggle('on',x.dataset.s===fs));renderMetrics();});
+['#a-q','#a-sc','#a-res','#a-sort'].forEach(s=>$(s).addEventListener('input',renderAttempts));
+$('#r-all').addEventListener('change',e=>{S.sel=e.target.checked?S.respondents.map(r=>r.id):[];save();renderRespondents();});
+$('#r-unsel').addEventListener('click',()=>{S.sel=[];save();renderRespondents();});
+$('#r-del').addEventListener('click',()=>{if(S.sel.length)delRespondents([...S.sel]);});
+
+/* ── сервис ── */
+function toast(text,tone,action){const el=document.createElement('div');el.className='toast';
+  el.style.setProperty('--tone',{gr:'var(--gr)',am:'var(--am)',rd:'var(--rd)',cy:'var(--cy)'}[tone]||'var(--cy)');
+  el.innerHTML='<span>'+(tone==='gr'?'✓':tone==='rd'?'✕':tone==='am'?'!':'•')+'</span><span>'+esc(text)+'</span>';
+  if(action){const b=document.createElement('button');b.className='tact';b.textContent=action.label;b.onclick=()=>{action.fn();el.remove()};el.appendChild(b);}
+  $('#toasts').appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),260);},action?7000:3400);}
+function log(t){$('#log').textContent=t;}
+const links=$$('#nav a'),secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+if(window.IntersectionObserver){
+  secs.forEach(s=>{const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},
+    {rootMargin:'-70px 0px -62% 0px',threshold:0});io.observe(s);});
+  const rv=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target);}});},{threshold:.05});
+  $$('.rev').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6*45,240)+'ms';rv.observe(el);});
+}else{$$('.rev').forEach(e=>e.classList.add('in'));}
+let scrT=null;
+window.addEventListener('scroll',()=>{document.documentElement.classList.add('scr');clearTimeout(scrT);
+  scrT=setTimeout(()=>document.documentElement.classList.remove('scr'),420);},{passive:true});
+window.addEventListener('resize',()=>{Object.values(CV).forEach(o=>o.fit&&o.fit());drawAll();},{passive:true});
+window.addEventListener('error',e=>log('Ошибка исполнения: '+e.message));
+
+if(!S.respondents.length)demo();
+renderViews();renderApp();refresh();
+setTimeout(()=>{Object.values(CV).forEach(o=>o.fit&&o.fit());drawAll();
+  log('Стенд готов. Выберите респондента и сценарий, затем нажмите «Старт замера».');},600);
+toast('Стенд UX-метрик DevDocs · '+S.attempts.length+' попыток, 25 метрик','gr');
+</script>
+</body>
+</html>

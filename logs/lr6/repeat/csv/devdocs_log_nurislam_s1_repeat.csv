@@ -1,0 +1,10 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T18:29:52.636Z,u_2001,junior,login,account,u_2001,success,"{""role"": ""junior""}","{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:00.000Z,u_2001,junior,open_onboarding,screen,onboarding,success,,"{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:02.816Z,u_2001,junior,ui_click,ui,profile,success,,"{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""profile"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:05.633Z,u_2001,junior,open_article,article,art_001,success,,"{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:08.450Z,u_2001,junior,ui_click,ui,analytics,success,,"{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""analytics"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:11.266Z,u_2001,junior,run_sandbox,sandbox,art_001,success,"{""command"": ""docker --version""}","{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:14.083Z,u_2001,junior,ui_click,ui,article,success,,"{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""article"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:16.900Z,u_2001,junior,complete_step,step,step_5,success,"{""progress"": 50}","{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T18:30:19.205Z,u_2001,junior,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 9}","{""correlation_id"": ""sess_n8s4g2_r2"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

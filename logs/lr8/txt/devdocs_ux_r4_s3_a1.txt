@@ -1,0 +1,44 @@
+2026-12-03T11:54:54.900Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=ux_______s3_a1 change={"role": "senior"}
+2026-12-03T11:54:57.000Z actor=u_2002 role=senior action=test_start object=test:S3 outcome=success corr=ux_______s3_a1 change={"attempt": 1, "respondent": "Айдар"}
+2026-12-03T11:55:00.000Z actor=u_2002 role=senior action=create_article object=article:new outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:01.777Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=miss corr=ux_______s3_a1 change={"target": "non_interactive"}
+2026-12-03T11:55:02.346Z actor=u_2002 role=senior action=screen_open object=screen:analytics outcome=success corr=ux_______s3_a1 change={"back": true}
+2026-12-03T11:55:05.331Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=miss corr=ux_______s3_a1 change={"target": "non_interactive"}
+2026-12-03T11:55:08.886Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:10.166Z actor=u_2002 role=senior action=screen_open object=screen:overview outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:11.730Z actor=u_2002 role=senior action=search_kb object=search:kb outcome=success corr=ux_______s3_a1 change={"query": "docker", "results": 3}
+2026-12-03T11:55:12.440Z actor=u_2002 role=senior action=ui_click object=ui:myarticles outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:15.640Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=ux_______s3_a1 change={"file": "docker-compose.yml", "checked": true}
+2026-12-03T11:55:15.995Z actor=u_2002 role=senior action=ui_click object=ui:myarticles outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:17.986Z actor=u_2002 role=senior action=screen_open object=screen:myarticles outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:19.550Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:23.104Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:25.806Z actor=u_2002 role=senior action=screen_open object=screen:article outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:26.659Z actor=u_2002 role=senior action=ui_click object=ui:myarticles outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:30.213Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:31.280Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=ux_______s3_a1 change={"file": ".env.example", "checked": true}
+2026-12-03T11:55:33.626Z actor=u_2002 role=senior action=screen_open object=screen:analytics outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:33.768Z actor=u_2002 role=senior action=ui_click object=ui:editor outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:37.322Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:40.877Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:41.446Z actor=u_2002 role=senior action=screen_open object=screen:editor outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:44.431Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:46.920Z actor=u_2002 role=senior action=assistance object=test:S3 outcome=success corr=ux_______s3_a1 change={"moderator": true}
+2026-12-03T11:55:46.920Z actor=u_2002 role=senior action=add_task object=article:new outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:47.986Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:49.266Z actor=u_2002 role=senior action=screen_open object=screen:analytics outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:51.540Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:55.095Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:55:57.086Z actor=u_2002 role=senior action=screen_open object=screen:onboarding outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:55:58.650Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:02.204Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:02.560Z actor=u_2002 role=senior action=save_draft object=article:art_b71x4k outcome=success corr=ux_______s3_a1 change={"title": "Переменные окружения и секреты"}
+2026-12-03T11:56:04.906Z actor=u_2002 role=senior action=screen_open object=screen:moderation outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:56:05.759Z actor=u_2002 role=senior action=ui_click object=ui:questions outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:09.313Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:12.726Z actor=u_2002 role=senior action=screen_open object=screen:profile outcome=success corr=ux_______s3_a1 change={"back": false}
+2026-12-03T11:56:12.868Z actor=u_2002 role=senior action=ui_click object=ui:journal outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:16.422Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:18.200Z actor=u_2002 role=senior action=send_moderation object=article:art_b71x4k outcome=success corr=ux_______s3_a1
+2026-12-03T11:56:18.200Z actor=u_2002 role=senior action=test_end object=test:S3 outcome=abandon corr=ux_______s3_a1 change={"result": "abandon", "ms": 78200}
+2026-12-03T11:56:22.200Z actor=u_2002 role=senior action=seq_answer object=survey:S3 outcome=success corr=ux_______s3_a1 change={"seq": 2}

@@ -1,0 +1,13 @@
+2026-11-24T14:29:52.636Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=sess_j5m2p9_r2 change={"role": "senior"}
+2026-11-24T14:30:00.000Z actor=u_2002 role=senior action=create_article object=article:new outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:30:08.230Z actor=u_2002 role=senior action=ui_click object=ui:onboarding outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:30:16.460Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=sess_j5m2p9_r2 change={"file": "docker-compose.yml", "checked": true}
+2026-11-24T14:30:24.690Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:30:32.920Z actor=u_2002 role=senior action=link_repo object=article:new outcome=success corr=sess_j5m2p9_r2 change={"file": ".env.example", "checked": true}
+2026-11-24T14:30:41.150Z actor=u_2002 role=senior action=ui_click object=ui:questions outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:30:49.380Z actor=u_2002 role=senior action=add_task object=article:new outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:30:57.610Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:31:05.840Z actor=u_2002 role=senior action=save_draft object=article:art_b71x4k outcome=success corr=sess_j5m2p9_r2 change={"title": "Переменные окружения и секреты"}
+2026-11-24T14:31:14.070Z actor=u_2002 role=senior action=ui_click object=ui:article outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:31:22.300Z actor=u_2002 role=senior action=send_moderation object=article:art_b71x4k outcome=success corr=sess_j5m2p9_r2
+2026-11-24T14:31:24.605Z actor=u_2002 role=senior action=export_log object=log:csv outcome=success corr=sess_j5m2p9_r2 change={"format": "csv", "records": 13}

@@ -1,0 +1,7 @@
+2026-11-24T19:11:52.636Z actor=u_2001 role=junior action=login object=account:u_2001 outcome=success corr=sess_e5w1q9 change={"role": "junior"}
+2026-11-24T19:12:00.000Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=failure corr=sess_e5w1q9 change={"command": "docker ps"}
+2026-11-24T19:12:06.787Z actor=u_2001 role=junior action=ui_click object=ui:article outcome=success corr=sess_e5w1q9
+2026-11-24T19:12:13.575Z actor=u_2001 role=junior action=run_sandbox object=sandbox:art_001 outcome=success corr=sess_e5w1q9 change={"command": "docker --version"}
+2026-11-24T19:12:20.362Z actor=u_2001 role=junior action=ui_click object=ui:questions outcome=success corr=sess_e5w1q9
+2026-11-24T19:12:27.150Z actor=u_2001 role=junior action=complete_step object=step:step_5 outcome=success corr=sess_e5w1q9 change={"progress": 50}
+2026-11-24T19:12:29.455Z actor=u_2001 role=junior action=export_log object=log:csv outcome=success corr=sess_e5w1q9 change={"format": "csv", "records": 7}

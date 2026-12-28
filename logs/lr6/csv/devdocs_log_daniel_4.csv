@@ -1,0 +1,11 @@
+timestamp,actor_id,actor_role,action,object_type,object_id,outcome,changes,context
+2026-11-24T09:35:52.636Z,u_2002,senior,login,account,u_2002,success,"{""role"": ""senior""}","{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:00.000Z,u_2002,senior,open_question,question,q_001,success,,"{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:07.971Z,u_2002,senior,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:15.943Z,u_2002,senior,ui_click,ui,overview,success,,"{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:23.915Z,u_2002,senior,answer_question,question,q_001,success,"{""article_id"": ""art_003""}","{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:29.921Z,u_2002,senior,ui_miss,ui,freshness-toggle,failure,"{""reason"": ""toggle_not_found""}","{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:31.886Z,u_2002,senior,ui_click,ui,profile,success,,"{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""profile"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:39.858Z,u_2002,senior,ui_click,ui,moderation,success,,"{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""moderation"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:47.830Z,u_2002,senior,update_article,article,art_003,success,"{""freshness"": ""green""}","{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"
+2026-11-24T09:36:50.135Z,u_2002,senior,export_log,log,csv,success,"{""format"": ""csv"", ""records"": 10}","{""correlation_id"": ""sess_r0c5y3"", ""screen"": ""overview"", ""user_agent"": ""Chrome/120""}"

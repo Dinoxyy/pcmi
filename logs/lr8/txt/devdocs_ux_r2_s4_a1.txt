@@ -1,0 +1,30 @@
+2026-12-01T10:23:54.900Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=ux________s4_a1 change={"role": "senior"}
+2026-12-01T10:23:57.000Z actor=u_2002 role=senior action=test_start object=test:S4 outcome=success corr=ux________s4_a1 change={"attempt": 1, "respondent": "Радмир"}
+2026-12-01T10:24:00.000Z actor=u_2002 role=senior action=open_question object=question:q_001 outcome=success corr=ux________s4_a1
+2026-12-01T10:24:01.650Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux________s4_a1
+2026-12-01T10:24:02.640Z actor=u_2002 role=senior action=screen_open object=screen:myarticles outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:04.950Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux________s4_a1
+2026-12-01T10:24:07.920Z actor=u_2002 role=senior action=search_kb object=search:kb outcome=success corr=ux________s4_a1 change={"query": "docker", "results": 3}
+2026-12-01T10:24:08.250Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux________s4_a1
+2026-12-01T10:24:11.440Z actor=u_2002 role=senior action=screen_open object=screen:article outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:11.550Z actor=u_2002 role=senior action=ui_click object=ui:editor outcome=success corr=ux________s4_a1
+2026-12-01T10:24:14.850Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux________s4_a1
+2026-12-01T10:24:18.150Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux________s4_a1
+2026-12-01T10:24:20.240Z actor=u_2002 role=senior action=screen_open object=screen:analytics outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:21.450Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux________s4_a1
+2026-12-01T10:24:24.750Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux________s4_a1
+2026-12-01T10:24:26.400Z actor=u_2002 role=senior action=answer_question object=question:q_001 outcome=success corr=ux________s4_a1 change={"article_id": "art_003"}
+2026-12-01T10:24:28.050Z actor=u_2002 role=senior action=ui_click object=ui:onboarding outcome=success corr=ux________s4_a1
+2026-12-01T10:24:29.040Z actor=u_2002 role=senior action=screen_open object=screen:kb outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:31.350Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux________s4_a1
+2026-12-01T10:24:34.650Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=success corr=ux________s4_a1
+2026-12-01T10:24:37.840Z actor=u_2002 role=senior action=screen_open object=screen:journal outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:37.950Z actor=u_2002 role=senior action=ui_click object=ui:profile outcome=success corr=ux________s4_a1
+2026-12-01T10:24:41.250Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux________s4_a1
+2026-12-01T10:24:44.550Z actor=u_2002 role=senior action=ui_click object=ui:editor outcome=success corr=ux________s4_a1
+2026-12-01T10:24:46.640Z actor=u_2002 role=senior action=screen_open object=screen:journal outcome=success corr=ux________s4_a1 change={"back": false}
+2026-12-01T10:24:47.850Z actor=u_2002 role=senior action=ui_click object=ui:onboarding outcome=success corr=ux________s4_a1
+2026-12-01T10:24:51.150Z actor=u_2002 role=senior action=ui_click object=ui:editor outcome=success corr=ux________s4_a1
+2026-12-01T10:24:52.800Z actor=u_2002 role=senior action=update_article object=article:art_003 outcome=success corr=ux________s4_a1 change={"freshness": "green"}
+2026-12-01T10:24:52.800Z actor=u_2002 role=senior action=test_end object=test:S4 outcome=success corr=ux________s4_a1 change={"result": "success", "ms": 52800}
+2026-12-01T10:24:56.800Z actor=u_2002 role=senior action=seq_answer object=survey:S4 outcome=success corr=ux________s4_a1 change={"seq": 5}

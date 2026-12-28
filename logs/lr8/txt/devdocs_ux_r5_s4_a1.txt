@@ -1,0 +1,30 @@
+2026-12-04T12:50:54.900Z actor=u_2002 role=senior action=login object=account:u_2002 outcome=success corr=ux__________s4_a1 change={"role": "senior"}
+2026-12-04T12:50:57.000Z actor=u_2002 role=senior action=test_start object=test:S4 outcome=success corr=ux__________s4_a1 change={"attempt": 1, "respondent": "Нурислам"}
+2026-12-04T12:51:00.000Z actor=u_2002 role=senior action=open_question object=question:q_001 outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:01.017Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:01.730Z actor=u_2002 role=senior action=screen_open object=screen:myarticles outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:03.052Z actor=u_2002 role=senior action=ui_click object=ui:journal outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:05.088Z actor=u_2002 role=senior action=ui_click object=ui:questions outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:07.123Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:07.496Z actor=u_2002 role=senior action=screen_open object=screen:questions outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:09.158Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:11.194Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:13.229Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:13.263Z actor=u_2002 role=senior action=screen_open object=screen:journal outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:15.264Z actor=u_2002 role=senior action=ui_click object=ui:article outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:17.300Z actor=u_2002 role=senior action=ui_click object=ui:questions outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:17.300Z actor=u_2002 role=senior action=answer_question object=question:q_001 outcome=success corr=ux__________s4_a1 change={"article_id": "art_003"}
+2026-12-04T12:51:19.030Z actor=u_2002 role=senior action=screen_open object=screen:overview outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:19.335Z actor=u_2002 role=senior action=ui_click object=ui:overview outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:21.370Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:23.405Z actor=u_2002 role=senior action=ui_click object=ui:moderation outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:24.796Z actor=u_2002 role=senior action=screen_open object=screen:editor outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:25.441Z actor=u_2002 role=senior action=ui_click object=ui:kb outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:27.476Z actor=u_2002 role=senior action=ui_click object=ui:myarticles outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:29.511Z actor=u_2002 role=senior action=ui_click object=ui:article outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:30.563Z actor=u_2002 role=senior action=screen_open object=screen:journal outcome=success corr=ux__________s4_a1 change={"back": false}
+2026-12-04T12:51:31.547Z actor=u_2002 role=senior action=ui_click object=ui:analytics outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:33.582Z actor=u_2002 role=senior action=ui_click object=ui:editor outcome=success corr=ux__________s4_a1
+2026-12-04T12:51:34.600Z actor=u_2002 role=senior action=update_article object=article:art_003 outcome=success corr=ux__________s4_a1 change={"freshness": "green"}
+2026-12-04T12:51:34.600Z actor=u_2002 role=senior action=test_end object=test:S4 outcome=success corr=ux__________s4_a1 change={"result": "success", "ms": 34600}
+2026-12-04T12:51:38.600Z actor=u_2002 role=senior action=seq_answer object=survey:S4 outcome=success corr=ux__________s4_a1 change={"seq": 7}

@@ -1,0 +1,27 @@
+2026-12-03T12:08:54.900Z actor=u_2003 role=teamlead action=login object=account:u_2003 outcome=success corr=ux_______s5_a1 change={"role": "teamlead"}
+2026-12-03T12:08:57.000Z actor=u_2003 role=teamlead action=test_start object=test:S5 outcome=success corr=ux_______s5_a1 change={"attempt": 1, "respondent": "Айдар"}
+2026-12-03T12:09:00.000Z actor=u_2003 role=teamlead action=open_moderation object=screen:moderation outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:01.257Z actor=u_2003 role=teamlead action=ui_click object=ui:kb outcome=miss corr=ux_______s5_a1 change={"target": "non_interactive"}
+2026-12-03T12:09:01.962Z actor=u_2003 role=teamlead action=screen_open object=screen:article outcome=success corr=ux_______s5_a1 change={"back": false}
+2026-12-03T12:09:03.773Z actor=u_2003 role=teamlead action=ui_click object=ui:article outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:06.288Z actor=u_2003 role=teamlead action=ui_click object=ui:article outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:08.175Z actor=u_2003 role=teamlead action=check_standards object=article:art_006 outcome=success corr=ux_______s5_a1 change={"snippet": true, "tags": 2, "repo": 2}
+2026-12-03T12:09:08.502Z actor=u_2003 role=teamlead action=screen_open object=screen:myarticles outcome=success corr=ux_______s5_a1 change={"back": false}
+2026-12-03T12:09:08.803Z actor=u_2003 role=teamlead action=ui_click object=ui:profile outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:11.319Z actor=u_2003 role=teamlead action=ui_click object=ui:moderation outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:13.834Z actor=u_2003 role=teamlead action=ui_click object=ui:article outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:15.042Z actor=u_2003 role=teamlead action=screen_open object=screen:profile outcome=success corr=ux_______s5_a1 change={"back": false}
+2026-12-03T12:09:16.350Z actor=u_2003 role=teamlead action=ui_click object=ui:editor outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:16.350Z actor=u_2003 role=teamlead action=publish_article object=article:art_006 outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:18.865Z actor=u_2003 role=teamlead action=ui_click object=ui:kb outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:21.380Z actor=u_2003 role=teamlead action=ui_click object=ui:analytics outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:21.582Z actor=u_2003 role=teamlead action=screen_open object=screen:moderation outcome=success corr=ux_______s5_a1 change={"back": false}
+2026-12-03T12:09:23.896Z actor=u_2003 role=teamlead action=ui_click object=ui:questions outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:24.525Z actor=u_2003 role=teamlead action=open_analytics object=screen:analytics outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:26.411Z actor=u_2003 role=teamlead action=ui_click object=ui:questions outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:28.122Z actor=u_2003 role=teamlead action=screen_open object=screen:analytics outcome=success corr=ux_______s5_a1 change={"back": false}
+2026-12-03T12:09:28.926Z actor=u_2003 role=teamlead action=ui_click object=ui:moderation outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:31.442Z actor=u_2003 role=teamlead action=ui_click object=ui:editor outcome=success corr=ux_______s5_a1
+2026-12-03T12:09:32.700Z actor=u_2003 role=teamlead action=assign_mentor object=team:u_2001 outcome=success corr=ux_______s5_a1 change={"mentor": "М.С. Петрова"}
+2026-12-03T12:09:32.700Z actor=u_2003 role=teamlead action=test_end object=test:S5 outcome=success corr=ux_______s5_a1 change={"result": "success", "ms": 32700}
+2026-12-03T12:09:36.700Z actor=u_2003 role=teamlead action=seq_answer object=survey:S5 outcome=success corr=ux_______s5_a1 change={"seq": 5}
